@@ -24,9 +24,12 @@ const ADRESSE = new URLSearchParams(window.location.search)
 const SEITEN_ID = ADRESSE.get('id')
 const SPRACHE = ADRESSE.get('sprache') || 'de'
 
+// Der Entwurf hat Vorrang vor dem veröffentlichten Stand: in der
+// Vorschau will man sehen, woran man gerade arbeitet. Gibt es keinen
+// Entwurf, kommt der veröffentlichte Stand.
 const ABFRAGE =
-  '{"allgemein": *[_id == "allgemein"][0],' +
-  ' "seite": *[_type == "seite" && _id == $id][0]}'
+  '{"allgemein": coalesce(*[_id == "drafts.allgemein"][0], *[_id == "allgemein"][0]),' +
+  ' "seite": coalesce(*[_id == "drafts." + $id][0], *[_id == $id][0])}'
 
 const client = createClient({
   projectId: PROJEKT_ID,
