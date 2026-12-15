@@ -77,6 +77,16 @@ function vier(deutsch, kennung) {
   return feld
 }
 
+// Die Kennung eines Dokuments darf KEINEN Punkt enthalten.
+//
+// Der Punkt ist in Sanity reserviert: "drafts.xy" ist der Entwurf von
+// "xy". Eine Kennung wie "seite.ueber-uns" gilt deshalb als Entwurf und
+// ist ohne Anmeldung nicht lesbar - die Vorschau fände sie nie.
+//
+// Deshalb ist die Kennung einfach die Adresse der Seite: ueber-uns,
+// wissen, mitgliedschaft. Die alten Dokumente heissen seite-ueber-uns
+// und kommen sich damit nicht in die Quere.
+
 // Sanity braucht an jedem Eintrag einer Liste einen Schlüssel. Er muss
 // zwischen zwei Läufen gleich bleiben, sonst gälte jeder Eintrag als neu
 // und die Kennungen der erzeugten Seiten verschöben sich.
@@ -128,7 +138,7 @@ function baueUeberUns(alt) {
   })
 
   return {
-    _id: 'drafts.seite.ueber-uns',
+    _id: 'ueber-uns',
     _type: 'seite',
     name: 'Über uns',
     art: 'innen',
@@ -219,13 +229,13 @@ async function hauptlauf() {
 
   await schreibe(dokumente, zugang)
 
-  console.log('Als Entwurf angelegt:')
+  console.log('Angelegt:')
   dokumente.forEach(function (dokument) {
     const anzahl = dokument.abschnitte.length
     console.log('  ' + dokument.name + '  (' + anzahl + ' Abschnitte, ' + dokument._id + ')')
   })
   console.log('')
-  console.log('Im Studio unter "Seiten" nachschauen. Nichts ist veröffentlicht.')
+  console.log('Im Studio unter "Seiten" nachschauen.')
 }
 
 hauptlauf().catch(function (fehler) {

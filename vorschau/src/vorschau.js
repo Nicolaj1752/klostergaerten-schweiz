@@ -105,6 +105,79 @@ function melde(text) {
   behaelter.appendChild(absatz)
 }
 
+// Ohne gewählte Seite: eine Liste zum Anklicken.
+//
+// Presentation springt nicht von allein zur gewählten Seite - es zeigt
+// die Orte eines Dokuments im Seitenpanel an und wartet auf einen Klick.
+// Damit man trotzdem immer hineinkommt, bringt die Vorschau ihre eigene
+// Liste mit.
+function zeigeListe() {
+  const store = createFetcherStore('*[_type == "seite"]|order(name asc){_id, name, art}', {})
+
+  store.subscribe(function (zustand) {
+    if (zustand.error) {
+      melde('Die Seiten lassen sich nicht laden: ' + zustand.error.message)
+      return
+    }
+
+    if (!zustand.data) return
+
+    behaelter.textContent = ''
+
+    const bereich = document.createElement('section')
+    bereich.className = 'block'
+
+    const marke = document.createElement('p')
+    marke.className = 'marke'
+    marke.textContent = 'Vorschau'
+    bereich.appendChild(marke)
+
+    if (zustand.data.length === 0) {
+      const leer = document.createElement('h2')
+      leer.className = 'aussage'
+      leer.textContent = 'Es gibt noch keine Seite im Studio.'
+      bereich.appendChild(leer)
+      behaelter.appendChild(bereich)
+      return
+    }
+
+    const titel = document.createElement('h2')
+    titel.className = 'aussage aussage-halb'
+    titel.textContent = 'Welche Seite?'
+    bereich.appendChild(titel)
+
+    const liste = document.createElement('div')
+    liste.style.display = 'flex'
+    liste.style.flexWrap = 'wrap'
+    liste.style.gap = '12px'
+    liste.style.marginTop = '2.5vw'
+
+    zustand.data.forEach(function (seite) {
+      const knopf = document.createElement('a')
+      knopf.className = 'knopf'
+      knopf.href = '?id=' + encodeURIComponent(seite._id) + '&sprache=' + SPRACHE
+
+      const text = document.createElement('span')
+      text.className = 'knopf-text'
+      text.textContent = seite.name || 'Ohne Namen'
+
+      knopf.appendChild(text)
+      liste.appendChild(knopf)
+    })
+
+    bereich.appendChild(liste)
+    behaelter.appendChild(bereich)
+
+    // Damit die Knöpfe ihre schiefen Kanten bekommen wie überall sonst
+    if (!skripteGeladen) {
+      skripteGeladen = true
+      ladeWebsiteSkripte().then(nacharbeiten).catch(function () {})
+    } else {
+      nacharbeiten()
+    }
+  })
+}
+
 function zeichne(zustand) {
   if (zustand.error) {
     melde('Die Seite lässt sich nicht laden: ' + zustand.error.message)
@@ -191,7 +264,7 @@ Promise.all([ladeStil(), ladeBausteine()])
     enableVisualEditing()
 
     if (!SEITEN_ID) {
-      melde('Keine Seite gewählt. Links im Studio eine Seite anklicken.')
+      zeigeListe()
       return
     }
 
