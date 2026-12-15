@@ -1,4 +1,10 @@
 <!doctype html>
+<!--
+  ERZEUGT aus erzeuger/vorlage.html - nicht von Hand ändern.
+  Beim nächsten Lauf von erzeuger/erzeuge-seiten.js wäre jede Änderung
+  wieder weg. Wer am Rahmen etwas ändern will, bearbeitet die Vorlage.
+  Was die Platzhalter bedeuten, steht in erzeuger/LIESMICH.md.
+-->
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
@@ -6,26 +12,26 @@
     <title>Über uns – Klostergärten Schweiz</title>
 
     <!-- Was Google und die sozialen Netze anzeigen -->
-    <meta name="description" content="Der Verein Klostergärten Schweiz ist eine Initiative zur Erforschung, Dokumentation, Vernetzung und Vermittlung der Schweizer Klostergärten. Das Projektteam stellt sich vor." />
-    <link rel="canonical" href="https://xn--klostergrten-ncb.ch/ueber-uns.html" />
+    <meta name="description" content="Der Verein Klostergärten Schweiz und das Projektteam hinter der Dokumentation der Schweizer Klostergärten." />
+    <link rel="canonical" href="https://klostergaerten.ch/ueber-uns.html" />
 
     <!-- Vorschau beim Teilen (Facebook, LinkedIn, WhatsApp) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Klostergärten Schweiz" />
     <meta property="og:locale" content="de_CH" />
     <meta property="og:title" content="Über uns – Klostergärten Schweiz" />
-    <meta property="og:description" content="Der Verein Klostergärten Schweiz ist eine Initiative zur Erforschung, Dokumentation, Vernetzung und Vermittlung der Schweizer Klostergärten. Das Projektteam stellt sich vor." />
-    <meta property="og:url" content="https://xn--klostergrten-ncb.ch/ueber-uns.html" />
-    <meta property="og:image" content="https://xn--klostergrten-ncb.ch/assets/bilder/social-preview.jpg" />
+    <meta property="og:description" content="Der Verein Klostergärten Schweiz und das Projektteam hinter der Dokumentation der Schweizer Klostergärten." />
+    <meta property="og:url" content="https://klostergaerten.ch/ueber-uns.html" />
+    <meta property="og:image" content="https://klostergaerten.ch/assets/bilder/social-preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Holzlaube an der Klostermauer, umgeben von alten Bäumen und Wiese" />
 
-    <!-- Dasselbe fuer X/Twitter -->
+    <!-- Dasselbe für X/Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Über uns – Klostergärten Schweiz" />
-    <meta name="twitter:description" content="Der Verein Klostergärten Schweiz ist eine Initiative zur Erforschung, Dokumentation, Vernetzung und Vermittlung der Schweizer Klostergärten. Das Projektteam stellt sich vor." />
-    <meta name="twitter:image" content="https://xn--klostergrten-ncb.ch/assets/bilder/social-preview.jpg" />
+    <meta name="twitter:description" content="Der Verein Klostergärten Schweiz und das Projektteam hinter der Dokumentation der Schweizer Klostergärten." />
+    <meta name="twitter:image" content="https://klostergaerten.ch/assets/bilder/social-preview.jpg" />
 
     <!-- Das Zeichen im Browser-Tab: das Keyvisual als kleine Marke -->
     <link rel="icon" href="assets/bilder/favicon-32.png" sizes="32x32" type="image/png" />
@@ -35,242 +41,88 @@
 
     <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body data-seite="seite-ueber-uns">
-    <!-- ===== Kopfzeile =====
-         Wie auf den anderen Unterseiten: ohne Keyvisual und ohne Titel,
-         die Untertitel gliedern die Seite allein. -->
+  <body>
+    <!-- ===== Von hier an erzeugt. Nicht von Hand ändern: beim nächsten
+         Lauf des Erzeugers wäre die Änderung wieder weg. ===== -->
     <section class="hero-innen hero-ohne-titel">
       <header class="kopf">
-        <div class="kopf-name">
-          <a href="index.html" data-inhalt="vereinsname" data-text="GLOBAL_010"
-            >Verein Klostergärten Schweiz</a
-          >
-        </div>
-
-        <!-- Nur auf dem Handy sichtbar. Die drei Balken schneidet
-             schief.js leicht schraeg an, wie alles andere auch. -->
-        <button
-          class="burger"
-          id="burger"
-          aria-expanded="false"
-          aria-controls="hauptmenue"
-          aria-label="Menü öffnen"
-        >
-          <span class="burger-balken"></span>
-          <span class="burger-balken"></span>
-          <span class="burger-balken"></span>
-        </button>
-
+        <div class="kopf-name" data-text="GLOBAL_010">Verein Klostergärten Schweiz</div>
+        <button class="burger" id="burger" aria-expanded="false" aria-controls="hauptmenue" aria-label="Menü öffnen"><span class="burger-balken"></span><span class="burger-balken"></span><span class="burger-balken"></span></button>
         <nav id="hauptmenue" class="hauptmenue">
           <ul class="kopf-menue">
-            <!-- Nur im Burger-Menue sichtbar: auf breiten Schirmen fuehrt
-                 der Vereinsname links zurueck auf die Startseite. -->
-            <li class="nur-menue">
-              <a href="index.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_001">Startseite</span></a
-              >
-            </li>
-            <li>
-              <a href="wissen.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_002">Wissen</span></a
-              >
-            </li>
-            <li>
-              <a href="mitgliedschaft.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_003">Mitgliedschaft</span></a
-              >
-            </li>
-            <li>
-              <a href="kontakt.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_004">Kontakt</span></a
-              >
-            </li>
-            <li>
-              <a href="ueber-uns.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_005">Über uns</span></a
-              >
-            </li>
+            <li class="nur-menue"><a class="knopf" href="index.html"><span class="knopf-text" data-text="GLOBAL_001">Startseite</span></a></li>
+            <li><a class="knopf" href="wissen.html"><span class="knopf-text" data-text="GLOBAL_002">Wissen</span></a></li>
+            <li><a class="knopf" href="mitgliedschaft.html"><span class="knopf-text" data-text="GLOBAL_003">Mitgliedschaft</span></a></li>
+            <li><a class="knopf" href="kontakt.html"><span class="knopf-text" data-text="GLOBAL_004">Kontakt</span></a></li>
+            <li><a class="knopf" href="ueber-uns.html"><span class="knopf-text" data-text="GLOBAL_005">Über uns</span></a></li>
           </ul>
-
-          <!-- ===== Sprachwahl =====
-               Vier Knoepfe: Deutsch, Italienisch, Franzoesisch, Englisch.
-               Der gewaehlte ist ein gefuelltes Kaestchen wie die
-               Menuepunkte, die anderen stehen als Schrift da.
-               js/sprache.js tauscht die Texte aus und merkt sich die
-               Wahl, damit sie auf der naechsten Seite stehen bleibt. -->
           <div class="sprachwahl" role="group" aria-label="Sprache">
-            <button
-              type="button"
-              class="knopf sprache-knopf"
-              data-sprache="de"
-              lang="de"
-              aria-label="Deutsch"
-              aria-pressed="true"
-            >
-              <span class="knopf-text">DE</span>
-            </button>
-            <button
-              type="button"
-              class="knopf sprache-knopf"
-              data-sprache="it"
-              lang="it"
-              aria-label="Italiano"
-              aria-pressed="false"
-            >
-              <span class="knopf-text">IT</span>
-            </button>
-            <button
-              type="button"
-              class="knopf sprache-knopf"
-              data-sprache="fr"
-              lang="fr"
-              aria-label="Français"
-              aria-pressed="false"
-            >
-              <span class="knopf-text">FR</span>
-            </button>
-            <button
-              type="button"
-              class="knopf sprache-knopf"
-              data-sprache="en"
-              lang="en"
-              aria-label="English"
-              aria-pressed="false"
-            >
-              <span class="knopf-text">EN</span>
-            </button>
+            <button type="button" class="knopf sprache-knopf" data-sprache="de" lang="de" aria-label="Deutsch" aria-pressed="true"><span class="knopf-text">DE</span></button>
+            <button type="button" class="knopf sprache-knopf" data-sprache="it" lang="it" aria-label="Italiano" aria-pressed="false"><span class="knopf-text">IT</span></button>
+            <button type="button" class="knopf sprache-knopf" data-sprache="fr" lang="fr" aria-label="Français" aria-pressed="false"><span class="knopf-text">FR</span></button>
+            <button type="button" class="knopf sprache-knopf" data-sprache="en" lang="en" aria-label="English" aria-pressed="false"><span class="knopf-text">EN</span></button>
           </div>
         </nav>
       </header>
     </section>
 
-    <!-- ===== Der Verein ===== -->
     <section class="block">
-      <p class="marke" data-inhalt="vereinMarke" data-text="ABOUT_001">Der Verein</p>
-
+      <p class="marke" data-text="ueber-uns.ueber-uns-verein.marke">Der Verein</p>
       <div class="zwei-spalten">
-        <h2 class="aussage" data-inhalt="vereinAussage" data-text="ABOUT_002">
-          Klostergärten Schweiz ist eine Initiative zur Erforschung,
-          Dokumentation, Vernetzung und Vermittlung der Schweizer
-          Klostergärten.
-        </h2>
-
-        <p class="fliesstext tief" data-inhalt="vereinFliesstext" data-text="ABOUT_003">
-          Der Verein Klostergärten der Schweiz ist aktuell im Aufbau. Er bildet
-          die Trägerschaft und schafft die Grundlage für eine langfristige
-          Zusammenarbeit von Klöstern, Fachpersonen und Interessierten.
-        </p>
+        <h2 class="aussage" data-text="ueber-uns.ueber-uns-verein.aussage">Klostergärten Schweiz ist eine Initiative zur Erforschung, Dokumentation, Vernetzung und Vermittlung der Schweizer Klostergärten.</h2>
+        <p class="fliesstext tief" data-text="ueber-uns.ueber-uns-verein.begleittext">Der Verein Klostergärten der Schweiz ist aktuell im Aufbau. Er bildet die Trägerschaft und schafft die Grundlage für eine langfristige Zusammenarbeit von Klöstern, Fachpersonen und Interessierten.</p>
       </div>
     </section>
 
-    <!-- ===== Die drei Personen =====
-         Gleicher Aufbau wie die Wissensfelder: drei Spalten nebeneinander,
-         auf dem Handy untereinander. -->
     <section class="block">
-      <p class="marke" data-inhalt="teamMarke" data-text="ABOUT_004">Projektteam</p>
-
+      <p class="marke">Vereinsvorstand</p>
       <div class="felder">
-        <article class="feld">
+        <div class="feld">
           <h2 class="feld-titel feld-name">Iris Becher</h2>
-          <p class="fliesstext" data-text="ABOUT_008">
-            Kunsthistorikerin und Literaturwissenschaftlerin in Basel, seit
-            vielen Jahren im Schweizer Verlagswesen tätig. Als Autorin und
-            Herausgeberin verbindet sie kulturhistorische Recherche mit
-            journalistischer Vermittlung und bringt ihre Erfahrung mit
-            publikumsnahen Buchkonzepten ins Projekt ein.
-          </p>
-        </article>
-
-        <article class="feld">
+          <p class="fliesstext" data-text="ueber-uns.ueber-uns-team.kachel0.text">Kunsthistorikerin und Literaturwissenschaftlerin in Basel, seit vielen Jahren im Schweizer Verlagswesen tätig. Als Autorin und Herausgeberin verbindet sie kulturhistorische Recherche mit journalistischer Vermittlung und bringt ihre Erfahrung mit publikumsnahen Buchkonzepten ins Projekt ein.</p>
+        </div>
+        <div class="feld">
           <h2 class="feld-titel feld-name">Barbara van der Meulen</h2>
-          <p class="fliesstext" data-text="ABOUT_009">
-            Kunsthistorikerin, Kuratorin und Kulturvermittlerin. Seit 2015
-            leitet sie den Kulturbereich im Kloster Dornach und seit 2019
-            dessen Klostergarten – sie verbindet damit kunsthistorische
-            Forschung mit praktischer Erfahrung im Umgang mit klösterlichem
-            Kulturerbe.
-          </p>
-        </article>
-
-        <article class="feld">
+          <p class="fliesstext" data-text="ueber-uns.ueber-uns-team.kachel1.text">Kunsthistorikerin, Kuratorin und Kulturvermittlerin. Seit 2015 leitet sie den Kulturbereich im Kloster Dornach und seit 2019 dessen Klostergarten – sie verbindet damit kunsthistorische Forschung mit praktischer Erfahrung im Umgang mit klösterlichem Kulturerbe.</p>
+        </div>
+        <div class="feld">
           <h2 class="feld-titel feld-name">Nicolaj van der Meulen</h2>
-          <p class="fliesstext" data-text="ABOUT_010">
-            Kunstwissenschaftler mit einer Habilitation zur Klosterkultur des
-            18. Jahrhunderts und in der Hochschullehre tätig. Er forscht zu
-            Sakralkunst, Bildtheorie und kulinarischer Ästhetik und verbindet
-            die Geschichte sakraler Räume mit Fragen der Ernährung, Pflanzen-
-            und Materialkultur.
-          </p>
-        </article>
+          <p class="fliesstext" data-text="ueber-uns.ueber-uns-team.kachel2.text">Kunstwissenschaftler mit einer Habilitation zur Klosterkultur des 18. Jahrhunderts und in der Hochschullehre tätig. Er forscht zu Sakralkunst, Bildtheorie und kulinarischer Ästhetik und verbindet die Geschichte sakraler Räume mit Fragen der Ernährung, Pflanzen- und Materialkultur.</p>
+        </div>
       </div>
     </section>
 
-    <!-- ===== Aufruf ===== -->
     <section class="block aufruf">
-      <p class="aussage aufruf-text" data-inhalt="aufrufText" data-text="ABOUT_011">
-        Wenn Sie an näheren Informationen <br />
-        oder an einer Mitwirkung interessiert sind, <br />
-        schreiben Sie uns.
-      </p>
-
-      <a
-        href="mailto:info@klostergaerten.ch?subject=Klostergärten Schweiz"
-        class="knopf knopf-gross"
-        data-ziel="aufrufKnopfZiel"
-        ><span class="knopf-text" data-inhalt="aufrufKnopfText" data-text="ABOUT_012"
-          >Schreiben Sie uns</span
-        ></a
-      >
+      <p class="aussage aufruf-text" data-text="ueber-uns.ueber-uns-aufruf.text">Wenn Sie an näheren Informationen <br />oder an einer Mitwirkung interessiert sind, <br />schreiben Sie uns.</p>
+      <a class="knopf knopf-gross" href="mailto:info@klostergaerten.ch?subject=Klostergärten Schweiz"><span class="knopf-text" data-text="ueber-uns.ueber-uns-aufruf.knopf">Schreiben Sie uns</span></a>
     </section>
 
-    <!-- ===== Fusszeile (dunkles Band) =====
-         Von oben nach unten: Menue, Projektbeteiligte, Gestaltung,
-         zuunterst das Copyright. -->
     <footer class="band dunkel fusszeile">
-      <nav class="fuss-menue">
-        <a href="wissen.html" data-text="GLOBAL_002">Wissen</a>
-        <a href="mitgliedschaft.html" data-text="GLOBAL_003">Mitgliedschaft</a>
-        <a href="ueber-uns.html" data-text="GLOBAL_005">Über uns</a>
-        <a href="kontakt.html" data-text="GLOBAL_004">Kontakt</a>
-      </nav>
-
+      <nav class="fuss-menue"><a href="wissen.html" data-text="GLOBAL_002">Wissen</a><a href="mitgliedschaft.html" data-text="GLOBAL_003">Mitgliedschaft</a><a href="ueber-uns.html" data-text="GLOBAL_005">Über uns</a><a href="kontakt.html" data-text="GLOBAL_004">Kontakt</a></nav>
       <div class="fuss-angaben">
-        <p data-inhalt="fussProjekt" data-text="FUSS_PROJEKT">
-          Projekt von: Iris Becher, Barbara van der Meulen, Nicolaj van der
-          Meulen
-        </p>
-        <p data-inhalt="fussGestaltung" data-text="FUSS_DESIGN">Konzept und Design: nicolasbirrer.ch</p>
-        <p class="fuss-recht" data-inhalt="fussRecht" data-text="FUSS_RECHT">
-          © 2026 Klostergärten Schweiz. All rights reserved.
-        </p>
+        <p data-text="FUSS_PROJEKT">Projekt von: Iris Becher, Barbara van der Meulen, Nicolaj van der Meulen</p>
+        <p data-text="FUSS_DESIGN">Konzept und Design: nicolasbirrer.ch</p>
+        <p class="fuss-recht" data-text="FUSS_RECHT">© 2026 Klostergärten Schweiz. All rights reserved.</p>
       </div>
     </footer>
 
-    <!-- Das Burger-Menue auf dem Handy -->
+    <!-- Das Burger-Menü auf dem Handy -->
     <script src="js/menue.js"></script>
-
-    <!-- Die Taste P oeffnet die Praesentation -->
+    <!-- Die Taste P öffnet die Präsentation -->
     <script src="js/praesentation.js"></script>
-
-    <!-- Die Sprachwahl: zuerst die Uebersetzungen, dann das Skript, das
-         sie einsetzt. Beide vor schief.js - die schiefen Kanten sollen
-         die fertigen Texte messen. -->
-    <script src="js/uebersetzungen.js"></script>
+    <!-- Nimmt die Ladeanimation weg, sobald ein Foto da ist -->
+    <script src="js/bilder.js"></script>
+    <!-- Die Übersetzungen dieser Seiten -->
+    <script src="js/uebersetzungen-erzeugt.js"></script>
+    <!-- Die Sprachwahl. Vor schief.js, damit die Kanten die fertigen Texte messen -->
     <script src="js/sprache.js"></script>
-
-    <!-- Ganz zum Schluss: schneidet die schiefen Kanten, wenn alles steht -->
+    <!-- Schneidet die schiefen Kanten, wenn alles steht -->
     <script src="js/schief.js"></script>
-
-    <!-- GSAP liegt als Datei im Projekt, nicht in einer CDN: die Seite
-         soll sich per Doppelklick und ohne Netz oeffnen lassen. -->
     <script src="assets/js/gsap.min.js"></script>
     <script src="assets/js/ScrollTrigger.min.js"></script>
+    <!-- Blendet die Abschnitte beim Scrollen ein -->
     <script src="js/einblenden.js"></script>
-
-    <!-- Holt Texte und Bilder aus dem Sanity-Studio.
-         Muss nach schief.js, bilder.js und einblenden.js stehen:
-         inhalt.js ruft alle drei noch einmal auf, sobald die Texte
-         eingesetzt sind. -->
-    <script src="js/inhalt.js"></script>
+    <!-- Verschickt das Formular und meldet das Ergebnis auf der Seite -->
+    <script src="js/anmeldung.js"></script>
   </body>
 </html>

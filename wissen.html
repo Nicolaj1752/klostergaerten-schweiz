@@ -1,4 +1,10 @@
 <!doctype html>
+<!--
+  ERZEUGT aus erzeuger/vorlage.html - nicht von Hand ändern.
+  Beim nächsten Lauf von erzeuger/erzeuge-seiten.js wäre jede Änderung
+  wieder weg. Wer am Rahmen etwas ändern will, bearbeitet die Vorlage.
+  Was die Platzhalter bedeuten, steht in erzeuger/LIESMICH.md.
+-->
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
@@ -6,26 +12,26 @@
     <title>Wissen – Klostergärten Schweiz</title>
 
     <!-- Was Google und die sozialen Netze anzeigen -->
-    <meta name="description" content="Das Inventar der Schweizer Klostergärten und die vier Wissensfelder: Ästhetik & Spiritualität, Klosterbotanik & Heilpflanzen, Kulinarik & Klosterküche sowie Transformation & Entwicklung." />
-    <link rel="canonical" href="https://xn--klostergrten-ncb.ch/wissen.html" />
+    <meta name="description" content="Das Inventar der Schweizer Klostergärten und die vier Wissensfelder: Ästhetik &amp; Spiritualität, Klosterbotanik &amp; Heilpflanzen, Kulinarik &amp; Klosterküche sowie Transformation &amp; Entwicklung." />
+    <link rel="canonical" href="https://klostergaerten.ch/wissen.html" />
 
     <!-- Vorschau beim Teilen (Facebook, LinkedIn, WhatsApp) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Klostergärten Schweiz" />
     <meta property="og:locale" content="de_CH" />
     <meta property="og:title" content="Wissen – Klostergärten Schweiz" />
-    <meta property="og:description" content="Das Inventar der Schweizer Klostergärten und die vier Wissensfelder: Ästhetik & Spiritualität, Klosterbotanik & Heilpflanzen, Kulinarik & Klosterküche sowie Transformation & Entwicklung." />
-    <meta property="og:url" content="https://xn--klostergrten-ncb.ch/wissen.html" />
-    <meta property="og:image" content="https://xn--klostergrten-ncb.ch/assets/bilder/social-preview.jpg" />
+    <meta property="og:description" content="Das Inventar der Schweizer Klostergärten und die vier Wissensfelder: Ästhetik &amp; Spiritualität, Klosterbotanik &amp; Heilpflanzen, Kulinarik &amp; Klosterküche sowie Transformation &amp; Entwicklung." />
+    <meta property="og:url" content="https://klostergaerten.ch/wissen.html" />
+    <meta property="og:image" content="https://klostergaerten.ch/assets/bilder/social-preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Holzlaube an der Klostermauer, umgeben von alten Bäumen und Wiese" />
 
-    <!-- Dasselbe fuer X/Twitter -->
+    <!-- Dasselbe für X/Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Wissen – Klostergärten Schweiz" />
-    <meta name="twitter:description" content="Das Inventar der Schweizer Klostergärten und die vier Wissensfelder: Ästhetik & Spiritualität, Klosterbotanik & Heilpflanzen, Kulinarik & Klosterküche sowie Transformation & Entwicklung." />
-    <meta name="twitter:image" content="https://xn--klostergrten-ncb.ch/assets/bilder/social-preview.jpg" />
+    <meta name="twitter:description" content="Das Inventar der Schweizer Klostergärten und die vier Wissensfelder: Ästhetik &amp; Spiritualität, Klosterbotanik &amp; Heilpflanzen, Kulinarik &amp; Klosterküche sowie Transformation &amp; Entwicklung." />
+    <meta name="twitter:image" content="https://klostergaerten.ch/assets/bilder/social-preview.jpg" />
 
     <!-- Das Zeichen im Browser-Tab: das Keyvisual als kleine Marke -->
     <link rel="icon" href="assets/bilder/favicon-32.png" sizes="32x32" type="image/png" />
@@ -35,289 +41,107 @@
 
     <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body data-seite="seite-wissen">
-    <!-- ===== Kopfzeile =====
-         Wie auf der Startseite, aber ohne Keyvisual: das grosse Visual
-         gehoert der Startseite. Deshalb "hero-innen" statt "hero".
-         Ohne Titel - die Untertitel gliedern die Seite allein. -->
+  <body>
+    <!-- ===== Von hier an erzeugt. Nicht von Hand ändern: beim nächsten
+         Lauf des Erzeugers wäre die Änderung wieder weg. ===== -->
     <section class="hero-innen hero-ohne-titel">
       <header class="kopf">
-        <div class="kopf-name">
-          <a href="index.html" data-inhalt="vereinsname" data-text="GLOBAL_010"
-            >Verein Klostergärten Schweiz</a
-          >
-        </div>
-
-        <!-- Nur auf dem Handy sichtbar. Die drei Balken schneidet
-             schief.js leicht schraeg an, wie alles andere auch. -->
-        <button
-          class="burger"
-          id="burger"
-          aria-expanded="false"
-          aria-controls="hauptmenue"
-          aria-label="Menü öffnen"
-        >
-          <span class="burger-balken"></span>
-          <span class="burger-balken"></span>
-          <span class="burger-balken"></span>
-        </button>
-
+        <div class="kopf-name" data-text="GLOBAL_010">Verein Klostergärten Schweiz</div>
+        <button class="burger" id="burger" aria-expanded="false" aria-controls="hauptmenue" aria-label="Menü öffnen"><span class="burger-balken"></span><span class="burger-balken"></span><span class="burger-balken"></span></button>
         <nav id="hauptmenue" class="hauptmenue">
           <ul class="kopf-menue">
-            <!-- Nur im Burger-Menue sichtbar: auf breiten Schirmen fuehrt
-                 der Vereinsname links zurueck auf die Startseite. -->
-            <li class="nur-menue">
-              <a href="index.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_001">Startseite</span></a
-              >
-            </li>
-            <li>
-              <a href="wissen.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_002">Wissen</span></a
-              >
-            </li>
-            <li>
-              <a href="mitgliedschaft.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_003">Mitgliedschaft</span></a
-              >
-            </li>
-            <li>
-              <a href="kontakt.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_004">Kontakt</span></a
-              >
-            </li>
-            <li>
-              <a href="ueber-uns.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_005">Über uns</span></a
-              >
-            </li>
+            <li class="nur-menue"><a class="knopf" href="index.html"><span class="knopf-text" data-text="GLOBAL_001">Startseite</span></a></li>
+            <li><a class="knopf" href="wissen.html"><span class="knopf-text" data-text="GLOBAL_002">Wissen</span></a></li>
+            <li><a class="knopf" href="mitgliedschaft.html"><span class="knopf-text" data-text="GLOBAL_003">Mitgliedschaft</span></a></li>
+            <li><a class="knopf" href="kontakt.html"><span class="knopf-text" data-text="GLOBAL_004">Kontakt</span></a></li>
+            <li><a class="knopf" href="ueber-uns.html"><span class="knopf-text" data-text="GLOBAL_005">Über uns</span></a></li>
           </ul>
-
-          <!-- ===== Sprachwahl =====
-               Vier Knoepfe: Deutsch, Italienisch, Franzoesisch, Englisch.
-               Der gewaehlte ist ein gefuelltes Kaestchen wie die
-               Menuepunkte, die anderen stehen als Schrift da.
-               js/sprache.js tauscht die Texte aus und merkt sich die
-               Wahl, damit sie auf der naechsten Seite stehen bleibt. -->
           <div class="sprachwahl" role="group" aria-label="Sprache">
-            <button
-              type="button"
-              class="knopf sprache-knopf"
-              data-sprache="de"
-              lang="de"
-              aria-label="Deutsch"
-              aria-pressed="true"
-            >
-              <span class="knopf-text">DE</span>
-            </button>
-            <button
-              type="button"
-              class="knopf sprache-knopf"
-              data-sprache="it"
-              lang="it"
-              aria-label="Italiano"
-              aria-pressed="false"
-            >
-              <span class="knopf-text">IT</span>
-            </button>
-            <button
-              type="button"
-              class="knopf sprache-knopf"
-              data-sprache="fr"
-              lang="fr"
-              aria-label="Français"
-              aria-pressed="false"
-            >
-              <span class="knopf-text">FR</span>
-            </button>
-            <button
-              type="button"
-              class="knopf sprache-knopf"
-              data-sprache="en"
-              lang="en"
-              aria-label="English"
-              aria-pressed="false"
-            >
-              <span class="knopf-text">EN</span>
-            </button>
+            <button type="button" class="knopf sprache-knopf" data-sprache="de" lang="de" aria-label="Deutsch" aria-pressed="true"><span class="knopf-text">DE</span></button>
+            <button type="button" class="knopf sprache-knopf" data-sprache="it" lang="it" aria-label="Italiano" aria-pressed="false"><span class="knopf-text">IT</span></button>
+            <button type="button" class="knopf sprache-knopf" data-sprache="fr" lang="fr" aria-label="Français" aria-pressed="false"><span class="knopf-text">FR</span></button>
+            <button type="button" class="knopf sprache-knopf" data-sprache="en" lang="en" aria-label="English" aria-pressed="false"><span class="knopf-text">EN</span></button>
           </div>
         </nav>
       </header>
-
     </section>
 
-    <!-- ===== Einleitung ===== -->
     <section class="block">
       <div class="zwei-spalten">
-        <h2 class="aussage" data-inhalt="einleitungAussage" data-text="KNOW_001">
-          Hier entsteht ein Inventar zu den Klostergärten der Schweiz sowie eine
-          Sammlung der hiermit verbundenen Wissensfelder.
-        </h2>
-
-        <p class="fliesstext tief" data-inhalt="einleitungFliesstext" data-text="KNOW_002">
-          Ästhetik &amp; Spiritualität, Klosterbotanik &amp; Heilpflanzen,
-          Kulinarik &amp; Klosterküche sowie Transformation &amp; Entwicklung.
-        </p>
+        <h2 class="aussage" data-text="wissen.wissen-einleitung.aussage">Hier entsteht ein Inventar zu den Klostergärten der Schweiz sowie eine Sammlung der hiermit verbundenen Wissensfelder.</h2>
+        <p class="fliesstext tief" data-text="wissen.wissen-einleitung.begleittext">Ästhetik &amp; Spiritualität, Klosterbotanik &amp; Heilpflanzen, Kulinarik &amp; Klosterküche sowie Transformation &amp; Entwicklung.</p>
       </div>
     </section>
 
-    <!-- ===== Wissensgeschichte (dunkles Band) =====
-         Der Leitsatz steht als grosse Aussage, wie das "Wandel"-Band auf
-         der Startseite. -->
     <section class="band block dunkel band-ueber-bild">
-      <p class="marke" data-inhalt="geschichteMarke" data-text="KNOW_003">Wissensgeschichte</p>
-
-      <h2 class="aussage aussage-halb" data-inhalt="geschichteAussage" data-text="KNOW_004">
-        Klostergärten sind Orte der Wissensspeicherung und Wissensvermittlung.
-      </h2>
-
-      <p class="fliesstext fliesstext-breit" data-inhalt="geschichteFliesstext" data-text="KNOW_005">
-        Über Jahrhunderte wurden hier Kenntnisse über Pflanzen, Ernährung,
-        Heilkunst, Landwirtschaft und Spiritualität bewahrt, weiterentwickelt
-        und weitergegeben.
-      </p>
+      <p class="marke" data-text="wissen.wissen-geschichte.marke">Wissensgeschichte</p>
+      <h2 class="aussage aussage-halb" data-text="wissen.wissen-geschichte.aussage">Klostergärten sind Orte der Wissensspeicherung und Wissensvermittlung.</h2>
+      <p class="fliesstext fliesstext-breit" data-text="wissen.wissen-geschichte.begleittext">Über Jahrhunderte wurden durch die Pflege von Klostergärten Kenntnisse über Pflanzen, Ernährung, Heilkunst, Landwirtschaft und Spiritualität bewahrt, weiterentwickelt und weitergegeben.</p>
     </section>
 
-    <!-- ===== Bild: Inschriften =====
-         Steht zwischen den beiden Textabschnitten, wo die Seite sonst nur
-         aus Schrift bestünde. Randabfallend wie das grosse Bild auf der
-         Startseite: die negativen Ränder heben das padding wieder auf. -->
     <section class="wissen-bild">
       <div class="bild">
-        <img
-          loading="lazy"
-          data-bild="bild"
-          src="assets/bilder/wissen-inschrift.jpg"
-          alt="Historische Ansicht eines Klostergartens mit gemusterten Beeten und Baumreihen"
-        />
+        <img src="https://cdn.sanity.io/images/ag1064vs/production/e1d9ca5adb3390cd7c673bc1ca701efc894086b2-597x336.jpg?w=1600&amp;auto=format" alt="Historische Ansicht eines Klostergartens mit gemusterten Beeten und Baumreihen" loading="lazy" />
       </div>
     </section>
 
-    <!-- ===== Klostergärten-Inventar ===== -->
     <section class="block">
-      <p class="marke" data-inhalt="inventarMarke" data-text="KNOW_006">Klostergärten-Inventar</p>
-
+      <p class="marke" data-text="wissen.wissen-inventar.marke">Klostergärten-Inventar</p>
       <div class="zwei-spalten">
-        <h2 class="aussage" data-inhalt="inventarAussage" data-text="KNOW_007">
-          Das lebendige Inventar dokumentiert die Klostergärten der Schweiz als
-          kulturelle, spirituelle, ökologische und historische Räume.
-        </h2>
-
-        <p class="fliesstext tief" data-inhalt="inventarFliesstext" data-text="KNOW_008">
-          Es macht ihre Vielfalt für Gegenwart und Zukunft sichtbar.
-        </p>
+        <h2 class="aussage" data-text="wissen.wissen-inventar.aussage">Das lebendige Inventar dokumentiert die Klostergärten der Schweiz als kulturelle, spirituelle, ökologische und historische Räume.</h2>
+        <p class="fliesstext tief" data-text="wissen.wissen-inventar.begleittext">Das Inventar macht die Vielfalt der Klostergärten für Gegenwart und Zukunft sichtbar.</p>
       </div>
     </section>
 
-    <!-- ===== Die vier Wissensfelder =====
-         Sie stehen als Wegkreuz: eines oben, zwei in der Mitte, eines
-         unten. Dieselbe Figur wie im Keyvisual, wo zwei Balken durch die
-         Gartenmitte laufen.
-
-         Die Reihenfolge im HTML ist die Lesereihenfolge - oben, links,
-         rechts, unten. Auf dem Handy stehen sie in genau dieser Folge
-         untereinander, das Kreuz loest sich dort auf. -->
     <section class="block">
-      <p class="marke" data-inhalt="felderMarke" data-text="KNOW_009">Wissensfelder</p>
-
-      <p class="fliesstext fliesstext-breit felder-einleitung" data-inhalt="felderEinleitung" data-text="KNOW_010">
-        Klostergärten waren seit jeher Experimentierfelder, in denen Wissen aus
-        unterschiedlichen Disziplinen zusammengeführt und praktisch erprobt
-        wurde. Als interdisziplinäre Kompetenzzentren schufen Klöster damit
-        wichtige Grundlagen für eine nachhaltige, vielfältige und an lokale
-        Gegebenheiten angepasste Kultur.
-      </p>
-
+      <p class="marke" data-text="wissen.wissen-felder.marke">Wissensfelder</p>
+      <p class="fliesstext fliesstext-breit felder-einleitung" data-text="wissen.wissen-felder.einleitung">Klostergärten waren seit jeher Experimentierfelder, in denen Wissen aus unterschiedlichen Disziplinen zusammengeführt und praktisch erprobt wurde. Als interdisziplinäre Kompetenzzentren schufen Klöster damit wichtige Grundlagen für eine nachhaltige, vielfältige und an lokale Gegebenheiten angepasste Kultur.</p>
       <div class="felder felder-kreuz">
-        <article class="feld">
-          <h2 class="feld-titel" data-text="KNOW_011">Ästhetik &amp; Spiritualität</h2>
-          <p class="fliesstext" data-text="KNOW_012">
-            Klostergärten verbinden Schönheit, Ordnung und Kontemplation. Sie
-            sind Ausdruck einer Gartenkultur, in der Natur, Symbolik und
-            Spiritualität seit Jahrhunderten miteinander verwoben sind.
-          </p>
-        </article>
-
-        <article class="feld">
-          <h2 class="feld-titel" data-text="KNOW_013">Klosterbotanik &amp; Heilpflanzen</h2>
-          <p class="fliesstext" data-text="KNOW_014">
-            Klostergärten bewahren ein einzigartiges Wissen über Heilpflanzen,
-            Kräuter, Kulturpflanzen und Biodiversität. Sie sind lebendige
-            Archive botanischer Erfahrung und pflanzlicher Vielfalt.
-          </p>
-        </article>
-
-        <article class="feld">
-          <h2 class="feld-titel" data-text="KNOW_015">Transformation &amp; Entwicklung</h2>
-          <p class="fliesstext" data-text="KNOW_016">
-            Einige Klostergärten der Schweiz befinden sich gegenwärtig in einem
-            Transformationsprozess. Sie entwickeln sich zu lebendigen Orten
-            sozialer Projekte, gemeinschaftlicher Bildung und neuer Formen des
-            Zusammenlebens. Dabei verbinden sie ihr historisches Erbe mit
-            zukunftsweisenden gesellschaftlichen Aufgaben.
-          </p>
-        </article>
-
-        <article class="feld">
-          <h2 class="feld-titel" data-text="KNOW_017">Kulinarik &amp; Klosterküche</h2>
-          <p class="fliesstext" data-text="KNOW_018">
-            Von Heilkräutern über Fastenspeisen bis zu regionalen
-            Spezialitäten: Die Klosterküchen der Schweiz erzählen eine
-            Geschichte von Ernährung, Genuss, Selbstversorgung und kulturellem
-            Wissen.
-          </p>
-        </article>
+        <div class="feld">
+          <h2 class="feld-titel" data-text="wissen.wissen-felder.kachel0.titel">Ästhetik &amp; Spiritualität</h2>
+          <p class="fliesstext" data-text="wissen.wissen-felder.kachel0.text">Klostergärten verbinden Schönheit, Ordnung und Kontemplation. Sie sind Ausdruck einer Gartenkultur, in der Natur, Symbolik und Spiritualität seit Jahrhunderten miteinander verwoben sind.</p>
+        </div>
+        <div class="feld">
+          <h2 class="feld-titel" data-text="wissen.wissen-felder.kachel1.titel">Klosterbotanik &amp; Heilpflanzen</h2>
+          <p class="fliesstext" data-text="wissen.wissen-felder.kachel1.text">Klostergärten bewahren ein einzigartiges Wissen über Heilpflanzen, Kräuter, Kulturpflanzen und Biodiversität. Sie sind lebendige Archive botanischer Erfahrung und pflanzlicher Vielfalt.</p>
+        </div>
+        <div class="feld">
+          <h2 class="feld-titel" data-text="wissen.wissen-felder.kachel2.titel">Transformation &amp; Entwicklung</h2>
+          <p class="fliesstext" data-text="wissen.wissen-felder.kachel2.text">Einige Klostergärten der Schweiz befinden sich gegenwärtig in einem Transformationsprozess. Sie entwickeln sich zu lebendigen Orten sozialer Projekte, gemeinschaftlicher Bildung und neuer Formen des Zusammenlebens. Dabei verbinden sie ihr historisches Erbe mit zukunftsweisenden gesellschaftlichen Aufgaben.</p>
+        </div>
+        <div class="feld">
+          <h2 class="feld-titel" data-text="wissen.wissen-felder.kachel3.titel">Kulinarik &amp; Klosterküche</h2>
+          <p class="fliesstext" data-text="wissen.wissen-felder.kachel3.text">Von Heilkräutern über Fastenspeisen bis zu regionalen Spezialitäten: Die Klosterküchen der Schweiz erzählen eine Geschichte von Ernährung, Genuss, Selbstversorgung und kulturellem Wissen.</p>
+        </div>
       </div>
     </section>
 
-    <!-- ===== Fusszeile (dunkles Band) =====
-         Von oben nach unten: Menue, Projektbeteiligte, Gestaltung,
-         zuunterst das Copyright. -->
     <footer class="band dunkel fusszeile">
-      <nav class="fuss-menue">
-        <a href="wissen.html" data-text="GLOBAL_002">Wissen</a>
-        <a href="mitgliedschaft.html" data-text="GLOBAL_003">Mitgliedschaft</a>
-        <a href="ueber-uns.html" data-text="GLOBAL_005">Über uns</a>
-        <a href="kontakt.html" data-text="GLOBAL_004">Kontakt</a>
-      </nav>
-
+      <nav class="fuss-menue"><a href="wissen.html" data-text="GLOBAL_002">Wissen</a><a href="mitgliedschaft.html" data-text="GLOBAL_003">Mitgliedschaft</a><a href="ueber-uns.html" data-text="GLOBAL_005">Über uns</a><a href="kontakt.html" data-text="GLOBAL_004">Kontakt</a></nav>
       <div class="fuss-angaben">
-        <p data-inhalt="fussProjekt" data-text="FUSS_PROJEKT">
-          Projekt von: Iris Becher, Barbara van der Meulen, Nicolaj van der
-          Meulen
-        </p>
-        <p data-inhalt="fussGestaltung" data-text="FUSS_DESIGN">Konzept und Design: nicolasbirrer.ch</p>
-        <p class="fuss-recht" data-inhalt="fussRecht" data-text="FUSS_RECHT">
-          © 2026 Klostergärten Schweiz. All rights reserved.
-        </p>
+        <p data-text="FUSS_PROJEKT">Projekt von: Iris Becher, Barbara van der Meulen, Nicolaj van der Meulen</p>
+        <p data-text="FUSS_DESIGN">Konzept und Design: nicolasbirrer.ch</p>
+        <p class="fuss-recht" data-text="FUSS_RECHT">© 2026 Klostergärten Schweiz. All rights reserved.</p>
       </div>
     </footer>
 
-    <!-- Das Burger-Menue auf dem Handy -->
+    <!-- Das Burger-Menü auf dem Handy -->
     <script src="js/menue.js"></script>
-
-    <!-- Die Taste P oeffnet die Praesentation -->
+    <!-- Die Taste P öffnet die Präsentation -->
     <script src="js/praesentation.js"></script>
-
-    <!-- Die Sprachwahl: zuerst die Uebersetzungen, dann das Skript, das
-         sie einsetzt. Beide vor schief.js - die schiefen Kanten sollen
-         die fertigen Texte messen. -->
-    <script src="js/uebersetzungen.js"></script>
+    <!-- Nimmt die Ladeanimation weg, sobald ein Foto da ist -->
+    <script src="js/bilder.js"></script>
+    <!-- Die Übersetzungen dieser Seiten -->
+    <script src="js/uebersetzungen-erzeugt.js"></script>
+    <!-- Die Sprachwahl. Vor schief.js, damit die Kanten die fertigen Texte messen -->
     <script src="js/sprache.js"></script>
-
-    <!-- Ganz zum Schluss: schneidet die schiefen Kanten, wenn alles steht -->
+    <!-- Schneidet die schiefen Kanten, wenn alles steht -->
     <script src="js/schief.js"></script>
-
-    <!-- GSAP liegt als Datei im Projekt, nicht in einer CDN: die Seite
-         soll sich per Doppelklick und ohne Netz oeffnen lassen. -->
     <script src="assets/js/gsap.min.js"></script>
     <script src="assets/js/ScrollTrigger.min.js"></script>
+    <!-- Blendet die Abschnitte beim Scrollen ein -->
     <script src="js/einblenden.js"></script>
-
-    <!-- Holt Texte und Bilder aus dem Sanity-Studio.
-         Muss nach schief.js, bilder.js und einblenden.js stehen:
-         inhalt.js ruft alle drei noch einmal auf, sobald die Texte
-         eingesetzt sind. -->
-    <script src="js/inhalt.js"></script>
+    <!-- Verschickt das Formular und meldet das Ergebnis auf der Seite -->
+    <script src="js/anmeldung.js"></script>
   </body>
 </html>

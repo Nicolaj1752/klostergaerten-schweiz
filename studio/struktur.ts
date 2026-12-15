@@ -2,38 +2,64 @@ import type {StructureResolver} from 'sanity/structure'
 
 // Die Liste links im Studio.
 //
-// Oben die festen Seiten: von jeder gibt es genau eine, deshalb fuehrt
-// der Eintrag direkt zum immer gleichen Dokument. Die Kennungen stehen
-// auch im HTML im Attribut data-seite - beide muessen uebereinstimmen,
-// sonst findet die Website ihre Texte nicht.
+// Oben "Seiten": dort steht jede Seite der Website, zusammengesetzt aus
+// Bausteinen. Hier arbeitet der Kunde.
 //
-// Darunter "Seiten": dort legt der Kunde neue Unterseiten an und stellt
-// sie aus Bausteinen zusammen.
-const FESTE_SEITEN = [
-  {id: 'allgemein', typ: 'allgemein', titel: 'Kopf- und Fusszeile'},
-  {id: 'seite-start', typ: 'seiteStart', titel: 'Startseite'},
-  {id: 'seite-wissen', typ: 'seiteWissen', titel: 'Wissen'},
-  {id: 'seite-mitgliedschaft', typ: 'seiteMitgliedschaft', titel: 'Mitgliedschaft'},
-  {id: 'seite-kontakt', typ: 'seiteKontakt', titel: 'Kontakt'},
-  {id: 'seite-ueber-uns', typ: 'seiteUeberUns', titel: 'Über uns'},
+// Darunter "Kopf- und Fusszeile": der Vereinsname, die beiden Menues und
+// die Zeilen zuunterst - sie gelten fuer alle Seiten gemeinsam.
+//
+// Zuunterst "Alte Fassung": die fuenf Dokumente, aus denen die Seiten
+// uebernommen wurden. Sie werden nicht mehr ausgeliefert und sind nur
+// noch das Sicherheitsnetz. Wenn der Baukasten eine Weile ohne Klagen
+// laeuft, koennen sie weg - dann faellt auch dieser Eintrag hier raus.
+const ALTE_SEITEN = [
+  {id: 'seite-start', typ: 'seiteStart', titel: 'Startseite (alt)'},
+  {id: 'seite-wissen', typ: 'seiteWissen', titel: 'Wissen (alt)'},
+  {id: 'seite-mitgliedschaft', typ: 'seiteMitgliedschaft', titel: 'Mitgliedschaft (alt)'},
+  {id: 'seite-kontakt', typ: 'seiteKontakt', titel: 'Kontakt (alt)'},
+  {id: 'seite-ueber-uns', typ: 'seiteUeberUns', titel: 'Über uns (alt)'},
 ]
 
 export const struktur: StructureResolver = (S) =>
   S.list()
     .title('Website')
     .items([
-      ...FESTE_SEITEN.map(function (seite) {
-        return S.listItem()
-          .title(seite.titel)
-          .id(seite.id)
-          .child(S.document().schemaType(seite.typ).documentId(seite.id).title(seite.titel))
-      }),
-
-      S.divider(),
-
-      // Hier darf der Kunde selbst anlegen, umbenennen und loeschen.
+      // Hier wird gearbeitet
       S.listItem()
         .title('Seiten')
         .id('seiten')
         .child(S.documentTypeList('seite').title('Seiten')),
+
+      S.listItem()
+        .title('Kopf- und Fusszeile')
+        .id('allgemein')
+        .child(
+          S.document()
+            .schemaType('allgemein')
+            .documentId('allgemein')
+            .title('Kopf- und Fusszeile'),
+        ),
+
+      S.divider(),
+
+      S.listItem()
+        .title('Alte Fassung')
+        .id('alt')
+        .child(
+          S.list()
+            .title('Alte Fassung')
+            .items(
+              ALTE_SEITEN.map(function (seite) {
+                return S.listItem()
+                  .title(seite.titel)
+                  .id(seite.id)
+                  .child(
+                    S.document()
+                      .schemaType(seite.typ)
+                      .documentId(seite.id)
+                      .title(seite.titel),
+                  )
+              }),
+            ),
+        ),
     ])

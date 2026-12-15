@@ -54,3 +54,39 @@ und `js/seitenrahmen.js`. Beide Dateien laufen an zwei Orten: hier im
 Erzeuger und im Browser für die Vorschau im Studio. Eine Fassung für
 beides – zwei liefen irgendwann auseinander, und dann zeigte die
 Vorschau etwas anderes als die fertige Seite.
+
+
+## Automatisch bauen, wenn jemand auf Publish klickt
+
+`.github/workflows/seiten-bauen.yml` erledigt das. Der Lauf holt das
+Projekt, erzeugt die Seiten und schreibt sie zurück. Von dort liefert
+GitHub Pages sie aus – zusammen ein bis drei Minuten nach dem Klick.
+
+Auslösen lässt er sich auf zwei Arten:
+
+**Von Hand** – auf GitHub im Reiter *Actions*, links *Seiten bauen*,
+rechts der Knopf *Run workflow*. Das funktioniert sofort.
+
+**Aus Sanity heraus**, über einen Webhook. Der muss einmal eingerichtet
+werden:
+
+1. Auf GitHub ein Token anlegen (Settings → Developer settings → Personal
+   access tokens → Fine-grained), Zugriff nur auf dieses Repository,
+   Recht *Contents: Read and write*.
+2. In Sanity unter *API → Webhooks* einen neuen Webhook anlegen:
+
+   | Feld | Wert |
+   |---|---|
+   | URL | `https://api.github.com/repos/Nicolaj1752/klostergaerten-schweiz/dispatches` |
+   | Dataset | `production` |
+   | Trigger on | Create, Update, Delete |
+   | Filter | `_type == "seite" \|\| _type == "allgemein"` |
+   | HTTP method | `POST` |
+   | HTTP headers | `Authorization: Bearer <das Token>`<br>`Accept: application/vnd.github+json` |
+   | Projection | `{"event_type": "sanity-publish"}` |
+
+Der Filter ist wichtig: ohne ihn liefe der Bau auch dann, wenn jemand
+bloss ein Bild hochlädt.
+
+**Das Token gehört nicht ins Repository.** Es steht nur im Webhook-
+Formular bei Sanity. Dieses Repository ist öffentlich.

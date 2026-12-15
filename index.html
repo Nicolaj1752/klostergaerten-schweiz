@@ -1,4 +1,10 @@
 <!doctype html>
+<!--
+  ERZEUGT aus erzeuger/vorlage.html - nicht von Hand ändern.
+  Beim nächsten Lauf von erzeuger/erzeuge-seiten.js wäre jede Änderung
+  wieder weg. Wer am Rahmen etwas ändern will, bearbeitet die Vorlage.
+  Was die Platzhalter bedeuten, steht in erzeuger/LIESMICH.md.
+-->
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
@@ -7,7 +13,7 @@
 
     <!-- Was Google und die sozialen Netze anzeigen -->
     <meta name="description" content="Der Verein Klostergärten Schweiz dokumentiert die Klostergärten der Schweiz, ihre Geschichte und ihre gegenwärtige Entwicklung – als Kulturerbe, Wissensraum und Ort der Begegnung." />
-    <link rel="canonical" href="https://xn--klostergrten-ncb.ch/" />
+    <link rel="canonical" href="https://klostergaerten.ch/" />
 
     <!-- Vorschau beim Teilen (Facebook, LinkedIn, WhatsApp) -->
     <meta property="og:type" content="website" />
@@ -15,17 +21,17 @@
     <meta property="og:locale" content="de_CH" />
     <meta property="og:title" content="Klostergärten Schweiz" />
     <meta property="og:description" content="Der Verein Klostergärten Schweiz dokumentiert die Klostergärten der Schweiz, ihre Geschichte und ihre gegenwärtige Entwicklung – als Kulturerbe, Wissensraum und Ort der Begegnung." />
-    <meta property="og:url" content="https://xn--klostergrten-ncb.ch/" />
-    <meta property="og:image" content="https://xn--klostergrten-ncb.ch/assets/bilder/social-preview.jpg" />
+    <meta property="og:url" content="https://klostergaerten.ch/" />
+    <meta property="og:image" content="https://klostergaerten.ch/assets/bilder/social-preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Holzlaube an der Klostermauer, umgeben von alten Bäumen und Wiese" />
 
-    <!-- Dasselbe fuer X/Twitter -->
+    <!-- Dasselbe für X/Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Klostergärten Schweiz" />
     <meta name="twitter:description" content="Der Verein Klostergärten Schweiz dokumentiert die Klostergärten der Schweiz, ihre Geschichte und ihre gegenwärtige Entwicklung – als Kulturerbe, Wissensraum und Ort der Begegnung." />
-    <meta name="twitter:image" content="https://xn--klostergrten-ncb.ch/assets/bilder/social-preview.jpg" />
+    <meta name="twitter:image" content="https://klostergaerten.ch/assets/bilder/social-preview.jpg" />
 
     <!-- Das Zeichen im Browser-Tab: das Keyvisual als kleine Marke -->
     <link rel="icon" href="assets/bilder/favicon-32.png" sizes="32x32" type="image/png" />
@@ -33,364 +39,136 @@
     <link rel="apple-touch-icon" href="assets/bilder/favicon-180.png" />
     <meta name="theme-color" content="#FDFFEA" />
 
-    <!-- Strukturierte Daten: sagen Google, dass hinter der Seite ein Verein
-         steht. Damit kann die Suchmaschine Name, Zweck und Kontakt sicher
-         zuordnen, statt sie aus dem Fliesstext zu raten. -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Verein Klostergärten Schweiz",
-        "alternateName": "Klostergärten Schweiz",
-        "url": "https://xn--klostergrten-ncb.ch/",
-        "logo": "https://xn--klostergrten-ncb.ch/assets/bilder/favicon-512.png",
-        "image": "https://xn--klostergrten-ncb.ch/assets/bilder/social-preview.jpg",
-        "email": "info@klostergaerten.ch",
-        "description": "Der Verein Klostergärten Schweiz dokumentiert, erforscht und vermittelt die Klostergärten der Schweiz als Orte von Wissen, Pflanzen- und Sozialkultur, Ernährung und Spiritualität.",
-        "areaServed": "CH"
-      }
-    </script>
-
     <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body data-seite="seite-start">
-    <!-- ===== Startbild: Kopfzeile, Keyvisual, Titel ===== -->
+  <body>
+    <!-- ===== Von hier an erzeugt. Nicht von Hand ändern: beim nächsten
+         Lauf des Erzeugers wäre die Änderung wieder weg. ===== -->
     <section class="hero">
       <header class="kopf">
-        <div class="kopf-name" data-inhalt="vereinsname" data-text="GLOBAL_010">Verein Klostergärten Schweiz</div>
-
-        <!-- Nur auf dem Handy sichtbar. Die drei Balken schneidet
-             schief.js leicht schraeg an, wie alles andere auch. -->
-        <button
-          class="burger"
-          id="burger"
-          aria-expanded="false"
-          aria-controls="hauptmenue"
-          aria-label="Menü öffnen"
-        >
-          <span class="burger-balken"></span>
-          <span class="burger-balken"></span>
-          <span class="burger-balken"></span>
-        </button>
-
+        <div class="kopf-name" data-text="GLOBAL_010">Verein Klostergärten Schweiz</div>
+        <button class="burger" id="burger" aria-expanded="false" aria-controls="hauptmenue" aria-label="Menü öffnen"><span class="burger-balken"></span><span class="burger-balken"></span><span class="burger-balken"></span></button>
         <nav id="hauptmenue" class="hauptmenue">
           <ul class="kopf-menue">
-            <!-- Nur im Burger-Menue sichtbar: auf breiten Schirmen fuehrt
-                 der Vereinsname links zurueck auf die Startseite. -->
-            <li class="nur-menue">
-              <a href="index.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_001">Startseite</span></a
-              >
-            </li>
-            <li>
-              <a href="wissen.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_002">Wissen</span></a
-              >
-            </li>
-            <li>
-              <a href="mitgliedschaft.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_003">Mitgliedschaft</span></a
-              >
-            </li>
-            <li>
-              <a href="kontakt.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_004">Kontakt</span></a
-              >
-            </li>
-            <li>
-              <a href="ueber-uns.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_005">Über uns</span></a
-              >
-            </li>
+            <li class="nur-menue"><a class="knopf" href="index.html"><span class="knopf-text" data-text="GLOBAL_001">Startseite</span></a></li>
+            <li><a class="knopf" href="wissen.html"><span class="knopf-text" data-text="GLOBAL_002">Wissen</span></a></li>
+            <li><a class="knopf" href="mitgliedschaft.html"><span class="knopf-text" data-text="GLOBAL_003">Mitgliedschaft</span></a></li>
+            <li><a class="knopf" href="kontakt.html"><span class="knopf-text" data-text="GLOBAL_004">Kontakt</span></a></li>
+            <li><a class="knopf" href="ueber-uns.html"><span class="knopf-text" data-text="GLOBAL_005">Über uns</span></a></li>
           </ul>
-
-          <!-- ===== Sprachwahl =====
-               Vier Knoepfe: Deutsch, Italienisch, Franzoesisch, Englisch.
-               Der gewaehlte ist ein gefuelltes Kaestchen wie die
-               Menuepunkte, die anderen stehen als Schrift da.
-               js/sprache.js tauscht die Texte aus und merkt sich die
-               Wahl, damit sie auf der naechsten Seite stehen bleibt. -->
           <div class="sprachwahl" role="group" aria-label="Sprache">
-            <button
-              type="button"
-              class="knopf sprache-knopf"
-              data-sprache="de"
-              lang="de"
-              aria-label="Deutsch"
-              aria-pressed="true"
-            >
-              <span class="knopf-text">DE</span>
-            </button>
-            <button
-              type="button"
-              class="knopf sprache-knopf"
-              data-sprache="it"
-              lang="it"
-              aria-label="Italiano"
-              aria-pressed="false"
-            >
-              <span class="knopf-text">IT</span>
-            </button>
-            <button
-              type="button"
-              class="knopf sprache-knopf"
-              data-sprache="fr"
-              lang="fr"
-              aria-label="Français"
-              aria-pressed="false"
-            >
-              <span class="knopf-text">FR</span>
-            </button>
-            <button
-              type="button"
-              class="knopf sprache-knopf"
-              data-sprache="en"
-              lang="en"
-              aria-label="English"
-              aria-pressed="false"
-            >
-              <span class="knopf-text">EN</span>
-            </button>
+            <button type="button" class="knopf sprache-knopf" data-sprache="de" lang="de" aria-label="Deutsch" aria-pressed="true"><span class="knopf-text">DE</span></button>
+            <button type="button" class="knopf sprache-knopf" data-sprache="it" lang="it" aria-label="Italiano" aria-pressed="false"><span class="knopf-text">IT</span></button>
+            <button type="button" class="knopf sprache-knopf" data-sprache="fr" lang="fr" aria-label="Français" aria-pressed="false"><span class="knopf-text">FR</span></button>
+            <button type="button" class="knopf sprache-knopf" data-sprache="en" lang="en" aria-label="English" aria-pressed="false"><span class="knopf-text">EN</span></button>
           </div>
         </nav>
       </header>
-
-      <!-- Leer im HTML: keyvisual.js zeichnet bei jedem Laden eine neue Variante -->
-      <svg
-        class="keyvisual"
-        role="img"
-        aria-label="Abstrakter Klostergarten von oben"
-      ></svg>
-
-      <!-- Der Klosterindex auf dem Handy: dort steht er unter der
-           Zeichnung statt darin. keyvisual.js schreibt dieselben Zeilen
-           hier hinein, das CSS zeigt je nach Breite die eine oder die
-           andere Fassung. Leer im HTML, wie das Visual darüber. -->
+      <svg class="keyvisual" role="img" aria-label="Abstrakter Klostergarten von oben"></svg>
       <p class="garten-index"></p>
-
-      <h1 class="titel" data-inhalt="titel" data-text="HOME_001">Klostergärten Schweiz</h1>
+      <h1 class="titel" data-text="start.titel">Klostergärten Schweiz</h1>
     </section>
 
-    <!-- ===== Was wir machen ===== -->
-    <section class="block was-wir-machen">
-      <p class="marke" data-inhalt="machenMarke" data-text="HOME_002">Was wir machen</p>
-
+    <section class="block">
+      <p class="marke" data-text="start.start-machen.marke">Was wir machen</p>
       <div class="machen-reihe">
-        <h2 class="aussage" data-inhalt="machenAussage" data-text="HOME_003">
-          Wir dokumentieren, erforschen und vermitteln die Klostergärten der
-          Schweiz als lebendige Orte von Wissen, Pflanzen- und Sozialkultur,
-          Ernährung und Spiritualität.
-        </h2>
-
-        <div class="machen-knopf">
-          <a
-            href="mitgliedschaft.html"
-            class="knopf knopf-gross"
-            data-ziel="machenKnopfZiel"
-            ><span class="knopf-text" data-inhalt="machenKnopfText" data-text="GLOBAL_006"
-              >Werde Mitglied</span
-            ></a
-          >
-        </div>
+        <h2 class="aussage" data-text="start.start-machen.aussage">Wir dokumentieren, erforschen und vermitteln die Klostergärten der Schweiz als lebendige Orte von Wissen, Pflanzen- und Sozialkultur, Ernährung und Spiritualität.</h2>
+        <div class="machen-knopf"><a class="knopf knopf-gross" href="mitgliedschaft.html"><span class="knopf-text" data-text="start.start-machen.knopf">Werde Mitglied</span></a></div>
       </div>
     </section>
 
-    <!-- ===== Grosses Bild mit Angaben ===== -->
     <section class="schau">
       <div class="schau-buehne bild">
-        <img
-          data-bild="schauBild"
-          src="assets/bilder/garten-gross.jpg"
-          alt="Holzlaube an der Klostermauer, umgeben von alten Bäumen und Wiese"
-        />
+        <img src="https://cdn.sanity.io/images/ag1064vs/production/ef61976fff54b1f1e5efb791b21cedb77bafbb88-4032x3024.jpg?w=1600&amp;auto=format" alt="Holzlaube an der Klostermauer, umgeben von alten Bäumen und Wiese" />
       </div>
-
-      <!-- Zwei Spalten, damit die Angaben rechts auf derselben Kante
-         beginnen wie die Fliesstexte weiter unten. -->
       <div class="schau-fuss">
         <div class="schau-info">
           <div>Benediktinerinnenkloster Au, SZ</div>
         </div>
-
-        <p class="schau-text" data-inhalt="schauText" data-text="HOME_007">
-          Klostergärten gehören zu den ältesten Kulturräumen der Schweiz.
-        </p>
+        <p class="schau-text" data-text="start.start-schau.text">Klostergärten gehören zu den ältesten Kulturräumen der Schweiz.</p>
       </div>
     </section>
 
-    <!-- ===== Vision (dunkles Band) ===== -->
     <section class="band block dunkel">
-      <p class="marke" data-inhalt="visionMarke" data-text="HOME_008">Vision</p>
-
+      <p class="marke" data-text="start.start-vision.marke">Vision</p>
       <div class="zwei-spalten">
-        <h2 class="aussage" data-inhalt="visionAussage" data-text="HOME_009">
-          Das Projekt dokumentiert Klostergärten, ihre Geschichte und ihre
-          gegenwärtige Entwicklung.
-        </h2>
-
-        <p class="fliesstext" data-inhalt="visionFliesstext" data-text="HOME_010">
-          Zugleich schafft es einen Ort der Begegnung für Menschen, die sich für
-          Gartenkultur, Biodiversität, Kulinarik, Heilpflanzen, Spiritualität
-          und klösterliche Wissensgeschichte interessieren. So werden bestehende
-          Initiativen sichtbar gemacht, neue Kooperationen angeregt und Impulse
-          für den Erhalt und die Weiterentwicklung dieses einzigartigen
-          Kulturerbes gegeben.
-        </p>
+        <h2 class="aussage" data-text="start.start-vision.aussage">Das Projekt dokumentiert Klostergärten, ihre Geschichte und ihre gegenwärtige Entwicklung.</h2>
+        <p class="fliesstext tief" data-text="start.start-vision.begleittext">Zugleich schafft es einen Ort der Begegnung für Menschen, die sich für Gartenkultur, Biodiversität, Kulinarik, Heilpflanzen, Spiritualität und klösterliche Wissensgeschichte interessieren. So werden bestehende Initiativen sichtbar gemacht, neue Kooperationen angeregt und Impulse für den Erhalt und die Weiterentwicklung dieses einzigartigen Kulturerbes gegeben.</p>
       </div>
     </section>
 
-    <!-- ===== Plattform ===== -->
     <section class="block">
-      <p class="marke" data-inhalt="plattformMarke" data-text="HOME_011">Plattform</p>
-
+      <p class="marke" data-text="start.start-plattform.marke">Plattform</p>
       <div class="zwei-spalten">
-        <h2 class="aussage" data-inhalt="plattformAussage" data-text="HOME_012">
-          Hier entsteht ein lebendiges Inventar und Kulturportal, das Forschung,
-          Vermittlung, Vernetzung und gesellschaftliches Engagement
-          zusammenführt.
-        </h2>
-
-        <p class="fliesstext tief" data-inhalt="plattformFliesstext" data-text="HOME_013">
-          Über Jahrhunderte wurden in Klostergärten Heilpflanzen kultiviert, Nahrung
-          produziert, Wissen bewahrt und Erfahrungen weitergegeben. Heute
-          befindet sich dieses kulturelle Erbe in einem tiefgreifenden Wandel.
-          Einige Klostergärten sind bereits verschwunden, andere haben sich über
-          Jahrhunderte immer wieder neu erfunden.
-        </p>
+        <h2 class="aussage" data-text="start.start-plattform.aussage">Hier entsteht ein lebendiges Inventar und Kulturportal, das Forschung, Vermittlung, Vernetzung und gesellschaftliches Engagement zusammenführt.</h2>
+        <p class="fliesstext tief" data-text="start.start-plattform.begleittext">Über Jahrhunderte wurden in Klostergärten Heilpflanzen kultiviert, Nahrung produziert, Wissen bewahrt und Erfahrungen weitergegeben. Heute befindet sich dieses kulturelle Erbe in einem tiefgreifenden Wandel. Einige Klostergärten sind bereits verschwunden, andere haben sich über Jahrhunderte immer wieder neu erfunden.</p>
       </div>
     </section>
 
-    <!-- ===== Eindruecke ===== -->
     <section class="block">
-      <p class="marke" data-inhalt="eindrueckeMarke" data-text="HOME_014">Eindrücke</p>
-
+      <p class="marke" data-text="start.start-eindruecke.marke">Eindrücke</p>
       <div class="bilder-raster">
         <div class="bild bild-laedt">
-          <img
-            loading="lazy"
-            src="assets/bilder/eindruck-1.jpg"
-            alt="Klostergebäude mit roten Fensterläden hinter einer blühenden Obstwiese"
-          />
+          <img loading="lazy" src="https://cdn.sanity.io/images/ag1064vs/production/0cd16c5259aac742da95a63bc9a1e0fe00cbf1f6-5712x4284.jpg?w=1600&amp;auto=format" alt="Klostergebäude mit roten Fensterläden hinter einer blühenden Obstwiese" />
         </div>
         <div class="bild bild-laedt">
-          <img
-            loading="lazy"
-            src="assets/bilder/eindruck-2.jpg"
-            alt="Gotischer Kreuzgang mit Türmchen, davor der grüne Innenhof"
-          />
+          <img loading="lazy" src="https://cdn.sanity.io/images/ag1064vs/production/3ecd218b86bba5fcf5c8a725bcb76cb29498b03a-3024x4032.jpg?w=1600&amp;auto=format" alt="Gotischer Kreuzgang mit Türmchen, davor der grüne Innenhof" />
         </div>
         <div class="bild bild-laedt">
-          <img
-            loading="lazy"
-            src="assets/bilder/eindruck-3.jpg"
-            alt="Weg durch einen Kräutergarten mit geschnittenen Hecken neben dem Klosterhaus"
-          />
+          <img loading="lazy" src="https://cdn.sanity.io/images/ag1064vs/production/e2f14ac60f7e0a1ce79c36c26acd522bc560ebfd-1600x1200.jpg?w=1600&amp;auto=format" alt="Weg durch einen Kräutergarten mit geschnittenen Hecken neben dem Klosterhaus" />
         </div>
         <div class="bild bild-laedt">
-          <img
-            loading="lazy"
-            src="assets/bilder/eindruck-4.jpg"
-            alt="Alte Steintreppe am Waldrand, davor eine Blumenwiese"
-          />
+          <img loading="lazy" src="https://cdn.sanity.io/images/ag1064vs/production/f8a21e8eabe1905a57756296f77428ea1d1bfc17-2835x2268.jpg?w=1600&amp;auto=format" alt="Kreuzgarten mit geschnittenen Buchshecken und Brunnen in der Mitte" />
         </div>
         <div class="bild bild-laedt">
-          <img
-            loading="lazy"
-            src="assets/bilder/hauterive-1.jpg"
-            alt="Blick durch die Säulenbogen des Kreuzgangs in den Klosterhof"
-          />
+          <img loading="lazy" src="https://cdn.sanity.io/images/ag1064vs/production/bfa959298261cdc47ecd71e6ce91fd93d8c32ca1-4032x3024.jpg?w=1600&amp;auto=format" alt="Alte Steintreppe am Waldrand, davor eine Blumenwiese" />
         </div>
         <div class="bild bild-laedt">
-          <img
-            loading="lazy"
-            src="assets/bilder/hauterive-2.jpg"
-            alt="Kreuzgarten mit geschnittenen Buchshecken und Brunnen in der Mitte"
-          />
+          <img loading="lazy" src="https://cdn.sanity.io/images/ag1064vs/production/fd7506e48080ce4ccb0b2250360727dbd024a8fb-2835x2268.jpg?w=1600&amp;auto=format" alt="Blick durch die Säulenbogen des Kreuzgangs in den Klosterhof" />
         </div>
       </div>
     </section>
 
-    <!-- ===== Wandel (dunkles Band) ===== -->
     <section class="band block dunkel">
-      <p class="marke" data-inhalt="wandelMarke" data-text="HOME_015">Wandel</p>
-
-      <h2 class="aussage aussage-halb" data-inhalt="wandelAussage" data-text="HOME_016">
-        Einige Klostergärten sind bereits verschwunden, andere müssen sich an
-        veränderte klimatische und gesellschaftliche Bedingungen anpassen.
-      </h2>
+      <p class="marke" data-text="start.start-wandel.marke">Wandel</p>
+      <h2 class="aussage aussage-halb" data-text="start.start-wandel.aussage">Einige Klostergärten sind bereits verschwunden, andere müssen sich an veränderte klimatische und gesellschaftliche Bedingungen anpassen.</h2>
     </section>
 
-    <!-- ===== Aufruf ===== -->
     <section class="block aufruf">
-      <p class="aussage aufruf-text" data-inhalt="aufrufText" data-text="HOME_017">
-        Klostergärten sind ein gefährdetes Kulturerbe. <br />
-        Wir dokumentieren sie erstmals umfassend, <br />
-        in einer Buchpublikation (2028). <br />
-        Mitglieder finanzieren, tragen und <br />
-        vernetzen dieses Projekt.
-      </p>
-
-      <a
-        href="mitgliedschaft.html"
-        class="knopf knopf-gross"
-        data-ziel="aufrufKnopfZiel"
-        ><span class="knopf-text" data-inhalt="aufrufKnopfText" data-text="GLOBAL_006">Werde Mitglied</span></a
-      >
+      <p class="aussage aufruf-text" data-text="start.start-aufruf.text">Klostergärten sind ein gefährdetes Kulturerbe. <br />Wir dokumentieren sie erstmals umfassend, <br />in einer Buchpublikation (2028). <br />Mitglieder finanzieren, tragen und <br />vernetzen dieses Projekt.</p>
+      <a class="knopf knopf-gross" href="mitgliedschaft.html"><span class="knopf-text" data-text="start.start-aufruf.knopf">Werde Mitglied</span></a>
     </section>
 
-    <!-- ===== Fusszeile (dunkles Band) =====
-         Von oben nach unten: Menue, Projektbeteiligte, Gestaltung,
-         zuunterst das Copyright. -->
     <footer class="band dunkel fusszeile">
-      <nav class="fuss-menue">
-        <a href="wissen.html" data-text="GLOBAL_002">Wissen</a>
-        <a href="mitgliedschaft.html" data-text="GLOBAL_003">Mitgliedschaft</a>
-        <a href="ueber-uns.html" data-text="GLOBAL_005">Über uns</a>
-        <a href="kontakt.html" data-text="GLOBAL_004">Kontakt</a>
-      </nav>
-
+      <nav class="fuss-menue"><a href="wissen.html" data-text="GLOBAL_002">Wissen</a><a href="mitgliedschaft.html" data-text="GLOBAL_003">Mitgliedschaft</a><a href="ueber-uns.html" data-text="GLOBAL_005">Über uns</a><a href="kontakt.html" data-text="GLOBAL_004">Kontakt</a></nav>
       <div class="fuss-angaben">
-        <p data-inhalt="fussProjekt" data-text="FUSS_PROJEKT">
-          Projekt von: Iris Becher, Barbara van der Meulen, Nicolaj van der
-          Meulen
-        </p>
-        <p data-inhalt="fussGestaltung" data-text="FUSS_DESIGN">Konzept und Design: nicolasbirrer.ch</p>
-        <p class="fuss-recht" data-inhalt="fussRecht" data-text="FUSS_RECHT">
-          © 2026 Klostergärten Schweiz. All rights reserved.
-        </p>
+        <p data-text="FUSS_PROJEKT">Projekt von: Iris Becher, Barbara van der Meulen, Nicolaj van der Meulen</p>
+        <p data-text="FUSS_DESIGN">Konzept und Design: nicolasbirrer.ch</p>
+        <p class="fuss-recht" data-text="FUSS_RECHT">© 2026 Klostergärten Schweiz. All rights reserved.</p>
       </div>
     </footer>
 
     <!-- Zuerst die Klosterliste, keyvisual.js greift darauf zu -->
     <script src="js/kloester.js"></script>
+    <!-- Das generative Keyvisual -->
     <script src="js/keyvisual.js"></script>
-    <script src="js/bilder.js"></script>
-
-    <!-- Das Burger-Menue auf dem Handy -->
+    <!-- Das Burger-Menü auf dem Handy -->
     <script src="js/menue.js"></script>
-
-    <!-- Die Taste P oeffnet die Praesentation -->
+    <!-- Die Taste P öffnet die Präsentation -->
     <script src="js/praesentation.js"></script>
-
-    <!-- Die Sprachwahl: zuerst die Uebersetzungen, dann das Skript, das
-         sie einsetzt. Beide vor schief.js - die schiefen Kanten sollen
-         die fertigen Texte messen. -->
-    <script src="js/uebersetzungen.js"></script>
+    <!-- Nimmt die Ladeanimation weg, sobald ein Foto da ist -->
+    <script src="js/bilder.js"></script>
+    <!-- Die Übersetzungen dieser Seiten -->
+    <script src="js/uebersetzungen-erzeugt.js"></script>
+    <!-- Die Sprachwahl. Vor schief.js, damit die Kanten die fertigen Texte messen -->
     <script src="js/sprache.js"></script>
-
-    <!-- Ganz zum Schluss: schneidet die schiefen Kanten, wenn alles steht -->
+    <!-- Schneidet die schiefen Kanten, wenn alles steht -->
     <script src="js/schief.js"></script>
-
-    <!-- GSAP liegt als Datei im Projekt, nicht in einer CDN: die Seite
-         soll sich per Doppelklick und ohne Netz oeffnen lassen. -->
     <script src="assets/js/gsap.min.js"></script>
     <script src="assets/js/ScrollTrigger.min.js"></script>
+    <!-- Blendet die Abschnitte beim Scrollen ein -->
     <script src="js/einblenden.js"></script>
-
-    <!-- Holt Texte und Bilder aus dem Sanity-Studio.
-         Muss nach schief.js, bilder.js und einblenden.js stehen:
-         inhalt.js ruft alle drei noch einmal auf, sobald die Texte
-         eingesetzt sind. -->
-    <script src="js/inhalt.js"></script>
+    <!-- Verschickt das Formular und meldet das Ergebnis auf der Seite -->
+    <script src="js/anmeldung.js"></script>
   </body>
 </html>

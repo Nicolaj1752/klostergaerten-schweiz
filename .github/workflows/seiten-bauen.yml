@@ -1,0 +1,60 @@
+# Baut die Seiten neu, wenn im Studio auf Publish geklickt wird.
+#
+# Ausgeloest wird der Lauf von einem Webhook aus Sanity (siehe
+# erzeuger/LIESMICH.md). Von Hand geht es ueber den Knopf "Run workflow"
+# im Reiter Actions auf GitHub.
+#
+# Der Erzeuger braucht keine npm-Pakete - deshalb gibt es hier keinen
+# Installationsschritt. Node allein genuegt.
+
+name: Seiten bauen
+
+on:
+  # Der Webhook aus Sanity
+  repository_dispatch:
+    types: [sanity-publish]
+
+  # Von Hand im Reiter Actions
+  workflow_dispatch:
+
+# Der Lauf schreibt in das Repository zurueck, dafuer braucht er Schreibrecht.
+permissions:
+  contents: write
+
+# Klickt jemand zweimal kurz hintereinander auf Publish, laeuft nur der
+# zweite Lauf zu Ende. Sonst schrieben sich zwei Laeufe gegenseitig um.
+concurrency:
+  group: seiten-bauen
+  cancel-in-progress: true
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Projekt holen
+        uses: actions/checkout@v4
+
+      - name: Node bereitstellen
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Seiten erzeugen
+        run: node erzeuger/erzeuge-seiten.js
+
+      - name: Aenderungen zurueckschreiben
+        run: |
+          git config user.name "Klostergaerten Studio"
+          git config user.email "noreply@klostergaerten.ch"
+
+          # Hat sich nichts geaendert, gibt es nichts zu committen.
+          # Ohne diese Pruefung bricht der Lauf mit einem Fehler ab.
+          if git diff --quiet; then
+            echo "Keine Aenderungen - die Seiten sind bereits aktuell."
+            exit 0
+          fi
+
+          git add -A
+          git commit -m "Seiten aus dem Studio erzeugt"
+          git push

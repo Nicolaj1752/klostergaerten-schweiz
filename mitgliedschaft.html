@@ -1,4 +1,10 @@
 <!doctype html>
+<!--
+  ERZEUGT aus erzeuger/vorlage.html - nicht von Hand ändern.
+  Beim nächsten Lauf von erzeuger/erzeuge-seiten.js wäre jede Änderung
+  wieder weg. Wer am Rahmen etwas ändern will, bearbeitet die Vorlage.
+  Was die Platzhalter bedeuten, steht in erzeuger/LIESMICH.md.
+-->
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
@@ -6,26 +12,26 @@
     <title>Mitgliedschaft – Klostergärten Schweiz</title>
 
     <!-- Was Google und die sozialen Netze anzeigen -->
-    <meta name="description" content="Werden Sie Mitglied des Vereins Klostergärten Schweiz und helfen Sie mit, ein gefährdetes Kulturerbe zu bewahren und sichtbar zu machen." />
-    <link rel="canonical" href="https://xn--klostergrten-ncb.ch/mitgliedschaft.html" />
+    <meta name="description" content="Mitglied werden beim Verein Klostergärten Schweiz: Beiträge, Vorteile und die Unterstützung der Publikation 2028." />
+    <link rel="canonical" href="https://klostergaerten.ch/mitgliedschaft.html" />
 
     <!-- Vorschau beim Teilen (Facebook, LinkedIn, WhatsApp) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Klostergärten Schweiz" />
     <meta property="og:locale" content="de_CH" />
     <meta property="og:title" content="Mitgliedschaft – Klostergärten Schweiz" />
-    <meta property="og:description" content="Werden Sie Mitglied des Vereins Klostergärten Schweiz und helfen Sie mit, ein gefährdetes Kulturerbe zu bewahren und sichtbar zu machen." />
-    <meta property="og:url" content="https://xn--klostergrten-ncb.ch/mitgliedschaft.html" />
-    <meta property="og:image" content="https://xn--klostergrten-ncb.ch/assets/bilder/social-preview.jpg" />
+    <meta property="og:description" content="Mitglied werden beim Verein Klostergärten Schweiz: Beiträge, Vorteile und die Unterstützung der Publikation 2028." />
+    <meta property="og:url" content="https://klostergaerten.ch/mitgliedschaft.html" />
+    <meta property="og:image" content="https://klostergaerten.ch/assets/bilder/social-preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Holzlaube an der Klostermauer, umgeben von alten Bäumen und Wiese" />
 
-    <!-- Dasselbe fuer X/Twitter -->
+    <!-- Dasselbe für X/Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Mitgliedschaft – Klostergärten Schweiz" />
-    <meta name="twitter:description" content="Werden Sie Mitglied des Vereins Klostergärten Schweiz und helfen Sie mit, ein gefährdetes Kulturerbe zu bewahren und sichtbar zu machen." />
-    <meta name="twitter:image" content="https://xn--klostergrten-ncb.ch/assets/bilder/social-preview.jpg" />
+    <meta name="twitter:description" content="Mitglied werden beim Verein Klostergärten Schweiz: Beiträge, Vorteile und die Unterstützung der Publikation 2028." />
+    <meta name="twitter:image" content="https://klostergaerten.ch/assets/bilder/social-preview.jpg" />
 
     <!-- Das Zeichen im Browser-Tab: das Keyvisual als kleine Marke -->
     <link rel="icon" href="assets/bilder/favicon-32.png" sizes="32x32" type="image/png" />
@@ -35,454 +41,158 @@
 
     <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body data-seite="seite-mitgliedschaft">
-    <!-- ===== Kopfzeile =====
-         Wie auf den anderen Unterseiten: ohne Keyvisual und ohne Titel,
-         die Untertitel gliedern die Seite allein. -->
+  <body>
+    <!-- ===== Von hier an erzeugt. Nicht von Hand ändern: beim nächsten
+         Lauf des Erzeugers wäre die Änderung wieder weg. ===== -->
     <section class="hero-innen hero-ohne-titel">
       <header class="kopf">
-        <div class="kopf-name">
-          <a href="index.html" data-inhalt="vereinsname" data-text="GLOBAL_010"
-            >Verein Klostergärten Schweiz</a
-          >
-        </div>
-
-        <!-- Nur auf dem Handy sichtbar. Die drei Balken schneidet
-             schief.js leicht schraeg an, wie alles andere auch. -->
-        <button
-          class="burger"
-          id="burger"
-          aria-expanded="false"
-          aria-controls="hauptmenue"
-          aria-label="Menü öffnen"
-        >
-          <span class="burger-balken"></span>
-          <span class="burger-balken"></span>
-          <span class="burger-balken"></span>
-        </button>
-
+        <div class="kopf-name" data-text="GLOBAL_010">Verein Klostergärten Schweiz</div>
+        <button class="burger" id="burger" aria-expanded="false" aria-controls="hauptmenue" aria-label="Menü öffnen"><span class="burger-balken"></span><span class="burger-balken"></span><span class="burger-balken"></span></button>
         <nav id="hauptmenue" class="hauptmenue">
           <ul class="kopf-menue">
-            <!-- Nur im Burger-Menue sichtbar: auf breiten Schirmen fuehrt
-                 der Vereinsname links zurueck auf die Startseite. -->
-            <li class="nur-menue">
-              <a href="index.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_001">Startseite</span></a
-              >
-            </li>
-            <li>
-              <a href="wissen.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_002">Wissen</span></a
-              >
-            </li>
-            <li>
-              <a href="mitgliedschaft.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_003">Mitgliedschaft</span></a
-              >
-            </li>
-            <li>
-              <a href="kontakt.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_004">Kontakt</span></a
-              >
-            </li>
-            <li>
-              <a href="ueber-uns.html" class="knopf"
-                ><span class="knopf-text" data-text="GLOBAL_005">Über uns</span></a
-              >
-            </li>
+            <li class="nur-menue"><a class="knopf" href="index.html"><span class="knopf-text" data-text="GLOBAL_001">Startseite</span></a></li>
+            <li><a class="knopf" href="wissen.html"><span class="knopf-text" data-text="GLOBAL_002">Wissen</span></a></li>
+            <li><a class="knopf" href="mitgliedschaft.html"><span class="knopf-text" data-text="GLOBAL_003">Mitgliedschaft</span></a></li>
+            <li><a class="knopf" href="kontakt.html"><span class="knopf-text" data-text="GLOBAL_004">Kontakt</span></a></li>
+            <li><a class="knopf" href="ueber-uns.html"><span class="knopf-text" data-text="GLOBAL_005">Über uns</span></a></li>
           </ul>
-
-          <!-- ===== Sprachwahl =====
-               Vier Knoepfe: Deutsch, Italienisch, Franzoesisch, Englisch.
-               Der gewaehlte ist ein gefuelltes Kaestchen wie die
-               Menuepunkte, die anderen stehen als Schrift da.
-               js/sprache.js tauscht die Texte aus und merkt sich die
-               Wahl, damit sie auf der naechsten Seite stehen bleibt. -->
           <div class="sprachwahl" role="group" aria-label="Sprache">
-            <button
-              type="button"
-              class="knopf sprache-knopf"
-              data-sprache="de"
-              lang="de"
-              aria-label="Deutsch"
-              aria-pressed="true"
-            >
-              <span class="knopf-text">DE</span>
-            </button>
-            <button
-              type="button"
-              class="knopf sprache-knopf"
-              data-sprache="it"
-              lang="it"
-              aria-label="Italiano"
-              aria-pressed="false"
-            >
-              <span class="knopf-text">IT</span>
-            </button>
-            <button
-              type="button"
-              class="knopf sprache-knopf"
-              data-sprache="fr"
-              lang="fr"
-              aria-label="Français"
-              aria-pressed="false"
-            >
-              <span class="knopf-text">FR</span>
-            </button>
-            <button
-              type="button"
-              class="knopf sprache-knopf"
-              data-sprache="en"
-              lang="en"
-              aria-label="English"
-              aria-pressed="false"
-            >
-              <span class="knopf-text">EN</span>
-            </button>
+            <button type="button" class="knopf sprache-knopf" data-sprache="de" lang="de" aria-label="Deutsch" aria-pressed="true"><span class="knopf-text">DE</span></button>
+            <button type="button" class="knopf sprache-knopf" data-sprache="it" lang="it" aria-label="Italiano" aria-pressed="false"><span class="knopf-text">IT</span></button>
+            <button type="button" class="knopf sprache-knopf" data-sprache="fr" lang="fr" aria-label="Français" aria-pressed="false"><span class="knopf-text">FR</span></button>
+            <button type="button" class="knopf sprache-knopf" data-sprache="en" lang="en" aria-label="English" aria-pressed="false"><span class="knopf-text">EN</span></button>
           </div>
         </nav>
       </header>
     </section>
 
-    <!-- ===== Mitglied werden ===== -->
     <section class="block">
-      <p class="marke" data-inhalt="werdenMarke" data-text="MEM_001">Mitglied werden</p>
-
+      <p class="marke" data-text="mitgliedschaft.mitgliedschaft-werden.marke">Mitglied werden</p>
       <div class="zwei-spalten">
-        <h2 class="aussage" data-inhalt="werdenAussage" data-text="MEM_002">
-          Werden Sie Mitglied des Vereins Klostergärten Schweiz und helfen Sie
-          mit, ein gefährdetes Kulturerbe zu bewahren und sichtbar zu machen.
-        </h2>
-
-        <p class="fliesstext tief" data-inhalt="werdenFliesstext" data-text="MEM_003">
-          Mit Ihrer Mitgliedschaft fördern Sie Projekte zur Erhaltung,
-          Erforschung, Erschliessung und Vernetzung der Klostergärten in der
-          Schweiz. Wir erinnern an verschwundene Anlagen, porträtieren
-          bestehende Klostergärten und machen Transformations- und
-          Sozialprojekte sichtbar.
-        </p>
+        <h2 class="aussage" data-text="mitgliedschaft.mitgliedschaft-werden.aussage">Werden Sie Mitglied des Vereins Klostergärten Schweiz und helfen Sie mit, ein gefährdetes Kulturerbe zu bewahren und sichtbar zu machen.</h2>
+        <p class="fliesstext tief" data-text="mitgliedschaft.mitgliedschaft-werden.begleittext">Mit Ihrer Mitgliedschaft fördern Sie Projekte zur Erhaltung, Erforschung, Erschliessung und Vernetzung der Klostergärten in der Schweiz. Wir erinnern an verschwundene Anlagen, porträtieren bestehende Klostergärten und machen Transformations- und Sozialprojekte sichtbar.</p>
       </div>
     </section>
 
-    <!-- ===== Publikation (dunkles Band) ===== -->
     <section class="band block dunkel">
-      <p class="marke" data-inhalt="publikationMarke" data-text="MEM_004">Publikation 2028</p>
-
-      <h2 class="aussage aussage-halb" data-inhalt="publikationAussage" data-text="MEM_005">
-        Aktuell dokumentieren wir erstmals umfassend die Klostergärten der
-        Schweiz.
-      </h2>
-
-      <p class="fliesstext fliesstext-breit" data-inhalt="publikationFliesstext" data-text="MEM_006">
-        Die Ergebnisse werden in einer Publikation zusammengeführt, die 2028
-        erscheinen soll. Mit Ihrem Mitgliederbeitrag unterstützen Sie dieses
-        wichtige Vorhaben.
-      </p>
+      <p class="marke" data-text="mitgliedschaft.mitgliedschaft-publikation.marke">Publikation 2028</p>
+      <h2 class="aussage aussage-halb" data-text="mitgliedschaft.mitgliedschaft-publikation.aussage">Aktuell dokumentieren wir erstmals umfassend die Klostergärten der Schweiz.</h2>
+      <p class="fliesstext fliesstext-breit" data-text="mitgliedschaft.mitgliedschaft-publikation.begleittext">Die Ergebnisse werden in einer Publikation zusammengeführt, die 2028 erscheinen soll. Mit Ihrem Mitgliederbeitrag unterstützen Sie dieses wichtige Vorhaben.</p>
     </section>
 
-    <!-- ===== Vorteile =====
-         Die vier Punkte stehen als Liste, damit die Aufzaehlung auch
-         vorgelesen als Aufzaehlung ankommt. -->
     <section class="block">
-      <p class="marke" data-inhalt="vorteileMarke" data-text="MEM_007">Ihre Vorteile als Mitglied</p>
-
+      <p class="marke" data-text="mitgliedschaft.mitgliedschaft-vorteile.marke">Ihre Vorteile als Mitglied</p>
       <div class="zwei-spalten">
         <ul class="vorteile">
-          <li data-text="MEM_008">
-            Sie werden regelmässig über die laufenden Projekte des Vereins
-            informiert.
-          </li>
-          <li data-text="MEM_009">Sie können an den Aktivitäten des Vereins teilnehmen.</li>
-          <li data-text="MEM_010">
-            Sie sind zur jährlichen Mitgliederversammlung an einem besonderen
-            Ort mit anschliessendem Abendessen eingeladen.
-          </li>
-          <li data-text="MEM_011">
-            Sie können an unserer jährlichen Klostergarten-Exkursion
-            teilnehmen.
-          </li>
-          <li data-text="MEM_012">
-            Sie können bei der Erhaltung und Entwicklung eines Klostergartens
-            auf unser Netzwerk und unser Fachwissen zurückgreifen.
-          </li>
+          <li data-text="mitgliedschaft.mitgliedschaft-vorteile.punkt0">Sie werden regelmässig über die laufenden Projekte des Vereins informiert.</li>
+          <li data-text="mitgliedschaft.mitgliedschaft-vorteile.punkt1">Sie können an den Aktivitäten des Vereins teilnehmen.</li>
+          <li data-text="mitgliedschaft.mitgliedschaft-vorteile.punkt2">Sie sind zur jährlichen Mitgliederversammlung an einem besonderen Ort mit anschliessendem Abendessen eingeladen.</li>
+          <li data-text="mitgliedschaft.mitgliedschaft-vorteile.punkt3">Sie können an unserer jährlichen Klostergarten-Exkursion teilnehmen.</li>
+          <li data-text="mitgliedschaft.mitgliedschaft-vorteile.punkt4">Sie können bei der Erhaltung und Entwicklung eines Klostergartens auf unser Netzwerk und unser Fachwissen zurückgreifen.</li>
         </ul>
-
-        <p
-          class="fliesstext tief"
-          data-textlink="vorteileNebentext"
-          data-text-davor="MEM_013"
-          data-text-link="MEM_014"
-          data-text-danach="MEM_015"
-          data-text-ziel="#newsletter"
-        >
-          Die erste Exkursion findet voraussichtlich im Herbst 2027 statt und
-          führt zu einem oder mehreren Klostergärten in der Schweiz.<br /><br />
-          <!-- Fuehrt zum Formular weiter unten auf derselben Seite, nicht
-               mehr ins Mailprogramm. -->
-          <a href="#newsletter"
-            >Abonnieren Sie unseren Newsletter</a
-          >, um über Neuigkeiten und Veranstaltungen informiert zu bleiben.
-        </p>
+        <p class="fliesstext tief" data-text-davor="mitgliedschaft.mitgliedschaft-vorteile.nebentext.davor" data-text-danach="mitgliedschaft.mitgliedschaft-vorteile.nebentext.danach">Die erste Exkursion findet voraussichtlich im Herbst 2027 statt und führt zu einem oder mehreren Klostergärten in der Schweiz. <br /> <br /><a href="#newsletter" data-text="mitgliedschaft.mitgliedschaft-vorteile.nebentext.link">Abonnieren Sie unseren Newsletter</a>, um über Neuigkeiten und Veranstaltungen informiert zu bleiben.</p>
       </div>
     </section>
 
-    <!-- ===== Gönnerinnen und Gönner ===== -->
     <section class="block">
-      <p class="marke" data-inhalt="goennerMarke" data-text="MEM_016">Gönnerinnen und Gönner</p>
-
+      <p class="marke" data-text="mitgliedschaft.mitgliedschaft-goenner.marke">Gönnerinnen und Gönner</p>
       <div class="zwei-spalten">
-        <h2 class="aussage" data-inhalt="goennerAussage" data-text="MEM_017">
-          Für die Umsetzung unserer Projekte sind wir in besonderem Mass auf
-          Gönnerbeiträge und Spenden angewiesen.
-        </h2>
-
-        <p class="fliesstext tief" data-inhalt="goennerFliesstext" data-text="MEM_018">
-          Gönnerinnen und Gönner können die für 2028 geplante Publikation zu
-          einem Vorzugspreis beziehen. Zudem profitieren sie von einem
-          reduzierten Teilnahmebeitrag für die jährliche
-          Klostergarten-Exkursion.
-        </p>
+        <h2 class="aussage" data-text="mitgliedschaft.mitgliedschaft-goenner.aussage">Für die Umsetzung unserer Projekte sind wir in besonderem Mass auf Gönnerbeiträge und Spenden angewiesen.</h2>
+        <p class="fliesstext tief" data-text="mitgliedschaft.mitgliedschaft-goenner.begleittext">Gönnerinnen und Gönner können die für 2028 geplante Publikation zu einem Vorzugspreis beziehen. Zudem profitieren sie von einem reduzierten Teilnahmebeitrag für die jährliche Klostergarten-Exkursion.</p>
       </div>
     </section>
 
-    <!-- ===== Beiträge =====
-         Eine Beschreibungsliste: links die Art der Mitgliedschaft,
-         rechts der Betrag. Die Zahlung steht gleich daneben.
-
-         Die Betraege stehen NUR hier. Im Formular darunter werden sie
-         nicht wiederholt - zwei Listen mit denselben Zahlen laufen
-         frueher oder spaeter auseinander. -->
     <section class="block">
-      <p class="marke" data-inhalt="beitraegeMarke" data-text="MEM_019">Mitgliederbeiträge</p>
-
-      <!-- Beitraege links, Zahlung rechts daneben. Auf dem Handy stehen
-           sie untereinander (siehe style.css ganz unten). -->
+      <p class="marke" data-text="mitgliedschaft.mitgliedschaft-beitraege.marke">Mitgliederbeiträge</p>
       <div class="beitraege-reihe">
         <dl class="beitraege">
           <div class="beitrag">
-            <dt data-text="MEM_020">Einzelmitgliedschaft</dt>
-            <dd data-text="MEM_025">CHF 45.– pro Jahr</dd>
+            <dt data-text="mitgliedschaft.mitgliedschaft-beitraege.beitrag0.bezeichnung">Einzelmitgliedschaft</dt>
+            <dd data-text="mitgliedschaft.mitgliedschaft-beitraege.beitrag0.betrag">CHF 45.– pro Jahr</dd>
           </div>
           <div class="beitrag">
-            <dt data-text="MEM_021">Paarmitgliedschaft</dt>
-            <dd data-text="MEM_026">CHF 70.– pro Jahr</dd>
+            <dt data-text="mitgliedschaft.mitgliedschaft-beitraege.beitrag1.bezeichnung">Paarmitgliedschaft</dt>
+            <dd data-text="mitgliedschaft.mitgliedschaft-beitraege.beitrag1.betrag">CHF 70.– pro Jahr</dd>
           </div>
           <div class="beitrag">
-            <dt data-text="MEM_022">Juniormitgliedschaft</dt>
-            <dd data-text="MEM_027">CHF 25.– pro Jahr</dd>
+            <dt data-text="mitgliedschaft.mitgliedschaft-beitraege.beitrag2.bezeichnung">Juniormitgliedschaft</dt>
+            <dd data-text="mitgliedschaft.mitgliedschaft-beitraege.beitrag2.betrag">CHF 25.– pro Jahr</dd>
           </div>
           <div class="beitrag">
-            <dt data-text="MEM_023">Mitgliedschaft für juristische Personen</dt>
-            <dd data-text="MEM_028">CHF 120.– pro Jahr</dd>
+            <dt data-text="mitgliedschaft.mitgliedschaft-beitraege.beitrag3.bezeichnung">Mitgliedschaft für juristische Personen</dt>
+            <dd data-text="mitgliedschaft.mitgliedschaft-beitraege.beitrag3.betrag">CHF 120.– pro Jahr</dd>
           </div>
           <div class="beitrag">
-            <dt data-text="MEM_024">Gönnermitgliedschaft</dt>
-            <dd data-text="MEM_029">ab CHF 120.– pro Jahr</dd>
+            <dt data-text="mitgliedschaft.mitgliedschaft-beitraege.beitrag4.bezeichnung">Gönnermitgliedschaft</dt>
+            <dd data-text="mitgliedschaft.mitgliedschaft-beitraege.beitrag4.betrag">ab CHF 120.– pro Jahr</dd>
+          </div>
+          <div class="beitrag">
+            <dt data-text="mitgliedschaft.mitgliedschaft-beitraege.beitrag5.bezeichnung">Bankverbindung: Raiffeisenbank Aesch</dt>
+            <dd data-text="mitgliedschaft.mitgliedschaft-beitraege.beitrag5.betrag">CH34 8080 8009 7303 4652 4</dd>
           </div>
         </dl>
-
-        <!-- ===== TWINT =====
-             Steht neben den Beitraegen: wer den Betrag gelesen hat, kann
-             ihn gleich ueberweisen. Beides gehoert zusammen und deshalb in
-             denselben Abschnitt.
-
-             Auf dem Handy waere der Code nutzlos - man kann ihn nicht mit
-             demselben Geraet scannen, auf dem er angezeigt wird. Dort
-             erscheint stattdessen der offizielle TWINT-Knopf, der den
-             Zahlungslink direkt oeffnet. -->
         <div class="twint band dunkel" id="twint">
-          <p class="twint-titel" data-inhalt="twintTitel" data-text="MEM_030">Beitrag bezahlen</p>
-
-          <img
-            class="twint-logo"
-            data-bild="twintLogo"
-            src="assets/bilder/twint-logo.webp"
-            alt="TWINT"
-          />
-
-          <img
-            class="twint-code"
-            data-bild="twintCode"
-            src="assets/bilder/twint-qr.svg"
-            alt="TWINT-QR-Code des Vereins Klostergärten Schweiz zum Abscannen"
-          />
-
-          <!-- Der Knopf ist das offizielle Bild von TWINT. Es liegt lokal in
-               assets/bilder/, damit die Seite auch ohne Netz vollstaendig ist,
-               und wird nicht umgefaerbt - so verlangt es die Marke. -->
-          <a
-            class="twint-knopf"
-            href="https://go.twint.ch/1/e/tw?tw=acq.r4c9bLirSgObR9oK45R_Z-max9wjGzC1KJyBuCQCnnmsxtfXDqN6o0XWZOfoynuP."
-            target="_blank"
-            rel="noopener"
-            data-ziel="twintZiel"
-            ><img
-              src="assets/bilder/twint-knopf.svg"
-              data-text-alt="CONTACT_008"
-              alt="Mit TWINT bezahlen"
-          /></a>
-
-          <!-- ===== Bankverbindung =====
-               Der zweite Zahlungsweg, im selben Block wie TWINT: wer nicht
-               mit dem Handy zahlt, ueberweist auf das Vereinskonto. Klein
-               gesetzt, damit TWINT der erste Weg bleibt.
-
-               Die Angaben stehen in einem einzigen Feld. Jede Zeile im
-               Studio wird auf der Seite zu einer eigenen Zeile - so wie
-               bei der Anschrift auf der Kontaktseite. -->
-          <p class="konto-marke" data-inhalt="kontoMarke" data-text="MEM_037">
-            Oder auf das Vereinskonto
-          </p>
-
-          <p class="konto-angaben" data-inhalt="kontoAngaben">
-            Klostergärten Schweiz<br />
-            IBAN CH34 8080 8009 7303 4652 4<br />
-            SWIFT-BIC RAIFCH22
-          </p>
-
-          <p class="twint-hinweis" data-inhalt="twintHinweis" data-text="MEM_031">
-            Die Mitgliedschaft gilt ab Eingang des Beitrags. Überweisungen und
-            Spenden sind auch unabhängig von einer Mitgliedschaft willkommen.
-          </p>
+          <p class="twint-titel" data-text="mitgliedschaft.mitgliedschaft-beitraege.zahlung.titel">Beitrag bezahlen</p>
+          <img class="twint-logo" src="https://cdn.sanity.io/images/ag1064vs/production/d33929c7873c4d0fe02c79a1e081dbae6e6f760d-960x316.webp?w=1600&amp;auto=format" alt="TWINT" />
+          <img class="twint-code" src="https://cdn.sanity.io/images/ag1064vs/production/07aca890e397844fe8fc6f912bb5f6b9e3c5888d-900x900.png?w=1600&amp;auto=format" alt="TWINT-QR-Code des Vereins Klostergärten Schweiz zum Abscannen" data-text-alt="mitgliedschaft.mitgliedschaft-beitraege.zahlung.code" />
+          <a class="twint-knopf" href="https://www.twint.ch/info-qr-code/?sbsQrCode=02%3Af82d0548b6ba45e7947090ee3c0569ff%23a0515225bd43bf30bd3eeacc907c0f79d7c6065b%23" target="_blank" rel="noopener">
+            <img src="assets/bilder/twint-knopf.svg" alt="Mit TWINT bezahlen" />
+          </a>
+          <p class="konto-marke" data-text="mitgliedschaft.mitgliedschaft-beitraege.zahlung.kontoMarke">Oder auf das Vereinskonto</p>
+          <p class="konto-angaben">Klostergärten Schweiz <br />IBAN CH34 8080 8009 7303 4652 4 <br />SWIFT-BIC RAIFCH22</p>
+          <p class="twint-hinweis" data-text="mitgliedschaft.mitgliedschaft-beitraege.zahlung.hinweis">Die Mitgliedschaft gilt ab Eingang des Beitrags. Überweisungen und Spenden sind auch unabhängig von einer Mitgliedschaft willkommen.</p>
         </div>
       </div>
     </section>
 
-    <!-- ===== Newsletter =====
-         Das Formular geht an Web3Forms. Der Dienst nimmt die Daten
-         entgegen und schickt sie als Mail an die Vereinsadresse.
-
-         Warum ueberhaupt ein Dienst: die Seite liegt auf GitHub Pages und
-         hat keinen Server. Ein Browser darf von sich aus keine Mail
-         verschicken - sonst koennte das jede Webseite in fremdem Namen.
-         Es braucht also immer eine Stelle, die die Mail entgegennimmt.
-
-         Der Schluessel unten ist oeffentlich sichtbar und darf das auch
-         sein: er erlaubt nur, an die eine hinterlegte Adresse zu senden.
-
-         Es fragt nur Name und Mailadresse. Die Mitgliedschaft selbst
-         laeuft ueber den Beitrag weiter oben und eine Mail an den
-         Verein - dafuer braucht es hier kein zweites Formular. -->
     <section class="block" id="newsletter">
-      <p class="marke" data-inhalt="anmeldungMarke" data-text="MEM_032">Newsletter</p>
-
-      <!-- Ohne Begleittext daneben steht die Aussage allein. aussage-halb
-           haelt die Zeile kurz, damit sie nicht quer ueber die Seite laeuft. -->
-      <h2 class="aussage aussage-halb" data-inhalt="anmeldungAussage" data-text="MEM_033">
-        Bleiben Sie über unsere Projekte, Exkursionen und Veranstaltungen auf
-        dem Laufenden.
-      </h2>
-
-      <!-- action und method stehen hier, damit das Formular auch ohne
-           JavaScript abgeschickt wird. Dann zeigt der Browser die
-           Antwortseite des Dienstes statt der Meldung auf dieser Seite. -->
-      <form
-        class="formular"
-        id="newsletter-formular"
-        action="https://api.web3forms.com/submit"
-        method="POST"
-      >
-        <!-- Der Schluessel von web3forms.com. Er darf offen im Quelltext
-             stehen: damit laesst sich nur an die eine dort hinterlegte
-             Adresse senden, an keine andere. -->
-        <input
-          type="hidden"
-          name="access_key"
-          value="c18bbfd7-5a97-4fd6-a560-267ee5b42f7b"
-        />
-
-        <!-- Betreff der Mail, die beim Verein ankommt -->
-        <input
-          type="hidden"
-          name="subject"
-          value="Newsletter-Anmeldung über klostergärten.ch"
-        />
-
-        <!-- Honigtopf gegen Spam: ein Feld, das nur Roboter ausfuellen.
-             Fuer Menschen ist es unsichtbar. -->
-        <input
-          type="checkbox"
-          name="botcheck"
-          class="versteckt"
-          tabindex="-1"
-          autocomplete="off"
-        />
-
+      <p class="marke" data-text="mitgliedschaft.mitgliedschaft-anmeldung.marke">Newsletter</p>
+      <h2 class="aussage aussage-halb" data-text="mitgliedschaft.mitgliedschaft-anmeldung.aussage">Bleiben Sie über unsere Projekte, Exkursionen und Veranstaltungen auf dem Laufenden.</h2>
+      <form class="formular" id="newsletter-formular" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="c18bbfd7-5a97-4fd6-a560-267ee5b42f7b" />
+        <input type="hidden" name="subject" value="Newsletter-Anmeldung über klostergaerten.ch" />
+        <input type="checkbox" name="botcheck" class="versteckt" tabindex="-1" autocomplete="off" />
         <div class="feld-reihe">
           <label class="formular-feld">
-            <span class="formular-name" data-inhalt="formularName" data-text="MEM_034">Name und Vorname</span>
+            <span class="formular-name" data-text="mitgliedschaft.mitgliedschaft-anmeldung.feldName">Name und Vorname</span>
             <input type="text" name="name" required autocomplete="name" />
           </label>
-
-          <!-- "email" ist der Name, den Web3Forms erwartet: der Dienst
-               setzt diese Adresse als Antwortadresse der Mail. Ein Klick
-               auf Antworten geht dann direkt an die Person. -->
           <label class="formular-feld">
-            <span class="formular-name" data-inhalt="formularMail" data-text="MEM_035">E-Mail</span>
+            <span class="formular-name" data-text="mitgliedschaft.mitgliedschaft-anmeldung.feldMail">E-Mail</span>
             <input type="email" name="email" required autocomplete="email" />
           </label>
         </div>
-
-        <button type="submit" class="knopf knopf-gross">
-          <span class="knopf-text" data-inhalt="formularKnopf" data-text="MEM_036">Newsletter abonnieren</span>
-        </button>
-
-        <!-- Fuellt anmeldung.js nach dem Absenden -->
+        <button type="submit" class="knopf knopf-gross"><span class="knopf-text" data-text="mitgliedschaft.mitgliedschaft-anmeldung.knopf">Newsletter abonnieren</span></button>
         <p class="formular-hinweis" id="formular-hinweis" hidden></p>
       </form>
     </section>
 
-    <!-- ===== Fusszeile (dunkles Band) =====
-         Von oben nach unten: Menue, Projektbeteiligte, Gestaltung,
-         zuunterst das Copyright. -->
     <footer class="band dunkel fusszeile">
-      <nav class="fuss-menue">
-        <a href="wissen.html" data-text="GLOBAL_002">Wissen</a>
-        <a href="mitgliedschaft.html" data-text="GLOBAL_003">Mitgliedschaft</a>
-        <a href="ueber-uns.html" data-text="GLOBAL_005">Über uns</a>
-        <a href="kontakt.html" data-text="GLOBAL_004">Kontakt</a>
-      </nav>
-
+      <nav class="fuss-menue"><a href="wissen.html" data-text="GLOBAL_002">Wissen</a><a href="mitgliedschaft.html" data-text="GLOBAL_003">Mitgliedschaft</a><a href="ueber-uns.html" data-text="GLOBAL_005">Über uns</a><a href="kontakt.html" data-text="GLOBAL_004">Kontakt</a></nav>
       <div class="fuss-angaben">
-        <p data-inhalt="fussProjekt" data-text="FUSS_PROJEKT">
-          Projekt von: Iris Becher, Barbara van der Meulen, Nicolaj van der
-          Meulen
-        </p>
-        <p data-inhalt="fussGestaltung" data-text="FUSS_DESIGN">Konzept und Design: nicolasbirrer.ch</p>
-        <p class="fuss-recht" data-inhalt="fussRecht" data-text="FUSS_RECHT">
-          © 2026 Klostergärten Schweiz. All rights reserved.
-        </p>
+        <p data-text="FUSS_PROJEKT">Projekt von: Iris Becher, Barbara van der Meulen, Nicolaj van der Meulen</p>
+        <p data-text="FUSS_DESIGN">Konzept und Design: nicolasbirrer.ch</p>
+        <p class="fuss-recht" data-text="FUSS_RECHT">© 2026 Klostergärten Schweiz. All rights reserved.</p>
       </div>
     </footer>
 
-    <!-- Baut aus dem Formular eine fertige Mail -->
-    <script src="js/anmeldung.js"></script>
-
-    <!-- Das Burger-Menue auf dem Handy -->
+    <!-- Das Burger-Menü auf dem Handy -->
     <script src="js/menue.js"></script>
-
-    <!-- Die Taste P oeffnet die Praesentation -->
+    <!-- Die Taste P öffnet die Präsentation -->
     <script src="js/praesentation.js"></script>
-
-    <!-- Die Sprachwahl: zuerst die Uebersetzungen, dann das Skript, das
-         sie einsetzt. Beide vor schief.js - die schiefen Kanten sollen
-         die fertigen Texte messen. -->
-    <script src="js/uebersetzungen.js"></script>
+    <!-- Nimmt die Ladeanimation weg, sobald ein Foto da ist -->
+    <script src="js/bilder.js"></script>
+    <!-- Die Übersetzungen dieser Seiten -->
+    <script src="js/uebersetzungen-erzeugt.js"></script>
+    <!-- Die Sprachwahl. Vor schief.js, damit die Kanten die fertigen Texte messen -->
     <script src="js/sprache.js"></script>
-
-    <!-- Ganz zum Schluss: schneidet die schiefen Kanten, wenn alles steht -->
+    <!-- Schneidet die schiefen Kanten, wenn alles steht -->
     <script src="js/schief.js"></script>
-
-    <!-- GSAP liegt als Datei im Projekt, nicht in einer CDN: die Seite
-         soll sich per Doppelklick und ohne Netz oeffnen lassen. -->
     <script src="assets/js/gsap.min.js"></script>
     <script src="assets/js/ScrollTrigger.min.js"></script>
+    <!-- Blendet die Abschnitte beim Scrollen ein -->
     <script src="js/einblenden.js"></script>
-
-    <!-- Holt Texte und Bilder aus dem Sanity-Studio.
-         Muss nach schief.js, bilder.js und einblenden.js stehen:
-         inhalt.js ruft alle drei noch einmal auf, sobald die Texte
-         eingesetzt sind. -->
-    <script src="js/inhalt.js"></script>
+    <!-- Verschickt das Formular und meldet das Ergebnis auf der Seite -->
+    <script src="js/anmeldung.js"></script>
   </body>
 </html>

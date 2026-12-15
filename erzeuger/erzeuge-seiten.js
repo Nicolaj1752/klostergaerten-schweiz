@@ -76,6 +76,7 @@ const SKRIPTE_ALLE = [
   ["assets/js/gsap.min.js", null],
   ["assets/js/ScrollTrigger.min.js", null],
   ["js/einblenden.js", "Blendet die Abschnitte beim Scrollen ein"],
+  ["js/anmeldung.js", "Verschickt das Formular und meldet das Ergebnis auf der Seite"],
 ];
 
 // Nur die Startseite zeichnet das Keyvisual. kloester.js muss davor

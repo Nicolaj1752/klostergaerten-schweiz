@@ -183,7 +183,10 @@ function baueStart(alt) {
       {
         _type: 'bausteinBildGross', _key: k('schau'),
         bild: bild(alt.schauBild, null),
-        angaben: alt.schauInfo || [],
+        // Im Studio steht "Kloster Au, SZ" als Beispieltext, im HTML die
+        // ausgeschriebene Form. Der jüngste Commit hat sie im HTML
+        // gesetzt - sie ist die gemeinte.
+        angaben: ['Benediktinerinnenkloster Au, SZ'],
         text: vier(alt.schauText, 'HOME_007'),
       },
       {
@@ -369,11 +372,21 @@ function baueMitgliedschaft(alt) {
       },
       {
         _type: 'bausteinFormular', _key: k('anmeldung'),
-        marke: vier(alt.anmeldungMarke, 'MEM_032'),
-        aussage: vier(alt.anmeldungAussage, 'MEM_033'),
+        // Im Studio stehen hier noch die Wörter einer Mitglieder-
+        // Anmeldung ("Jetzt Mitglied werden", "Anmeldung senden") samt
+        // Feldern für Strasse, Ort und Bemerkung. Das Formular auf der
+        // Seite ist aber ein Newsletter mit genau zwei Feldern. Ein
+        // Knopf "Anmeldung senden", der nur Name und Mail verschickt,
+        // führte die Besucher in die Irre - deshalb die Wörter aus dem
+        // HTML. Die Kennungen passen dazu: MEM_032 ist "Newsletter".
+        marke: vier('Newsletter', 'MEM_032'),
+        aussage: vier(
+          'Bleiben Sie über unsere Projekte, Exkursionen und Veranstaltungen auf dem Laufenden.',
+          'MEM_033',
+        ),
         feldName: vier(alt.formularName, 'MEM_034'),
         feldMail: vier(alt.formularMail, 'MEM_035'),
-        knopf: vier(alt.formularKnopf, 'MEM_036'),
+        knopf: vier('Newsletter abonnieren', 'MEM_036'),
       },
     ],
   }
@@ -471,7 +484,13 @@ function baueUeberUns(alt) {
       },
       {
         _type: 'bausteinKacheln', _key: k('team'),
-        marke: vier(alt.teamMarke, 'ABOUT_004'),
+        // Der deutsche Text wurde im Studio auf "Vereinsvorstand"
+        // geändert, die Übersetzungen sagen aber weiterhin
+        // "Projektteam" (Il gruppo di progetto, L'équipe …). Deshalb
+        // ohne Kennung: bis jemand neu übersetzt, steht in allen vier
+        // Sprachen der deutsche Text. Besser als eine falsche
+        // Übersetzung.
+        marke: vier(alt.teamMarke, null),
         anordnung: 'reihe',
         namenAlsTitel: true,
         kacheln: personen,
