@@ -179,21 +179,21 @@ function nacharbeiten() {
 // es nichts, womit gezeichnet werden könnte.
 Promise.all([ladeStil(), ladeBausteine()])
   .then(function () {
+    // Beides zuerst und ohne Bedingung: das Studio wartet darauf, dass
+    // sich die Vorschau meldet. Tut sie es nicht, meldet es "Unable to
+    // connect to visual editing" - auch dann, wenn noch gar keine Seite
+    // gewählt ist. Genau das war der Fall, solange diese zwei Zeilen
+    // hinter der Prüfung auf SEITEN_ID standen.
+    enableLiveMode({client})
+    enableVisualEditing()
+
     if (!SEITEN_ID) {
-      melde('Keine Seite gewählt. Die Vorschau wird aus dem Studio heraus geöffnet.')
+      melde('Keine Seite gewählt. Links im Studio eine Seite anklicken.')
       return
     }
 
     const laden = createFetcherStore(ABFRAGE, {id: SEITEN_ID})
     laden.subscribe(zeichne)
-
-    // Holt die unveröffentlichten Texte aus dem Studio, sobald die
-    // Vorschau dort eingebettet läuft. Ausserhalb des Studios passiert
-    // nichts - dann bleibt es beim veröffentlichten Stand.
-    enableLiveMode({client})
-
-    // Legt die anklickbaren Flächen über die Texte
-    enableVisualEditing()
   })
   .catch(function (fehler) {
     melde('Die Bausteine der Website lassen sich nicht laden: ' + fehler.message)

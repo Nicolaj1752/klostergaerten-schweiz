@@ -31,7 +31,12 @@ const VORSCHAU_PFAD = LOKAL ? '/vorschau/' : '/vorschau-fertig/'
 function vorschau() {
   return presentationTool({
     title: 'Vorschau',
-    previewUrl: VORSCHAU_ORT,
+    previewUrl: {
+      // Die volle Adresse der Vorschauseite, nicht nur die Domain.
+      // Sonst oeffnet Presentation die Website selbst - und die kennt
+      // kein Visual Editing, weil sie es gar nicht braucht.
+      initial: VORSCHAU_ORT + VORSCHAU_PFAD,
+    },
 
     resolve: {
       locations: {
