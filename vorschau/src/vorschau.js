@@ -1,0 +1,200 @@
+// Zeichnet eine Seite aus dem Studio, während jemand sie bearbeitet.
+//
+// Wie die unveröffentlichten Texte hierher kommen: das Studio schiebt sie
+// über einen Nachrichtenkanal ins Vorschaufenster. Deshalb braucht diese
+// Seite keinen Schlüssel - sie fragt Sanity gar nicht selbst, solange sie
+// im Studio steckt. Wird sie allein geöffnet, holt sie den veröffentlichten
+// Stand.
+//
+// Gezeichnet wird mit js/bausteine.js und js/seitenrahmen.js - denselben
+// Dateien, die der Erzeuger benutzt. Das ist der ganze Zweck der Übung:
+// was hier steht, steht nachher auch in der fertigen Datei.
+
+import {createClient} from '@sanity/client'
+import {createQueryStore} from '@sanity/core-loader'
+import {enableVisualEditing} from '@sanity/visual-editing'
+import {ladeStil, ladeBausteine, ladeWebsiteSkripte} from './skripte.js'
+
+const PROJEKT_ID = 'ag1064vs'
+const DATASET = 'production'
+const BILD_BREITE = 1600
+
+// Welche Seite und welche Sprache - beides steht in der Adresse.
+const ADRESSE = new URLSearchParams(window.location.search)
+const SEITEN_ID = ADRESSE.get('id')
+const SPRACHE = ADRESSE.get('sprache') || 'de'
+
+const ABFRAGE =
+  '{"allgemein": *[_id == "allgemein"][0],' +
+  ' "seite": *[_type == "seite" && _id == $id][0]}'
+
+const client = createClient({
+  projectId: PROJEKT_ID,
+  dataset: DATASET,
+  apiVersion: '2021-10-21',
+
+  // Die Vorschau soll den neuesten Stand zeigen, nicht den
+  // zwischengespeicherten.
+  useCdn: false,
+})
+
+const {createFetcherStore, enableLiveMode} = createQueryStore({client})
+
+
+/* ===== Der Helfer für Bausteine und Rahmen ===== */
+
+// Anders als im Erzeuger gibt es hier keine Kennungen: die Vorschau setzt
+// den Text gleich in der gewählten Sprache ein, statt Deutsch zu zeigen
+// und später tauschen zu lassen.
+function vorschauHilfe() {
+  function text(feld) {
+    if (!feld) return {wert: '', kennung: null}
+
+    // Felder aus "Kopf- und Fusszeile" sind noch einfache Texte
+    if (typeof feld === 'string') return {wert: feld, kennung: null}
+
+    // Fehlt die Übersetzung, bleibt Deutsch stehen - dieselbe Regel wie
+    // auf der fertigen Seite.
+    return {wert: feld[SPRACHE] || feld.de || '', kennung: null}
+  }
+
+  return {
+    sprache: SPRACHE,
+    text,
+
+    menueText: (punkt) => ({wert: punkt.beschriftung || '', kennung: null}),
+    menueZiel: (punkt) => punkt.ziel || '#',
+
+    bild(bild) {
+      if (!bild || !bild.asset) return ''
+      const teile = bild.asset._ref.split('-')
+      return (
+        'https://cdn.sanity.io/images/' + PROJEKT_ID + '/' + DATASET + '/' +
+        teile[1] + '-' + teile[2] + '.' + teile[3] +
+        '?w=' + BILD_BREITE + '&auto=format'
+      )
+    },
+
+    link(ziel) {
+      if (!ziel) return '#'
+      if (ziel.art === 'extern') return ziel.adresse || '#'
+
+      // In der Vorschau führt ein interner Link auf die Vorschau der
+      // anderen Seite, nicht auf die noch nicht erzeugte Datei.
+      const verweis = ziel.seite && ziel.seite._ref
+      if (!verweis) return '#'
+      return '/vorschau/?id=' + encodeURIComponent(verweis) + '&sprache=' + SPRACHE
+    },
+  }
+}
+
+
+/* ===== Zeichnen ===== */
+
+const behaelter = document.querySelector('#seite')
+
+function melde(text) {
+  behaelter.textContent = ''
+  const absatz = document.createElement('p')
+  absatz.className = 'fliesstext'
+  absatz.style.padding = '3vw'
+  absatz.textContent = text
+  behaelter.appendChild(absatz)
+}
+
+function zeichne(zustand) {
+  if (zustand.error) {
+    melde('Die Seite lässt sich nicht laden: ' + zustand.error.message)
+    return
+  }
+
+  if (!zustand.data) {
+    if (!zustand.loading) melde('Diese Seite gibt es im Studio nicht.')
+    return
+  }
+
+  const {allgemein, seite} = zustand.data
+
+  if (!seite) {
+    melde('Diese Seite gibt es im Studio nicht.')
+    return
+  }
+
+  if (!allgemein) {
+    melde('Das Dokument "Kopf- und Fusszeile" fehlt im Studio.')
+    return
+  }
+
+  const hilfe = vorschauHilfe()
+
+  const teile = [window.Seitenrahmen.zeichneKopf(allgemein, hilfe, seite.art, seite.titel)]
+    .concat(window.Bausteine.zeichneAbschnitte(seite.abschnitte, hilfe))
+    .concat([window.Seitenrahmen.zeichneFusszeile(allgemein, hilfe)])
+
+  behaelter.textContent = ''
+
+  teile.forEach(function (knoten) {
+    behaelter.appendChild(window.Bausteine.zuDom(knoten))
+  })
+
+  // Die kurze Seite ohne Scrollen stellt den Körper um, nicht den Abschnitt
+  document.body.className = seite.ohneScrollen ? 'eine-seite' : ''
+
+  // Beim ersten Mal kommen die Skripte der Website dazu. Sie laufen beim
+  // Laden von allein los und finden dann eine fertig gezeichnete Seite
+  // vor - deshalb erst hier und nicht im HTML.
+  if (!skripteGeladen) {
+    skripteGeladen = true
+    ladeWebsiteSkripte().then(nacharbeiten).catch(function (fehler) {
+      console.error('Ein Skript der Website fehlt:', fehler)
+    })
+    return
+  }
+
+  nacharbeiten()
+}
+
+let skripteGeladen = false
+
+// Dieselben Skripte wie auf der Website müssen nach jedem Neuzeichnen
+// noch einmal laufen: die Knöpfe sind anders hoch, es gibt neue Bilder
+// und ein neues Keyvisual.
+function nacharbeiten() {
+  // Das Keyvisual gibt es nur auf der Startseite, und es entsteht bei
+  // jedem Neuzeichnen neu. Die alte Zeichnung hört von allein auf,
+  // sobald ihr SVG nicht mehr auf der Seite steht.
+  if (window.starteKeyvisual) {
+    document.querySelectorAll('.keyvisual').forEach(window.starteKeyvisual)
+  }
+
+  if (window.schneideAlles) window.schneideAlles()
+  if (window.bilderBeobachten) window.bilderBeobachten()
+  if (window.einblendenStarten) window.einblendenStarten()
+}
+
+
+/* ===== Loslegen ===== */
+
+// Zuerst das CSS und die Bausteine, dann erst zeichnen - ohne sie gäbe
+// es nichts, womit gezeichnet werden könnte.
+Promise.all([ladeStil(), ladeBausteine()])
+  .then(function () {
+    if (!SEITEN_ID) {
+      melde('Keine Seite gewählt. Die Vorschau wird aus dem Studio heraus geöffnet.')
+      return
+    }
+
+    const laden = createFetcherStore(ABFRAGE, {id: SEITEN_ID})
+    laden.subscribe(zeichne)
+
+    // Holt die unveröffentlichten Texte aus dem Studio, sobald die
+    // Vorschau dort eingebettet läuft. Ausserhalb des Studios passiert
+    // nichts - dann bleibt es beim veröffentlichten Stand.
+    enableLiveMode({client})
+
+    // Legt die anklickbaren Flächen über die Texte
+    enableVisualEditing()
+  })
+  .catch(function (fehler) {
+    melde('Die Bausteine der Website lassen sich nicht laden: ' + fehler.message)
+  })

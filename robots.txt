@@ -8,4 +8,7 @@ Disallow: /praesentation.html
 # Die Animationsseite ebenso wenig: sie dient nur dem Aufzeichnen.
 Disallow: /animation.html
 
-Sitemap: https://xn--klostergrten-ncb.ch/sitemap.xml
+# Die Vorschau gehoert zum Studio und nicht zur Website.
+Disallow: /vorschau-fertig/
+
+Sitemap: https://klostergaerten.ch/sitemap.xml

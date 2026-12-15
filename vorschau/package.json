@@ -1,0 +1,19 @@
+{
+  "name": "klostergaerten-vorschau",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Live-Vorschau der Seiten für das Sanity-Studio",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3334",
+    "build": "vite build && node nach-dem-bau.js"
+  },
+  "dependencies": {
+    "@sanity/client": "^8.18.0",
+    "@sanity/core-loader": "^2.3.0",
+    "@sanity/visual-editing": "^6.2.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}

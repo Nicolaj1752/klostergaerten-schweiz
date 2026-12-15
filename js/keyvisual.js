@@ -427,6 +427,16 @@ function starteKeyvisual(svg) {
 
   // Wird rund 60 Mal pro Sekunde aufgerufen
   function animiere(zeit) {
+    // Steht das Visual nicht mehr auf der Seite, hoert die Schleife auf.
+    // Auf der Website kommt das nie vor - dort bleibt das Visual stehen,
+    // solange die Seite offen ist. In der Vorschau im Studio wird die
+    // Seite bei jeder Aenderung neu gezeichnet; ohne diesen Ausstieg
+    // liefen die alten Zeichnungen fuer immer weiter mit.
+    if (!svg.isConnected) {
+      clearInterval(uhr);
+      return;
+    }
+
     const flaeche = svg.getBoundingClientRect();
     const breite = flaeche.width;
     const hoehe = flaeche.height;
@@ -659,3 +669,12 @@ visuals.forEach(function (svg) {
   // Praesentation - dieses eine Visual ansprechen koennen.
   svg.steuerung = starteKeyvisual(svg);
 });
+
+// Fuer die Vorschau im Studio: dort entsteht das Visual erst, nachdem
+// diese Datei geladen ist, und bei jeder Aenderung ein neues. Die Website
+// selbst braucht das nicht - sie findet ihr Visual oben schon.
+window.starteKeyvisual = function (svg) {
+  if (svg.steuerung) return svg.steuerung;
+  svg.steuerung = starteKeyvisual(svg);
+  return svg.steuerung;
+};

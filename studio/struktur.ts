@@ -2,14 +2,14 @@ import type {StructureResolver} from 'sanity/structure'
 
 // Die Liste links im Studio.
 //
-// Normalerweise zeigt Sanity pro Typ eine Liste, in der man beliebig viele
-// Dokumente anlegen kann. Hier gibt es aber von jeder Seite genau eine -
-// deshalb fuehrt jeder Eintrag direkt zum immer gleichen Dokument.
+// Oben die festen Seiten: von jeder gibt es genau eine, deshalb fuehrt
+// der Eintrag direkt zum immer gleichen Dokument. Die Kennungen stehen
+// auch im HTML im Attribut data-seite - beide muessen uebereinstimmen,
+// sonst findet die Website ihre Texte nicht.
 //
-// Die Kennungen unten (zum Beispiel "seite-start") stehen auch im HTML im
-// Attribut data-seite. Beide muessen uebereinstimmen, sonst findet die
-// Website ihre Texte nicht.
-const SEITEN = [
+// Darunter "Seiten": dort legt der Kunde neue Unterseiten an und stellt
+// sie aus Bausteinen zusammen.
+const FESTE_SEITEN = [
   {id: 'allgemein', typ: 'allgemein', titel: 'Kopf- und Fusszeile'},
   {id: 'seite-start', typ: 'seiteStart', titel: 'Startseite'},
   {id: 'seite-wissen', typ: 'seiteWissen', titel: 'Wissen'},
@@ -21,11 +21,19 @@ const SEITEN = [
 export const struktur: StructureResolver = (S) =>
   S.list()
     .title('Website')
-    .items(
-      SEITEN.map(function (seite) {
+    .items([
+      ...FESTE_SEITEN.map(function (seite) {
         return S.listItem()
           .title(seite.titel)
           .id(seite.id)
           .child(S.document().schemaType(seite.typ).documentId(seite.id).title(seite.titel))
       }),
-    )
+
+      S.divider(),
+
+      // Hier darf der Kunde selbst anlegen, umbenennen und loeschen.
+      S.listItem()
+        .title('Seiten')
+        .id('seiten')
+        .child(S.documentTypeList('seite').title('Seiten')),
+    ])

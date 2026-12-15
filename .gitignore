@@ -17,6 +17,12 @@ node_modules/
 studio/dist/
 studio/.sanity/
 
+# Die Vorschau: die Quelle hat npm-Abhaengigkeiten, der gebaute Stand
+# unter vorschau-fertig/ gehoert dagegen ins Repository. GitHub Pages
+# liefert nur Dateien aus und baut nichts selbst - genau wie bei
+# assets/js/gsap.min.js.
+vorschau/dist/
+
 # Originalfotos: nur die verkleinerten aus assets/bilder/ gehoeren ins Repo
 assets/images/
 assets/Präsentation/
