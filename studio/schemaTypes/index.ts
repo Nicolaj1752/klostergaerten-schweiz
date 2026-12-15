@@ -32,6 +32,7 @@ import {bildUebersetzt} from './bildUebersetzt'
 import {kachel} from './kachel'
 import {beitragZeile} from './beitragZeile'
 import {angabe} from './angabe'
+import {zahlung} from './zahlung'
 import {textMitLinkUebersetzt} from './textMitLinkUebersetzt'
 
 import {bausteinAussage} from './bausteinAussage'
@@ -45,6 +46,7 @@ import {bausteinKacheln} from './bausteinKacheln'
 import {bausteinAufzaehlung} from './bausteinAufzaehlung'
 import {bausteinBeitraege} from './bausteinBeitraege'
 import {bausteinAngaben} from './bausteinAngaben'
+import {bausteinFormular} from './bausteinFormular'
 
 export const schemaTypes = [
   // Die festen Seiten
@@ -74,6 +76,7 @@ export const schemaTypes = [
   kachel,
   beitragZeile,
   angabe,
+  zahlung,
   textMitLinkUebersetzt,
 
   // Die Bausteine
@@ -88,4 +91,5 @@ export const schemaTypes = [
   bausteinAufzaehlung,
   bausteinBeitraege,
   bausteinAngaben,
+  bausteinFormular,
 ]

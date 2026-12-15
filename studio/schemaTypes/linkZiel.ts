@@ -4,6 +4,7 @@ import {defineField, defineType} from 'sanity'
 //
 //   intern - eine Seite dieser Website, aus der Liste gewaehlt
 //   extern - eine fremde Adresse, eine Mailadresse, eine Telefonnummer
+//   anker  - eine Stelle weiter unten auf derselben Seite
 //
 // Warum intern eine Auswahl und kein getippter Dateiname: wird eine Seite
 // spaeter umbenannt, zeigt der Link weiterhin richtig. Ein getippter Name
@@ -22,6 +23,7 @@ export const linkZiel = defineType({
         list: [
           {title: 'Eine Seite dieser Website', value: 'intern'},
           {title: 'Eine fremde Adresse', value: 'extern'},
+          {title: 'Eine Stelle auf dieser Seite', value: 'anker'},
         ],
         layout: 'radio',
       },
@@ -56,6 +58,19 @@ export const linkZiel = defineType({
         Rule.uri({scheme: ['http', 'https', 'mailto', 'tel']}).custom((wert, zusammenhang) => {
           const eltern = zusammenhang.parent as {art?: string} | undefined
           if (eltern?.art === 'extern' && !wert) return 'Bitte eine Adresse eintragen.'
+          return true
+        }),
+    }),
+    defineField({
+      name: 'anker',
+      title: 'Stelle auf dieser Seite',
+      type: 'string',
+      description: 'Die Kennung des Abschnitts, zum Beispiel newsletter. Ohne Raute davor.',
+      hidden: ({parent}) => parent?.art !== 'anker',
+      validation: (Rule) =>
+        Rule.custom((wert, zusammenhang) => {
+          const eltern = zusammenhang.parent as {art?: string} | undefined
+          if (eltern?.art === 'anker' && !wert) return 'Bitte die Kennung des Abschnitts eintragen.'
           return true
         }),
     }),

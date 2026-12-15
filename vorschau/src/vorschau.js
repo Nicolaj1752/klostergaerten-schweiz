@@ -81,6 +81,7 @@ function vorschauHilfe() {
     link(ziel) {
       if (!ziel) return '#'
       if (ziel.art === 'extern') return ziel.adresse || '#'
+      if (ziel.art === 'anker') return '#' + (ziel.anker || '')
 
       // In der Vorschau führt ein interner Link auf die Vorschau der
       // anderen Seite, nicht auf die noch nicht erzeugte Datei.

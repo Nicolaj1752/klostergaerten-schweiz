@@ -28,6 +28,13 @@ export const bausteinBeitraege = defineType({
     }),
 
     defineField({
+      name: 'zahlung',
+      title: 'Zahlung daneben',
+      type: 'zahlung',
+      description: 'Steht rechts neben den Beiträgen – wer den Betrag gelesen hat, kann ihn gleich überweisen. Leer lassen, wenn die Liste allein stehen soll.',
+    }),
+
+    defineField({
       name: 'dunkel',
       title: 'Dunkler Abschnitt',
       type: 'boolean',

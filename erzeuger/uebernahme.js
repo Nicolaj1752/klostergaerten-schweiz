@@ -118,22 +118,336 @@ async function holeAlt(ids) {
 }
 
 
-/* ===== Über uns ===== */
+/* ===== Kleine Helfer fuer die Uebernahme ===== */
+
+// Macht aus einem Bild des alten Typs eines mit uebersetzter Beschreibung.
+function bild(alt, kennung) {
+  if (!alt || !alt.asset) return undefined
+
+  return {
+    _type: 'bildUebersetzt',
+    asset: alt.asset,
+    alt: vier(alt.alt, kennung),
+  }
+}
+
+// Ein Link auf eine andere Seite dieser Website.
+function zuSeite(kennung) {
+  return {
+    _type: 'linkZiel',
+    art: 'intern',
+    seite: {_type: 'reference', _ref: kennung},
+  }
+}
+
+// Eine fortlaufende Kennung der Uebersetzungstabelle: MEM_020, MEM_021 …
+function reihe(vorsatz, erste, nummer) {
+  return vorsatz + '_' + String(erste + nummer).padStart(3, '0')
+}
+
+
+/* ===== Startseite ===== */
+
+function baueStart(alt) {
+  const k = (teil) => schluessel('start', teil)
+
+  const bilder = (alt.eindrueckeBilder || []).map(function (eintrag, nummer) {
+    // Die sechs Eindruecke tragen im HTML keine Uebersetzungskennung -
+    // ihre Beschreibungen stehen nur auf Deutsch.
+    return Object.assign({_key: k('eindruck' + nummer)}, bild(eintrag, null))
+  })
+
+  return {
+    _id: 'start',
+    _type: 'seite',
+    name: 'Startseite',
+    art: 'start',
+    titel: vier(alt.titel, 'HOME_001'),
+    seitentitel: {de: alt.seitentitel || 'Klostergärten Schweiz'},
+    beschreibung: {
+      de: 'Der Verein Klostergärten Schweiz dokumentiert die Klostergärten der Schweiz, ihre Geschichte und ihre gegenwärtige Entwicklung – als Kulturerbe, Wissensraum und Ort der Begegnung.',
+    },
+
+    abschnitte: [
+      {
+        _type: 'bausteinAussageKnopf', _key: k('machen'),
+        marke: vier(alt.machenMarke, 'HOME_002'),
+        aussage: vier(alt.machenAussage, 'HOME_003'),
+        dunkel: false,
+        knopf: {
+          _type: 'knopf',
+          beschriftung: vier(alt.machenKnopfText, 'GLOBAL_006'),
+          ziel: zuSeite('mitgliedschaft'),
+        },
+      },
+      {
+        _type: 'bausteinBildGross', _key: k('schau'),
+        bild: bild(alt.schauBild, null),
+        angaben: alt.schauInfo || [],
+        text: vier(alt.schauText, 'HOME_007'),
+      },
+      {
+        _type: 'bausteinAussage', _key: k('vision'), dunkel: true,
+        marke: vier(alt.visionMarke, 'HOME_008'),
+        aussage: vier(alt.visionAussage, 'HOME_009'),
+        begleittext: vier(alt.visionFliesstext, 'HOME_010'),
+      },
+      {
+        _type: 'bausteinAussage', _key: k('plattform'), dunkel: false,
+        marke: vier(alt.plattformMarke, 'HOME_011'),
+        aussage: vier(alt.plattformAussage, 'HOME_012'),
+        begleittext: vier(alt.plattformFliesstext, 'HOME_013'),
+      },
+      {
+        _type: 'bausteinBilderraster', _key: k('eindruecke'),
+        marke: vier(alt.eindrueckeMarke, 'HOME_014'),
+        bilder: bilder,
+      },
+      {
+        _type: 'bausteinAussageBreit', _key: k('wandel'), dunkel: true,
+        marke: vier(alt.wandelMarke, 'HOME_015'),
+        aussage: vier(alt.wandelAussage, 'HOME_016'),
+      },
+      {
+        _type: 'bausteinAufruf', _key: k('aufruf'), dunkel: false,
+        text: vier(alt.aufrufText, 'HOME_017'),
+        knopf: {
+          _type: 'knopf',
+          beschriftung: vier(alt.aufrufKnopfText, 'GLOBAL_006'),
+          ziel: zuSeite('mitgliedschaft'),
+        },
+      },
+    ],
+  }
+}
+
+
+/* ===== Wissen ===== */
+
+function baueWissen(alt) {
+  const k = (teil) => schluessel('wissen', teil)
+
+  const kacheln = (alt.felder || []).map(function (feld, nummer) {
+    // Titel und Text wechseln sich in der Tabelle ab: KNOW_011 ist der
+    // erste Titel, KNOW_012 sein Text, KNOW_013 der zweite Titel …
+    return {
+      _type: 'kachel',
+      _key: k('feld' + nummer),
+      titel: vier(feld.titel, reihe('KNOW', 11, nummer * 2)),
+      text: vier(feld.text, reihe('KNOW', 12, nummer * 2)),
+    }
+  })
+
+  return {
+    _id: 'wissen',
+    _type: 'seite',
+    name: 'Wissen',
+    art: 'innen',
+    adresse: {_type: 'slug', current: 'wissen'},
+    seitentitel: {de: alt.seitentitel || 'Wissen – Klostergärten Schweiz'},
+    beschreibung: {
+      de: 'Das Inventar der Schweizer Klostergärten und die vier Wissensfelder: Ästhetik & Spiritualität, Klosterbotanik & Heilpflanzen, Kulinarik & Klosterküche sowie Transformation & Entwicklung.',
+    },
+
+    abschnitte: [
+      {
+        _type: 'bausteinAussage', _key: k('einleitung'), dunkel: false,
+        aussage: vier(alt.einleitungAussage, 'KNOW_001'),
+        begleittext: vier(alt.einleitungFliesstext, 'KNOW_002'),
+      },
+      {
+        _type: 'bausteinAussageBreit', _key: k('geschichte'), dunkel: true,
+        marke: vier(alt.geschichteMarke, 'KNOW_003'),
+        aussage: vier(alt.geschichteAussage, 'KNOW_004'),
+        begleittext: vier(alt.geschichteFliesstext, 'KNOW_005'),
+      },
+      {
+        _type: 'bausteinBild', _key: k('bild'),
+        bild: bild(alt.bild, null),
+      },
+      {
+        _type: 'bausteinAussage', _key: k('inventar'), dunkel: false,
+        marke: vier(alt.inventarMarke, 'KNOW_006'),
+        aussage: vier(alt.inventarAussage, 'KNOW_007'),
+        begleittext: vier(alt.inventarFliesstext, 'KNOW_008'),
+      },
+      {
+        _type: 'bausteinKacheln', _key: k('felder'),
+        marke: vier(alt.felderMarke, 'KNOW_009'),
+        einleitung: vier(alt.felderEinleitung, 'KNOW_010'),
+        anordnung: 'kreuz',
+        namenAlsTitel: false,
+        kacheln: kacheln,
+      },
+    ],
+  }
+}
+
+
+/* ===== Mitgliedschaft ===== */
+
+function baueMitgliedschaft(alt) {
+  const k = (teil) => schluessel('mitgliedschaft', teil)
+
+  const punkte = (alt.vorteile || []).map(function (text, nummer) {
+    return Object.assign({_key: k('vorteil' + nummer)}, vier(text, reihe('MEM', 8, nummer)))
+  })
+
+  const zeilen = (alt.beitraege || []).map(function (eintrag, nummer) {
+    return {
+      _type: 'beitragZeile',
+      _key: k('beitrag' + nummer),
+      bezeichnung: vier(eintrag.bezeichnung, reihe('MEM', 20, nummer)),
+      betrag: vier(eintrag.betrag, reihe('MEM', 25, nummer)),
+    }
+  })
+
+  const nebentext = alt.vorteileNebentext || {}
+
+  return {
+    _id: 'mitgliedschaft',
+    _type: 'seite',
+    name: 'Mitgliedschaft',
+    art: 'innen',
+    adresse: {_type: 'slug', current: 'mitgliedschaft'},
+    seitentitel: {de: alt.seitentitel || 'Mitgliedschaft – Klostergärten Schweiz'},
+    beschreibung: {
+      de: 'Mitglied werden beim Verein Klostergärten Schweiz: Beiträge, Vorteile und die Unterstützung der Publikation 2028.',
+    },
+
+    abschnitte: [
+      {
+        _type: 'bausteinAussage', _key: k('werden'), dunkel: false,
+        marke: vier(alt.werdenMarke, 'MEM_001'),
+        aussage: vier(alt.werdenAussage, 'MEM_002'),
+        begleittext: vier(alt.werdenFliesstext, 'MEM_003'),
+      },
+      {
+        _type: 'bausteinAussageBreit', _key: k('publikation'), dunkel: true,
+        marke: vier(alt.publikationMarke, 'MEM_004'),
+        aussage: vier(alt.publikationAussage, 'MEM_005'),
+        begleittext: vier(alt.publikationFliesstext, 'MEM_006'),
+      },
+      {
+        _type: 'bausteinAufzaehlung', _key: k('vorteile'), dunkel: false,
+        marke: vier(alt.vorteileMarke, 'MEM_007'),
+        punkte: punkte,
+        nebentext: {
+          _type: 'textMitLinkUebersetzt',
+          davor: vier(nebentext.davor, 'MEM_013'),
+          linkText: vier(nebentext.linkText, 'MEM_014'),
+          danach: vier(nebentext.danach, 'MEM_015'),
+
+          // Fuehrt zum Formular weiter unten auf derselben Seite
+          linkZiel: {_type: 'linkZiel', art: 'anker', anker: 'newsletter'},
+        },
+      },
+      {
+        _type: 'bausteinAussage', _key: k('goenner'), dunkel: false,
+        marke: vier(alt.goennerMarke, 'MEM_016'),
+        aussage: vier(alt.goennerAussage, 'MEM_017'),
+        begleittext: vier(alt.goennerFliesstext, 'MEM_018'),
+      },
+      {
+        _type: 'bausteinBeitraege', _key: k('beitraege'), dunkel: false,
+        marke: vier(alt.beitraegeMarke, 'MEM_019'),
+        zeilen: zeilen,
+        zahlung: {
+          _type: 'zahlung',
+          titel: vier(alt.twintTitel, 'MEM_030'),
+          logo: bild(alt.twintLogo, null),
+          code: bild(alt.twintCode, 'CONTACT_008'),
+          knopfZiel: alt.twintZiel,
+          kontoMarke: vier(alt.kontoMarke || 'Oder auf das Vereinskonto', 'MEM_037'),
+
+          // Steht nicht im Studio, sondern nur im HTML - von dort uebernommen.
+          kontoAngaben: alt.kontoAngaben ||
+            'Klostergärten Schweiz\nIBAN CH34 8080 8009 7303 4652 4\nSWIFT-BIC RAIFCH22',
+
+          hinweis: vier(alt.twintHinweis, 'MEM_031'),
+        },
+      },
+      {
+        _type: 'bausteinFormular', _key: k('anmeldung'),
+        marke: vier(alt.anmeldungMarke, 'MEM_032'),
+        aussage: vier(alt.anmeldungAussage, 'MEM_033'),
+        feldName: vier(alt.formularName, 'MEM_034'),
+        feldMail: vier(alt.formularMail, 'MEM_035'),
+        knopf: vier(alt.formularKnopf, 'MEM_036'),
+      },
+    ],
+  }
+}
+
+
+/* ===== Kontakt ===== */
+
+function baueKontakt(alt) {
+  const k = (teil) => schluessel('kontakt', teil)
+
+  // Im Studio steht die Mailadresse MIT Umlaut in der Domain. Die
+  // gueltige Adresse ist die ohne - so steht sie im HTML und in
+  // CLAUDE.md. An die Umlaut-Variante kaeme vermutlich keine Mail an.
+  const MAIL = 'info@klostergaerten.ch'
+
+  return {
+    _id: 'kontakt',
+    _type: 'seite',
+    name: 'Kontakt',
+    art: 'innen',
+    adresse: {_type: 'slug', current: 'kontakt'},
+    seitentitel: {de: alt.seitentitel || 'Kontakt – Klostergärten Schweiz'},
+    beschreibung: {de: 'Anschrift, Mailadresse und Spendenmöglichkeiten des Vereins Klostergärten Schweiz.'},
+    ohneScrollen: true,
+
+    abschnitte: [
+      {
+        _type: 'bausteinAngaben', _key: k('angaben'),
+        fuelltSeite: true,
+        dunkel: false,
+        angaben: [
+          {
+            _type: 'angabe', _key: k('adresse'), art: 'zeilen', klein: false,
+            marke: vier(alt.adresseMarke, 'CONTACT_001'),
+            zeilen: alt.anschrift || 'Klostergärten Schweiz\nEmmenrainweg 7\nCH-4223 Blauen',
+          },
+          {
+            _type: 'angabe', _key: k('mail'), art: 'link', klein: false,
+            marke: vier(alt.mailMarke, 'CONTACT_005'),
+            linkText: {de: MAIL},
+            linkZiel: {_type: 'linkZiel', art: 'extern', adresse: 'mailto:' + MAIL},
+          },
+          {
+            _type: 'angabe', _key: k('spenden'), art: 'link', klein: false,
+            marke: vier(alt.spendenMarke, 'CONTACT_007'),
+            linkText: vier(alt.spendenText, 'CONTACT_008'),
+            linkZiel: {_type: 'linkZiel', art: 'extern', adresse: alt.spendenZiel},
+          },
+          {
+            _type: 'angabe', _key: k('konto'), art: 'zeilen', klein: true,
+            marke: vier(alt.kontoMarke || 'Vereinskonto', 'CONTACT_009'),
+            zeilen: alt.kontoAngaben || 'IBAN CH34 8080 8009 7303 4652 4\nSWIFT-BIC RAIFCH22',
+          },
+        ],
+      },
+    ],
+  }
+}
+
+
+/* ===== Ueber uns ===== */
 
 function baueUeberUns(alt) {
   const k = (teil) => schluessel('ueber-uns', teil)
 
   const personen = (alt.personen || []).map(function (person, nummer) {
-    // Die drei Lebensläufe tragen die Kennungen ABOUT_008 bis ABOUT_010.
-    // Die Namen selbst werden nicht übersetzt - so steht es in der
-    // Übersetzungstabelle.
-    const kennung = 'ABOUT_' + String(8 + nummer).padStart(3, '0')
-
+    // Die drei Lebenslaeufe tragen ABOUT_008 bis ABOUT_010. Die Namen
+    // selbst werden nicht uebersetzt - so steht es in der Tabelle.
     return {
       _type: 'kachel',
       _key: k('person' + nummer),
       titel: {de: person.titel || ''},
-      text: vier(person.text, kennung),
+      text: vier(person.text, reihe('ABOUT', 8, nummer)),
     }
   })
 
@@ -150,26 +464,21 @@ function baueUeberUns(alt) {
 
     abschnitte: [
       {
-        _type: 'bausteinAussage',
-        _key: k('verein'),
+        _type: 'bausteinAussage', _key: k('verein'), dunkel: false,
         marke: vier(alt.vereinMarke, 'ABOUT_001'),
         aussage: vier(alt.vereinAussage, 'ABOUT_002'),
         begleittext: vier(alt.vereinFliesstext, 'ABOUT_003'),
-        dunkel: false,
       },
       {
-        _type: 'bausteinKacheln',
-        _key: k('team'),
+        _type: 'bausteinKacheln', _key: k('team'),
         marke: vier(alt.teamMarke, 'ABOUT_004'),
         anordnung: 'reihe',
         namenAlsTitel: true,
         kacheln: personen,
       },
       {
-        _type: 'bausteinAufruf',
-        _key: k('aufruf'),
+        _type: 'bausteinAufruf', _key: k('aufruf'), dunkel: false,
         text: vier(alt.aufrufText, 'ABOUT_011'),
-        dunkel: false,
         knopf: {
           _type: 'knopf',
           beschriftung: vier(alt.aufrufKnopfText, 'ABOUT_012'),
@@ -177,9 +486,7 @@ function baueUeberUns(alt) {
             _type: 'linkZiel',
             art: 'extern',
 
-            // Im Studio stand hier die Adresse MIT Umlaut
-            // (info@klostergärten.ch). Die gültige Adresse ist die ohne -
-            // so steht sie auch im HTML und in CLAUDE.md.
+            // Im Studio stand hier die Domain MIT Umlaut.
             adresse: 'mailto:info@klostergaerten.ch?subject=Klostergärten Schweiz',
           },
         },
@@ -219,20 +526,32 @@ async function schreibe(dokumente, zugang) {
 
 async function hauptlauf() {
   const zugang = leseZugang()
-  const alt = await holeAlt(['seite-ueber-uns'])
 
-  if (!alt['seite-ueber-uns']) {
-    throw new Error('Das Dokument seite-ueber-uns fehlt im Studio.')
+  const ids = [
+    'seite-start', 'seite-wissen', 'seite-mitgliedschaft',
+    'seite-kontakt', 'seite-ueber-uns',
+  ]
+
+  const alt = await holeAlt(ids)
+
+  const fehlend = ids.filter((id) => !alt[id])
+  if (fehlend.length > 0) {
+    throw new Error('Im Studio fehlen: ' + fehlend.join(', '))
   }
 
-  const dokumente = [baueUeberUns(alt['seite-ueber-uns'])]
+  const dokumente = [
+    baueStart(alt['seite-start']),
+    baueWissen(alt['seite-wissen']),
+    baueMitgliedschaft(alt['seite-mitgliedschaft']),
+    baueKontakt(alt['seite-kontakt']),
+    baueUeberUns(alt['seite-ueber-uns']),
+  ]
 
   await schreibe(dokumente, zugang)
 
   console.log('Angelegt:')
   dokumente.forEach(function (dokument) {
-    const anzahl = dokument.abschnitte.length
-    console.log('  ' + dokument.name + '  (' + anzahl + ' Abschnitte, ' + dokument._id + ')')
+    console.log('  ' + dokument._id.padEnd(16) + dokument.abschnitte.length + ' Abschnitte  ' + dokument.name)
   })
   console.log('')
   console.log('Im Studio unter "Seiten" nachschauen.')

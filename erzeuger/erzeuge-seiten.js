@@ -204,6 +204,9 @@ function erzeugerHilfe(seitenSchluessel, sammlung, seitenNachId) {
       if (!ziel) return "#";
       if (ziel.art === "extern") return ziel.adresse || "#";
 
+      // Eine Stelle weiter unten auf derselben Seite
+      if (ziel.art === "anker") return "#" + (ziel.anker || "");
+
       const verweis = ziel.seite && ziel.seite._ref;
       const datei = verweis ? seitenNachId[verweis] : null;
 

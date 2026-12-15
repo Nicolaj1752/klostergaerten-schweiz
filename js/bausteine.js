@@ -38,6 +38,15 @@ function el(name, eigenschaften, kinder) {
 // Diese Tags haben nie ein schliessendes Gegenstück.
 const LEERE_TAGS = ["img", "br", "input", "meta", "link"];
 
+// Der Zugang zum Formulardienst und der Betreff der Mail. Beide stehen
+// hier und nicht im Studio: ein falsch eingestelltes Formular verschickt
+// nichts oder an die falsche Adresse.
+//
+// Der Schluessel darf offen dastehen - damit laesst sich nur an die eine
+// dort hinterlegte Adresse senden.
+const FORMULAR_SCHLUESSEL = "c18bbfd7-5a97-4fd6-a560-267ee5b42f7b";
+const FORMULAR_BETREFF = "Newsletter-Anmeldung über klostergaerten.ch";
+
 // Diese Tags stehen mitten im Satz und dürfen nicht auf eine eigene Zeile
 // gesetzt werden - der Umbruch wäre sonst im Text als Leerzeichen sichtbar.
 const INLINE_TAGS = ["br", "a", "span", "em", "strong", "b", "i"];
@@ -391,7 +400,117 @@ function zeichneBeitraege(a, h) {
 
   return el("section", {class: abschnittKlasse("block", a.dunkel)}, [
     textFeld(h, a.marke, "marke", "p", "marke"),
-    el("div", {class: "beitraege-reihe"}, [el("dl", {class: "beitraege"}, zeilen)]),
+    el("div", {class: "beitraege-reihe"}, [
+      el("dl", {class: "beitraege"}, zeilen),
+      zeichneZahlung(a.zahlung, h),
+    ]),
+  ]);
+}
+
+// Der Zahlungsblock neben den Beiträgen.
+//
+// Das Knopfbild liegt fest im Projekt und kommt nicht aus dem Studio:
+// es ist das offizielle Bild des Zahlungsdienstes und darf nicht
+// umgefärbt oder ersetzt werden.
+function zeichneZahlung(z, h) {
+  if (!z) return null;
+
+  const logo = h.text(z.logo && z.logo.alt, "zahlung.logo");
+  const code = h.text(z.code && z.code.alt, "zahlung.code");
+
+  return el("div", {class: "twint band dunkel", id: "twint"}, [
+    textFeld(h, z.titel, "zahlung.titel", "p", "twint-titel"),
+
+    z.logo ? el("img", {class: "twint-logo", src: h.bild(z.logo), alt: logo.wert}, []) : null,
+
+    z.code
+      ? el("img", {
+          class: "twint-code",
+          src: h.bild(z.code),
+          alt: code.wert,
+          "data-text-alt": code.kennung,
+        }, [])
+      : null,
+
+    z.knopfZiel
+      ? el("a", {
+          class: "twint-knopf",
+          href: z.knopfZiel,
+          target: "_blank",
+          rel: "noopener",
+        }, [
+          el("img", {src: "assets/bilder/twint-knopf.svg", alt: "Mit TWINT bezahlen"}, []),
+        ])
+      : null,
+
+    textFeld(h, z.kontoMarke, "zahlung.kontoMarke", "p", "konto-marke"),
+
+    // Die Bankverbindung wird nicht übersetzt - Zahlen bleiben Zahlen.
+    z.kontoAngaben ? el("p", {class: "konto-angaben"}, mitUmbruechen(z.kontoAngaben)) : null,
+
+    textFeld(h, z.hinweis, "zahlung.hinweis", "p", "twint-hinweis"),
+  ]);
+}
+
+// Anmeldeformular.
+//
+// Wohin es sendet, der Schutz gegen Roboter und die Art der Felder
+// stehen fest. Aus dem Studio kommen nur die Wörter - ein falsch
+// eingestelltes Formular verschickt sonst nichts oder an die falsche
+// Adresse.
+//
+// action und method stehen am Formular selbst, damit es auch ohne
+// JavaScript abgeschickt wird.
+function zeichneFormular(a, h) {
+  const name = h.text(a.feldName, "feldName");
+  const mail = h.text(a.feldMail, "feldMail");
+  const knopf = h.text(a.knopf, "knopf");
+
+  return el("section", {class: abschnittKlasse("block", a.dunkel), id: "newsletter"}, [
+    textFeld(h, a.marke, "marke", "p", "marke"),
+    textFeld(h, a.aussage, "aussage", "h2", "aussage aussage-halb"),
+
+    el("form", {
+      class: "formular",
+      id: "newsletter-formular",
+      action: "https://api.web3forms.com/submit",
+      method: "POST",
+    }, [
+      // Der Schlüssel darf offen dastehen: damit lässt sich nur an die
+      // eine dort hinterlegte Adresse senden, an keine andere.
+      el("input", {type: "hidden", name: "access_key", value: FORMULAR_SCHLUESSEL}, []),
+      el("input", {type: "hidden", name: "subject", value: FORMULAR_BETREFF}, []),
+
+      // Honigtopf gegen Spam: ein Feld, das nur Roboter ausfüllen.
+      el("input", {
+        type: "checkbox",
+        name: "botcheck",
+        class: "versteckt",
+        tabindex: "-1",
+        autocomplete: "off",
+      }, []),
+
+      el("div", {class: "feld-reihe"}, [
+        el("label", {class: "formular-feld"}, [
+          el("span", {class: "formular-name", "data-text": name.kennung}, [name.wert]),
+          el("input", {type: "text", name: "name", required: true, autocomplete: "name"}, []),
+        ]),
+
+        // "email" ist der Name, den der Dienst erwartet: er setzt diese
+        // Adresse als Antwortadresse der Mail.
+        el("label", {class: "formular-feld"}, [
+          el("span", {class: "formular-name", "data-text": mail.kennung}, [mail.wert]),
+          el("input", {type: "email", name: "email", required: true, autocomplete: "email"}, []),
+        ]),
+      ]),
+
+      el("button", {type: "submit", class: "knopf knopf-gross"}, [
+        el("span", {class: "knopf-text", "data-text": knopf.kennung}, [knopf.wert]),
+      ]),
+
+      // Füllt js/anmeldung.js nach dem Absenden
+      el("p", {class: "formular-hinweis", id: "formular-hinweis", hidden: true}, []),
+    ]),
   ]);
 }
 
@@ -484,6 +603,7 @@ const ZEICHNER = {
   bausteinAufzaehlung: zeichneAufzaehlung,
   bausteinBeitraege: zeichneBeitraege,
   bausteinAngaben: zeichneAngaben,
+  bausteinFormular: zeichneFormular,
 };
 
 // Diese Bausteine sind dunkel, wenn der Kunde den Schalter gesetzt hat.
