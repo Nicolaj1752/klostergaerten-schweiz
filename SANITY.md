@@ -1,163 +1,100 @@
 # Sanity CMS – Einrichtung
 
 Alle Texte und alle Bilder der Website kommen aus Sanity. Der Kunde
-bearbeitet sie im Studio, die Website holt sie bei jedem Aufruf ab.
+bearbeitet sie im Studio, ein Erzeuger macht daraus HTML-Dateien.
 
-Projekt: `ag1064vs` · Dataset: `production` (public)
+Projekt: `ag1064vs` · Dataset: `production` (public) · Organisation: `oWH0bgbj0`
+
+Studio: https://klostergaerten.sanity.studio
+Vorschau: https://klostergaerten.ch/vorschau-fertig/
 
 ## Wie es zusammenhängt
 
 ```
 studio/schemaTypes/   – welche Felder es gibt (das Studio-Formular)
 studio/struktur.ts    – die Liste links im Studio
-js/inhalt.js          – holt die Inhalte und setzt sie in die Seite
-*.html                – die Zuordnung, im Attribut data-...
+js/bausteine.js       – zeichnet die Abschnitte
+js/seitenrahmen.js    – zeichnet Kopf- und Fusszeile
+erzeuger/             – macht daraus die HTML-Dateien
+vorschau/             – zeigt eine Seite, während sie bearbeitet wird
 ```
 
-Jede Seite trägt ihre Kennung im `<body data-seite="…">`. Dieselbe Kennung
-ist die ID des Dokuments im Studio:
+**Die fünf Seiten sind erzeugt, nicht von Hand geschrieben.** Wer
+`index.html` oder `wissen.html` von Hand ändert, verliert die Änderung
+beim nächsten Lauf des Erzeugers. Inhalte gehören ins Studio, der Rahmen
+in `erzeuger/vorlage.html`.
 
-| Seite | Kennung / Dokument-ID |
+## Eine Seite besteht aus Bausteinen
+
+Im Studio unter **Seiten** legt der Kunde Seiten an und stellt sie aus
+Abschnitten zusammen. Dreizehn Bausteine stehen zur Wahl – alle benutzen
+genau die CSS-Klassen, die es schon gibt:
+
+| Baustein | im CSS |
 |---|---|
-| index.html | `seite-start` |
-| wissen.html | `seite-wissen` |
-| mitgliedschaft.html | `seite-mitgliedschaft` |
-| kontakt.html | `seite-kontakt` |
-| ueber-uns.html | `seite-ueber-uns` |
-| alle (Kopf- und Fusszeile) | `allgemein` |
+| Aussage mit Begleittext | `.block` `.marke` `.zwei-spalten` |
+| Breite Aussage | `.aussage-halb` `.fliesstext-breit` |
+| Aussage mit Knopf | `.machen-reihe` |
+| Aufruf | `.block.aufruf` |
+| Einzelbild | `.wissen-bild` |
+| Grosses Bild mit Angaben | `.schau` |
+| Bilderraster | `.bilder-raster` |
+| Kacheln (Reihe oder Kreuz) | `.felder` `.felder-kreuz` |
+| Aufzählung | `.vorteile` |
+| Beitragsliste (mit Zahlung) | `.beitraege` `.twint` |
+| Adressen und Angaben | `.anschrift` |
+| Anmeldeformular | `.formular` |
 
-## Wie ein Feld auf die Seite kommt
+Jeder Abschnitt hat einen Schalter **dunkel**: Creme auf Dunkelgrün statt
+umgekehrt. Eine freie Farbwahl gibt es nicht – die Website kennt zwei
+Farben.
 
-Im HTML trägt jedes Element, das aus dem Studio kommt, ein Attribut mit dem
-**Feldnamen**:
+## Vier Sprachen stehen beim Text
 
-```html
-<p class="marke" data-inhalt="visionMarke">Vision</p>
-<img data-bild="schauBild" src="assets/bilder/garten-gross.jpg" alt="…" />
-<a data-ziel="aufrufKnopfZiel" href="mitgliedschaft.html">…</a>
-<p data-textlink="anmeldungFliesstext">…</p>
+Jedes Textfeld hat vier Felder: **DE · IT · FR · EN**. Deutsch ist
+Pflicht, die drei anderen sind freiwillig. Fehlt eine Übersetzung,
+erscheint Deutsch – eine leere Stelle gibt es nie.
+
+Der Erzeuger schreibt den deutschen Text fest ins HTML und legt die drei
+anderen Sprachen in `js/uebersetzungen-erzeugt.js` ab. **Diese Datei wird
+erzeugt und darf nicht von Hand bearbeitet werden.**
+
+Die alte `js/uebersetzungen.js` bleibt als Quelle der Kennungen für Menü
+und Fusszeile bestehen, bis auch "Kopf- und Fusszeile" auf die vier
+Sprachfelder umgestellt ist.
+
+Nicht übersetzt, mit Absicht: die Namen der Personen, die Postadresse,
+die Mailadresse, die Kontoangaben und die Angaben zu einzelnen Klöstern.
+
+## Kennungen dürfen keinen Punkt enthalten
+
+In Sanity ist der Punkt reserviert: `drafts.xy` ist der Entwurf von `xy`.
+Eine Dokumentkennung mit Punkt gilt deshalb selbst als Entwurf und ist
+ohne Anmeldung nicht lesbar – die Website fände sie nie. Die Kennung
+einer Seite ist darum einfach ihre Adresse: `start`, `wissen`,
+`mitgliedschaft`, `kontakt`, `ueber-uns`.
+
+## Vom Studio auf die Website
+
+```
+Publish im Studio
+  → Webhook                     (einmal einzurichten, siehe erzeuger/LIESMICH.md)
+  → GitHub Action "Seiten bauen"
+  → node erzeuger/erzeuge-seiten.js
+  → neue HTML-Dateien, committet
+  → GitHub Pages liefert aus
 ```
 
-| Attribut | was es setzt |
-|---|---|
-| `data-inhalt` | den Text (Zeilenumbrüche werden zu `<br>`) |
-| `data-bild` | Bilddatei und Bildbeschreibung |
-| `data-ziel` | die Adresse eines Links |
-| `data-textlink` | einen Absatz mit Link mitten im Satz |
+Zusammen ein bis drei Minuten. Von Hand geht es über *Actions → Seiten
+bauen → Run workflow*, oder lokal mit `node erzeuger/erzeuge-seiten.js`.
 
-Listen – Menü, Bilderraster, Wissensfelder, Personen, Vorteile, Beiträge,
-das Auswahlfeld im Formular – baut `js/inhalt.js` mit je einer eigenen
-Funktion auf. Sie erkennen ihren Platz an der CSS-Klasse (`.bilder-raster`,
-`.felder`, …).
+## Die alten Dokumente
 
-**Ein neues Feld einbauen** heisst deshalb immer drei Schritte:
+Im Studio liegen unter **Alte Fassung** die fünf Dokumente, aus denen die
+Seiten übernommen wurden (`seiteStart`, `seiteWissen` …). Sie werden
+nicht mehr ausgeliefert und sind nur noch das Sicherheitsnetz. Läuft der
+Baukasten eine Weile ohne Klagen, können sie samt ihren Schema-Dateien
+weg.
 
-1. Feld in `studio/schemaTypes/seiteXY.ts` anlegen
-2. im HTML das passende `data-…="feldname"` setzen
-3. Inhalt im Studio eintragen und auf **Publish** klicken
-
-## Sanity liefert nur Deutsch
-
-Im Studio steht ausschliesslich der deutsche Text. Italienisch,
-Französisch und Englisch stehen in `js/uebersetzungen.js` und werden über
-ein zweites Attribut zugeordnet (siehe CLAUDE.md, Abschnitt „Sprachwahl“):
-
-```html
-<p class="marke" data-inhalt="machenMarke" data-text="HOME_002">Was wir machen</p>
-```
-
-Daraus folgt für die Arbeit am Studio:
-
-- **Ein neues Feld, das auch übersetzt werden soll, braucht zusätzlich
-  eine Kennung** `data-text="…"` im HTML und einen Eintrag in
-  `js/uebersetzungen.js`.
-- **Wird ein deutscher Text im Studio geändert, gehört die Übersetzung
-  mitgezogen.** Sonst steht auf der Seite in der einen Sprache das Neue
-  und in der anderen das Alte.
-- Bei den Listen (Menü, Vorteile, Beiträge, Wissensfelder, Personen) zählt
-  die **Reihenfolge**: `js/inhalt.js` gibt die Kennungen aus dem HTML der
-  Reihe nach weiter. Wird im Studio umsortiert oder etwas eingefügt,
-  gehört die Reihenfolge im HTML nachgezogen.
-
-## Der Text im HTML bleibt stehen
-
-Die Texte stehen weiterhin im HTML. Sie sind die Rückfallebene: Wenn Sanity
-nicht erreichbar ist, kein Netz da ist oder die Seite per Doppelklick
-geöffnet wird, sieht der Besucher trotzdem die vollständige Seite.
-
-Deshalb: **Bei einer Textänderung im Studio den Text im HTML mitziehen**,
-sonst laufen beide auseinander.
-
-## Was der Kunde bearbeiten kann
-
-Im Studio stehen links sechs Einträge – die fünf Seiten und die Kopf- und
-Fusszeile. Neue Dokumente lassen sich nicht anlegen, es gibt von jedem
-genau eines.
-
-Innerhalb einer Seite sind die Felder nach Abschnitten gruppiert und
-durchnummeriert, in derselben Reihenfolge wie auf der Website:
-„1 – Titelbild“, „2 – Was wir machen“, und so weiter.
-
-Bilder dürfen gross hochgeladen werden. Die Website fragt sie mit
-höchstens 1600 Pixel Breite ab, Sanity verkleinert sie unterwegs.
-
-## Wichtig: Änderungen erscheinen erst nach „Publish“
-
-Im Studio gibt es *Draft* und *Published*. Die Website zeigt nur
-veröffentlichte Texte.
-
-## Studio starten und veröffentlichen
-
-```bash
-cd studio
-npm install
-npm run dev      # http://localhost:3333
-npm run deploy   # https://klostergaerten.sanity.studio
-```
-
-## Einstellungen im Sanity-Konto
-
-Beides ist bereits eingerichtet, hier nur zum Nachschlagen:
-
-- **CORS origins** (sanity.io/manage → API → CORS origins), ohne
-  „Allow credentials“:
-  `https://xn--klostergrten-ncb.ch`, `https://www.xn--klostergrten-ncb.ch`,
-  `https://nicolaj1752.github.io`, `http://localhost:8899`
-  (die Punycode-Schreibweise ist `klostergärten.ch`, so wie der Browser
-  die Domain verschickt)
-- **Dataset `production` steht auf public.** Grund: Die Website ist reines
-  HTML/JavaScript ohne Server. Ein geheimer Zugangsschlüssel wäre im
-  Quelltext für jeden lesbar – deshalb darf es keinen geben. Öffentlich
-  heisst: veröffentlichte Inhalte sind lesbar, wie bei jeder Website.
-  Schreiben kann weiterhin nur, wer im Studio angemeldet ist.
-
-Die Projekt-ID steht an **zwei** Stellen und muss überall gleich sein:
-`studio/sanity.config.ts` → `export const projectId` und
-`js/inhalt.js` → `const PROJEKT_ID`.
-
-## Was noch nicht aus Sanity kommt
-
-- Die Meldungen des Anmeldeformulars nach dem Absenden („Vielen Dank für
-  Ihre Anmeldung“, die Fehlermeldung, „Zur Zahlung“). Sie stehen in
-  `js/anmeldung.js`. Es sind Rückmeldungen auf eine Aktion, keine Seiteninhalte.
-- `praesentation.html` – die interne Präsentation, die mit der Taste **P**
-  aufgeht. Sie hat eigene Texte und Bilder in `js/praesentation.js`.
-- Die Klosterliste in `js/kloester.js`, die im Keyvisual durchläuft.
-
-## Altbestand im Dataset
-
-Aus dem alten Design liegen noch fünf Dokumente im Dataset
-(`startseite`, `unterseite-wissen`, `unterseite-projekte`,
-`unterseite-ueber-uns`, `unterseite-kontakt`). Ihre Typen gibt es im Schema
-nicht mehr, deshalb sind sie im Studio nicht sichtbar. Sie stören nicht und
-können gelöscht werden, sobald sicher ist, dass nichts daraus noch gebraucht
-wird.
-
-## Falls die Inhalte nicht erscheinen
-
-Die Ursache steht in der Browser-Konsole (F12):
-
-- `Failed to fetch` → CORS fehlt für diese Adresse
-- `Status 401` → Dataset ist nicht mehr public
-- `Kein Dokument für … gefunden` → falsche Kennung im `<body data-seite>`
-  oder im Studio nicht auf Publish geklickt
+`js/inhalt.js` gehört ebenfalls dazu: es holte die Texte früher im
+Browser nach. Die erzeugten Seiten laden es nicht mehr.
