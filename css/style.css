@@ -868,10 +868,14 @@ html[lang="en"] {
 }
 
 /* Ein Bild, das nur seine Spalte fuellt statt die ganze Breite - mit
-   den Angaben darunter. Das Format ist dasselbe 16:9 wie bei den
-   grossen Bildern der Website. */
+   den Angaben darunter.
+
+   4:3 und nicht 16:9 wie die grossen Bilder: hier steht ein Gruppenbild
+   mit zwei Reihen. Auf 16:9 passen entweder nicht alle Koepfe hinein
+   oder die vordere Reihe wird direkt unter dem Kinn abgeschnitten - sie
+   wirken dann wie Koepfe ohne Koerper. */
 .bild-spalte {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
 }
 
 .bild-angaben {
