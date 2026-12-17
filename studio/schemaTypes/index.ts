@@ -34,6 +34,7 @@ import {beitragZeile} from './beitragZeile'
 import {angabe} from './angabe'
 import {zahlung} from './zahlung'
 import {textMitLinkUebersetzt} from './textMitLinkUebersetzt'
+import {presseEintrag} from './presseEintrag'
 
 import {bausteinAussage} from './bausteinAussage'
 import {bausteinAussageBreit} from './bausteinAussageBreit'
@@ -47,6 +48,8 @@ import {bausteinAufzaehlung} from './bausteinAufzaehlung'
 import {bausteinBeitraege} from './bausteinBeitraege'
 import {bausteinAngaben} from './bausteinAngaben'
 import {bausteinFormular} from './bausteinFormular'
+import {bausteinPresse} from './bausteinPresse'
+import {bausteinBildListe} from './bausteinBildListe'
 
 export const schemaTypes = [
   // Die festen Seiten
@@ -78,6 +81,7 @@ export const schemaTypes = [
   angabe,
   zahlung,
   textMitLinkUebersetzt,
+  presseEintrag,
 
   // Die Bausteine
   bausteinAussage,
@@ -92,4 +96,6 @@ export const schemaTypes = [
   bausteinBeitraege,
   bausteinAngaben,
   bausteinFormular,
+  bausteinPresse,
+  bausteinBildListe,
 ]

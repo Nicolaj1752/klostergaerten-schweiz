@@ -226,7 +226,7 @@ function abschnittKlasse(grund, dunkel) {
 }
 
 
-/* ===== Die elf Bausteine ===== */
+/* ===== Die Bausteine ===== */
 
 // Aussage mit Begleittext - der häufigste Abschnitt der Website.
 // Links die grosse Aussage, rechts der kleinere Text daneben.
@@ -557,6 +557,163 @@ function zeichneAngaben(a, h) {
   return el("section", {class: abschnittKlasse(grund, a.dunkel)}, teile);
 }
 
+// Die Monatsnamen fuer die Presseliste. Ausgeschrieben statt ueber
+// toLocaleDateString: diese Datei laeuft in Node und im Browser, und
+// beide sollen dasselbe Datum zeigen - unabhaengig davon, welche
+// Sprachpakete gerade installiert sind.
+const MONATE = [
+  "Januar", "Februar", "März", "April", "Mai", "Juni",
+  "Juli", "August", "September", "Oktober", "November", "Dezember",
+];
+
+// Macht aus 2026-10-01 die Zeile "1. Oktober 2026".
+function deutschesDatum(datum) {
+  if (!datum) return "";
+
+  const teile = String(datum).split("-");
+  if (teile.length < 3) return String(datum);
+
+  const monat = MONATE[Number(teile[1]) - 1];
+  if (!monat) return String(datum);
+
+  return Number(teile[2]) + ". " + monat + " " + teile[0];
+}
+
+// Bild mit Liste daneben - links das Bild mit seinen Angaben, rechts
+// eine Aufzaehlung. Auf "Über uns" ist das der Vorstand: das Gruppenfoto
+// und daneben, wer dazugehoert.
+//
+// Die Angaben unter dem Bild werden nicht uebersetzt - es sind Namen,
+// dieselbe Regel wie bei den Angaben unter dem grossen Bild.
+function zeichneBildListe(a, h) {
+  const beschreibung = h.text(a.bild && a.bild.alt, "alt");
+
+  const zeilen = [];
+
+  (a.angaben || []).forEach(function (zeile) {
+    zeilen.push(el("div", {}, [zeile]));
+  });
+
+  const punkte = [];
+
+  (a.punkte || []).forEach(function (punkt, nummer) {
+    const gesetzt = h.text(punkt, "punkt" + nummer);
+    punkte.push(el("li", {"data-text": gesetzt.kennung}, mitUmbruechen(gesetzt.wert)));
+  });
+
+  return el("section", {class: abschnittKlasse("block", a.dunkel)}, [
+    textFeld(h, a.marke, "marke", "p", "marke"),
+    el("div", {class: "zwei-spalten"}, [
+      el("div", {}, [
+        el("div", {class: "bild bild-spalte"}, [
+          el("img", {
+            loading: "lazy",
+            src: h.bild(a.bild),
+            alt: beschreibung.wert,
+            "data-text-alt": beschreibung.kennung,
+          }, []),
+        ]),
+
+        zeilen.length > 0 ? el("div", {class: "schau-info bild-angaben"}, zeilen) : null,
+      ]),
+
+      el("ul", {class: "vorteile"}, punkte),
+    ]),
+  ]);
+}
+
+
+// Presseliste - Berichte in anderen Medien.
+//
+// Ein Bericht steht im gewohnten Raster der Website: in der linken
+// Spalte Medium und Datum, darunter der Titel und das Vorschaubild.
+// Es sind dieselben Klassen wie ueberall - die Presseseite bringt kein
+// eigenes Aussehen mit, sie setzt zusammen, was es schon gibt.
+//
+// Titel und Bild sind beide der Link zum Artikel. Einen Knopf braucht
+// es daneben nicht: wohin es geht, steht im Medium ueber dem Titel.
+//
+// Titel, Medium und Datum werden nicht uebersetzt: ein Artikel heisst in
+// jeder Sprache gleich und steht in der Sprache, in der er geschrieben
+// wurde. Uebersetzt wird nur, was die Website selbst sagt - die kleine
+// Ueberschrift, die Einleitung und die Bildbeschreibung.
+function zeichnePresse(a, h) {
+  const teile = nurEchte([
+    textFeld(h, a.marke, "marke", "p", "marke"),
+    textFeld(h, a.einleitung, "einleitung", "h2", "aussage aussage-halb"),
+  ]);
+
+  // Den Abstand zwischen den Berichten setzt das CSS
+  // (.presse-bericht), nicht diese Datei.
+  (a.eintraege || []).forEach(function (eintrag, nummer) {
+    const ziel = eintrag.adresse || "#";
+
+    // Das gewohnte Raster der Website, nur mit der rechten Spalte leer:
+    // so steht der Titel auf derselben Breite wie die Aussagesaetze in
+    // den Abschnitten darueber. zeichneAufzaehlung macht es genauso,
+    // wenn kein Absatz daneben steht.
+    teile.push(
+      el("div", {class: "zwei-spalten presse-bericht"}, [
+        el("div", {}, [
+          // Zwischen Medium und Datum steht ein gerader Strich. Fehlt
+          // eines von beiden, faellt er mit weg.
+          el("p", {class: "marke"}, nurEchte([
+            eintrag.medium,
+            eintrag.medium && eintrag.datum ? el("span", {class: "trenner"}, []) : null,
+            deutschesDatum(eintrag.datum),
+          ])),
+          el("h3", {class: "aussage"}, [
+            el("a", fremderLink("textlink", ziel), [eintrag.titel || ""]),
+          ]),
+          zeichnePresseBild(eintrag, h, nummer, ziel),
+        ]),
+      ]),
+    );
+  });
+
+  return el("section", {class: abschnittKlasse("block", a.dunkel)}, teile);
+}
+
+// Die Eigenschaften eines Links, der auf eine fremde Seite fuehrt.
+//
+// Er geht in einem neuen Fenster auf, damit die Website offen bleibt.
+// rel="noopener" gehoert dazu: ohne das koennte die fremde Seite auf
+// dieses Fenster zugreifen.
+function fremderLink(klasse, ziel) {
+  return {class: klasse, href: ziel, target: "_blank", rel: "noopener"};
+}
+
+// Das Vorschaubild eines Berichts - meist ein Bildschirmfoto des
+// Artikels, eingefasst in einen dunkelgruenen Rahmen. Fehlt das Bild,
+// kommt null zurueck und der Bericht steht ohne da.
+//
+// tabindex="-1" nimmt das Bild aus der Tastaturreihenfolge: es fuehrt
+// an dieselbe Stelle wie der Titel darueber, und zweimal dasselbe Ziel
+// anzuspringen ist nur laestig. Mit der Maus bleibt es anklickbar.
+function zeichnePresseBild(eintrag, h, nummer, ziel) {
+  if (!eintrag.bild) return null;
+
+  const beschreibung = h.text(eintrag.bild.alt, "bericht" + nummer + ".alt");
+
+  return el("a", {
+    class: "presse-rahmen dunkel",
+    href: ziel,
+    target: "_blank",
+    rel: "noopener",
+    tabindex: "-1",
+  }, [
+    el("span", {class: "presse-bild bild"}, [
+      el("img", {
+        loading: "lazy",
+        src: h.bild(eintrag.bild),
+        alt: beschreibung.wert,
+        "data-text-alt": beschreibung.kennung,
+      }, []),
+    ]),
+  ]);
+}
+
+
 // Ein Absatz, in dem mitten im Satz ein Link steht.
 function zeichneAbsatzMitLink(feld, h, teil, klasse) {
   if (!feld) return null;
@@ -604,6 +761,8 @@ const ZEICHNER = {
   bausteinBeitraege: zeichneBeitraege,
   bausteinAngaben: zeichneAngaben,
   bausteinFormular: zeichneFormular,
+  bausteinPresse: zeichnePresse,
+  bausteinBildListe: zeichneBildListe,
 };
 
 // Diese Bausteine sind dunkel, wenn der Kunde den Schalter gesetzt hat.

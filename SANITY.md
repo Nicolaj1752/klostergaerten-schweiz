@@ -19,7 +19,7 @@ erzeuger/             – macht daraus die HTML-Dateien
 vorschau/             – zeigt eine Seite, während sie bearbeitet wird
 ```
 
-**Die fünf Seiten sind erzeugt, nicht von Hand geschrieben.** Wer
+**Die Seiten sind erzeugt, nicht von Hand geschrieben.** Wer
 `index.html` oder `wissen.html` von Hand ändert, verliert die Änderung
 beim nächsten Lauf des Erzeugers. Inhalte gehören ins Studio, der Rahmen
 in `erzeuger/vorlage.html`.
@@ -44,6 +44,36 @@ genau die CSS-Klassen, die es schon gibt:
 | Beitragsliste (mit Zahlung) | `.beitraege` `.twint` |
 | Adressen und Angaben | `.anschrift` |
 | Anmeldeformular | `.formular` |
+| Presseliste | `.zwei-spalten` `.presse-rahmen` |
+| Bild mit Liste daneben | `.zwei-spalten` `.bild-spalte` `.vorteile` |
+
+Ein Bericht in der **Presseliste** besteht aus Titel, Medium, Datum,
+Adresse und einem freiwilligen Vorschaubild. Titel und Bild führen
+beide an dieselbe Adresse. Das Vorschaubild liegt in einem dunkelgrünen
+Rahmen; Rahmen und Bild bekommen je eine eigene schiefe Ecke.
+Titel, Medium und Datum werden nicht übersetzt – ein Artikel heisst in
+jeder Sprache gleich. Das Vorschaubild ist das einzige Bild der Website,
+das ganz gezeigt und nicht beschnitten wird: ein Bildschirmfoto mit
+angeschnittenem Titel sähe nach Fehler aus.
+
+Unter **Kopf- und Fusszeile** steht ausserdem die *Adresse hinter
+"Konzept und Design"*. Ist sie gesetzt, wird die Zeile zuunterst zum
+Link und geht in einem neuen Fenster auf; bleibt sie leer, ist die Zeile
+gewöhnlicher Text. Der Vereinsname oben links führt immer zurück auf die
+Startseite – dafür braucht es nichts einzustellen.
+
+## Ein Reiter, den es noch nicht gibt
+
+Unter **Kopf- und Fusszeile** hat jeder Menüpunkt den Schalter **Noch
+nicht aktiv**. Ist er gesetzt, steht der Punkt ausgebleicht im Menü und
+ist kein Link – für einen Reiter, dessen Seite erst vorbereitet wird. So
+steht "Events" heute da.
+
+Freischalten heisst zweierlei, beides im Studio:
+
+1. die Seite unter **Seiten** veröffentlichen (ein Entwurf wird nicht
+   ausgeliefert, der Erzeuger sieht ihn gar nicht),
+2. den Schalter **Noch nicht aktiv** ausschalten.
 
 Jeder Abschnitt hat einen Schalter **dunkel**: Creme auf Dunkelgrün statt
 umgekehrt. Eine freie Farbwahl gibt es nicht – die Website kennt zwei
@@ -72,7 +102,7 @@ In Sanity ist der Punkt reserviert: `drafts.xy` ist der Entwurf von `xy`.
 Eine Dokumentkennung mit Punkt gilt deshalb selbst als Entwurf und ist
 ohne Anmeldung nicht lesbar – die Website fände sie nie. Die Kennung
 einer Seite ist darum einfach ihre Adresse: `start`, `wissen`,
-`mitgliedschaft`, `kontakt`, `ueber-uns`.
+`mitgliedschaft`, `kontakt`, `ueber-uns`, `presse`.
 
 ## Vom Studio auf die Website
 

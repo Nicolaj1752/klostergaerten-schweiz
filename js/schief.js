@@ -94,7 +94,19 @@ window.schneideAlles = function () {
   // Anteil ihrer Hoehe waere unsichtbar - deshalb feste Pixel, und sehr
   // wenige: mehr als 3 Pixel liessen den Balken spitz zulaufen.
   schneidePixel(".burger-balken", 1, 3);
-  schneidePixel(".bild", BILD_MIN, BILD_MAX);
+  schneidePixel(".bild:not(.presse-bild)", BILD_MIN, BILD_MAX);
+
+  // Das Vorschaubild eines Presseberichts kippt nur oben. Unten steht im
+  // Bildschirmfoto Text bis fast an die Kante, den die Schraege sonst
+  // anschneidet - dieselbe Ueberlegung wie bei der Fusszeile. Oben liegt
+  // das Aufmacherbild des Artikels, dort faellt der Schnitt nicht auf.
+  schneidePixel(".presse-bild", BILD_MIN, BILD_MAX, true);
+
+  // Der gruene Rahmen darum kippt an einer beliebigen Ecke. Dass es eine
+  // andere ist als beim Bild darin, ist gewollt: so sieht man die beiden
+  // Flaechen als Rahmen und Bild und nicht als eine.
+  schneidePixel(".presse-rahmen", BILD_MIN, BILD_MAX);
+
   schneidePixel(".band:not(.fusszeile)", BAND_MIN, BAND_MAX);
 
   // Die Fusszeile kippt nur oben, links oder rechts. Unten bleibt sie gerade.

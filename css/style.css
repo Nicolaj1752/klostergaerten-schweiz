@@ -554,6 +554,28 @@ html[lang="en"] {
   padding: 16px 26px;
 }
 
+/* Ein Menuepunkt, dessen Seite es noch nicht gibt.
+
+   Er steht blass da und ist im HTML ein <span>, kein Link - es gibt
+   also nichts zu klicken und nichts, was ins Leere fuehrt. Im Studio
+   schaltet der Schalter "Noch nicht aktiv" ihn wieder ein.
+
+   Die beiden Hover-Regeln stellen das Aufhellen von .knopf:hover
+   zurueck: eine Flaeche, die auf das Darueberfahren antwortet,
+   verspraeche einen Klick, den es nicht gibt. */
+.ruhend {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.knopf.ruhend:hover {
+  background-color: var(--gruen);
+}
+
+.dunkel .knopf.ruhend:hover {
+  background-color: var(--creme);
+}
+
 /* ===== Sprachwahl =====
 
    Vier kleine Knoepfe rechts neben dem Menue: DE, IT, FR, EN. Die
@@ -616,6 +638,17 @@ html[lang="en"] {
 
 .machen-knopf {
   text-align: center;
+}
+
+/* Luft zum Bericht davor - oder zur Einleitung darueber.
+
+   Der Abstand haengt am ganzen Bericht und nicht an der Zeile darin:
+   ein margin am ersten Kind wuerde beim Nachbarn danebenstehen, sobald
+   die rechte Spalte doch einmal etwas bekommt.
+
+   Zuoberst entfaellt er, dort hat der Abschnitt schon sein Polster. */
+.presse-bericht:not(:first-child) {
+  margin-top: 5vw;
 }
 
 /* ===== Bilderschau ===== */
@@ -799,15 +832,86 @@ html[lang="en"] {
   font-style: normal;
 }
 
-/* Die Mailadresse sieht aus wie der Text daneben und bekommt die Linie
+/* Links, die aussehen wie der Text ringsum.
+
+   Drei Stellen haben das: die Mailadresse auf der Kontaktseite, der
+   Titel eines Presseberichts und die Zeile "Konzept und Design" in der
+   Fusszeile. Alle sind Links, sollen aber nicht blau und unterstrichen
+   dastehen, sondern wie der Satz, in dem sie stehen. Die Linie kommt
    erst beim Darueberfahren. */
-.anschrift a {
+.anschrift a,
+.textlink {
   color: inherit;
   text-decoration: none;
 }
 
-.anschrift a:hover {
+.anschrift a:hover,
+.textlink:hover {
   text-decoration: underline;
+}
+
+/* Der Strich zwischen Medium und Datum eines Presseberichts.
+
+   Die einzige Linie der Website, die nicht kippt: bei einer Hoehe von
+   knapp einer Zeile waere eine Schraege nicht als Gestaltung zu
+   erkennen, sondern nur als unsauberer Strich.
+
+   Die Hoehe haengt an der Schriftgroesse (em), der Strich waechst also
+   mit der Zeile mit. Der Versatz unten setzt ihn auf die Grundlinie. */
+.trenner {
+  display: inline-block;
+  width: 1px;
+  height: 0.85em;
+  margin: 0 0.6em -0.08em;
+
+  background-color: currentColor;
+}
+
+/* Ein Bild, das nur seine Spalte fuellt statt die ganze Breite - mit
+   den Angaben darunter. Das Format ist dasselbe 16:9 wie bei den
+   grossen Bildern der Website. */
+.bild-spalte {
+  aspect-ratio: 16 / 9;
+}
+
+.bild-angaben {
+  margin-top: 18px;
+}
+
+/* Das Vorschaubild eines Presseberichts - meist ein Bildschirmfoto des
+   Artikels.
+
+   Es ist das einzige Bild der Website, das NICHT beschnitten wird. Alle
+   anderen fuellen ein festes Seitenverhaeltnis (.bild img deckt mit
+   object-fit: cover). Ein Bildschirmfoto mit angeschnittenem Titel sieht
+   aber nicht nach Zuschnitt aus, sondern nach Fehler - deshalb behaelt
+   es hier sein eigenes Verhaeltnis.
+
+   Die schiefe Ecke schneidet schief.js, wie bei jedem .bild. */
+.presse-bild {
+  display: block;
+}
+
+.presse-bild img {
+  height: auto;
+}
+
+/* Der Rahmen darum: eine Flaeche in Dunkelgruen, auf der das Bild
+   liegt. Das Polster ringsum ist der Rahmen - er fasst den fremden
+   Artikel ein und macht ihn zu einem Bauteil dieser Seite.
+
+   Die schiefe Ecke schneidet schief.js, hier wie dort. Rahmen und Bild
+   bekommen jeder eine eigene, zufaellig gewaehlte Ecke - dadurch blitzt
+   an einer Stelle das Gruen durch, und man sieht, dass es zwei Flaechen
+   sind und nicht eine.
+
+   Das Polster ist groesser als der tiefste Schnitt (11 px): so bleibt
+   die Schraege im Gruen und faehrt nie ins Bild. Wird BILD_MAX in
+   js/schief.js erhoeht, gehoert diese Zahl mitgezogen. */
+.presse-rahmen {
+  display: block;
+  margin-top: 2.5vw;
+  padding: 18px;
 }
 
 /* ===== Bild auf der Wissen-Seite ===== */
@@ -1269,15 +1373,24 @@ html[lang="en"] {
   text-decoration: underline;
 }
 
-/* ===== Handy und kleine Bildschirme ===== */
+/* ===== Schmale Fenster: die Kopfzeile wird zum Burger-Menue =====
 
-@media (max-width: 700px) {
+   Frueher als der Rest der Seite. Grund: sechs Menuepunkte und die vier
+   Sprachknoepfe brauchen nebeneinander rund 1080 px. Darunter bricht
+   "Über uns" um und die letzten Sprachknoepfe fallen aus dem Fenster.
+   Gemessen am laengsten Stand, dem deutschen - die drei anderen Sprachen
+   schreiben die Punkte kuerzer.
+
+   Kommt ein Menuepunkt dazu, gehoert diese Zahl nachgemessen.
+
+   Alles Uebrige - Spalten, Titelgroessen, Seitenrand - bleibt beim
+   Umbruch bei 700 px weiter unten. Hier geht es nur um den Kopf. */
+
+@media (max-width: 1080px) {
   :root {
-    --seitenrand: 6vw;
-    --rand-oben: 4vw; /* auf dem Handy nicht ganz so knapp */
-
     /* Genau die Strichstaerke der Zeichnung, damit die Linie unter dem
-       Menue dieselbe Dicke hat wie Mauer und Kreis des Keyvisuals.
+       aufgeklappten Menue dieselbe Dicke hat wie Mauer und Kreis des
+       Keyvisuals.
 
        Die Rechnung steht so in js/keyvisual.js: STRICH (19.5) mal
        STRICH_HANDY (1.35), bezogen auf die Referenzbreite 1400 und auf
@@ -1287,35 +1400,6 @@ html[lang="en"] {
     --strich-linie: calc(
       (100vw - 2 * var(--seitenrand)) * 19.5 * 1.35 / 1400
     );
-
-    /* Auf dem Handy stehen die beiden Woerter des Titels untereinander
-       (siehe .titel weiter unten). Jede Zeile hat damit die ganze Breite
-       fuer sich, deshalb darf die Schrift deutlich groesser werden als
-       die 8.5vw der breiten Ansicht.
-       Die Grenze setzt das laengere Wort "Klostergärten": ab 13.9vw ragt
-       es aus der Seite. 13.5vw laesst etwas Luft. */
-    --titel-groesse: 13.5vw;
-    --titel-innen: 25vw;
-  }
-
-  /* Hier bricht der Titel um, die Grenze setzt also nicht die ganze Zeile,
-     sondern die laengste. In den drei anderen Sprachen stehen ebenfalls
-     zwei Zeilen - dafuer muss die Schrift kleiner sein als die 13.5vw des
-     deutschen "Klostergärten".
-
-     Die Regeln stehen hier noch einmal: sie sind genauso spezifisch wie
-     die aus der breiten Ansicht, und bei gleichem Gewicht gewinnt die
-     spaetere Regel. Ein :root allein wuerde gegen html[lang] verlieren. */
-  html[lang="it"] {
-    --titel-groesse: 10vw; /* Giardini monastici / della Svizzera */
-  }
-
-  html[lang="fr"] {
-    --titel-groesse: 9vw; /* Jardins monastiques / de Suisse */
-  }
-
-  html[lang="en"] {
-    --titel-groesse: 8.9vw; /* Monastic Gardens of / Switzerland */
   }
 
   /* ===== Kopfzeile mit Burger-Menue =====
@@ -1330,8 +1414,8 @@ html[lang="en"] {
      "kopf-weg" am body.
 
      Der Hintergrund muss sein: der Inhalt scrollt darunter durch. */
-  /* Auf dem Handy sitzt der Burger-Knopf rechts oben, das Menue klappt
-     darunter auf. Die Kopfzeile selbst ist schon weiter oben fixiert. */
+  /* Der Burger-Knopf sitzt rechts oben, das Menue klappt darunter auf.
+     Die Kopfzeile selbst ist schon weiter oben fixiert. */
   .kopf {
     flex-direction: row;
     align-items: flex-start;
@@ -1446,6 +1530,46 @@ html[lang="en"] {
   /* Im Burger-Menue kommt der Startseiten-Knopf dazu */
   .nur-menue {
     display: block;
+  }
+}
+
+
+/* ===== Handy und kleine Bildschirme ===== */
+
+@media (max-width: 700px) {
+  :root {
+    --seitenrand: 6vw;
+    --rand-oben: 4vw; /* auf dem Handy nicht ganz so knapp */
+
+
+    /* Auf dem Handy stehen die beiden Woerter des Titels untereinander
+       (siehe .titel weiter unten). Jede Zeile hat damit die ganze Breite
+       fuer sich, deshalb darf die Schrift deutlich groesser werden als
+       die 8.5vw der breiten Ansicht.
+       Die Grenze setzt das laengere Wort "Klostergärten": ab 13.9vw ragt
+       es aus der Seite. 13.5vw laesst etwas Luft. */
+    --titel-groesse: 13.5vw;
+    --titel-innen: 25vw;
+  }
+
+  /* Hier bricht der Titel um, die Grenze setzt also nicht die ganze Zeile,
+     sondern die laengste. In den drei anderen Sprachen stehen ebenfalls
+     zwei Zeilen - dafuer muss die Schrift kleiner sein als die 13.5vw des
+     deutschen "Klostergärten".
+
+     Die Regeln stehen hier noch einmal: sie sind genauso spezifisch wie
+     die aus der breiten Ansicht, und bei gleichem Gewicht gewinnt die
+     spaetere Regel. Ein :root allein wuerde gegen html[lang] verlieren. */
+  html[lang="it"] {
+    --titel-groesse: 10vw; /* Giardini monastici / della Svizzera */
+  }
+
+  html[lang="fr"] {
+    --titel-groesse: 9vw; /* Jardins monastiques / de Suisse */
+  }
+
+  html[lang="en"] {
+    --titel-groesse: 8.9vw; /* Monastic Gardens of / Switzerland */
   }
 
   .block {

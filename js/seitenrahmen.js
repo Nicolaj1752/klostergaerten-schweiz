@@ -14,6 +14,7 @@
 //   text(feld, teil)      -> {wert, kennung}  wie bei den Bausteinen
 //   menueText(punkt, teil)-> {wert, kennung}  für einen Menüpunkt
 //   menueZiel(punkt)      -> die Adresse, auf die der Punkt zeigt
+//   startseite            -> die Adresse der Startseite
 //   sprache               -> welche Sprache gerade gewählt ist
 
 // Die Bausteine liefern el(). Im Browser steht es am Fenster, in Node
@@ -73,12 +74,17 @@ function zeichneKopfMenue(punkte, hilfe) {
     // die Übersetzung nicht, wenn der Kunde das Menü umsortiert.
     const beschriftung = hilfe.menueText(punkt, "menue" + nummer);
 
+    const text = rahmenEl("span", {class: "knopf-text", "data-text": beschriftung.kennung}, [beschriftung.wert]);
+
+    // Ein Punkt, der noch nicht aktiv ist, steht ausgebleicht da und ist
+    // kein Link - die Seite dahinter gibt es noch nicht. Ein <a> ohne
+    // Ziel waere trotzdem anklickbar und fuehrte ins Leere.
+    const kaestchen = punkt.nochNichtAktiv
+      ? rahmenEl("span", {class: "knopf ruhend", "aria-disabled": "true"}, [text])
+      : rahmenEl("a", {class: "knopf", href: hilfe.menueZiel(punkt)}, [text]);
+
     eintraege.push(
-      rahmenEl("li", punkt.nurImKlappmenue ? {class: "nur-menue"} : {}, [
-        rahmenEl("a", {class: "knopf", href: hilfe.menueZiel(punkt)}, [
-          rahmenEl("span", {class: "knopf-text", "data-text": beschriftung.kennung}, [beschriftung.wert]),
-        ]),
-      ]),
+      rahmenEl("li", punkt.nurImKlappmenue ? {class: "nur-menue"} : {}, [kaestchen]),
     );
   });
 
@@ -94,7 +100,11 @@ function zeichneKopf(daten, hilfe, art, titel) {
   const name = hilfe.text(daten.vereinsname, "vereinsname");
 
   const kopf = rahmenEl("header", {class: "kopf"}, [
-    rahmenEl("div", {class: "kopf-name", "data-text": name.kennung}, [name.wert]),
+    // Der Vereinsname führt zurück auf die Startseite. Das CSS dafür
+    // steht schon in .kopf-name a: keine Linie, dieselbe Farbe.
+    rahmenEl("div", {class: "kopf-name"}, [
+      rahmenEl("a", {href: hilfe.startseite, "data-text": name.kennung}, [name.wert]),
+    ]),
 
     rahmenEl("button", {
       class: "burger",
@@ -137,6 +147,14 @@ function zeichneFusszeile(daten, hilfe) {
   (daten.fussMenue || []).forEach(function (punkt, nummer) {
     const beschriftung = hilfe.menueText(punkt, "fussMenue" + nummer);
 
+    // Noch nicht aktiv: hier unten genauso ausgebleicht wie oben.
+    if (punkt.nochNichtAktiv) {
+      menue.push(
+        rahmenEl("span", {class: "ruhend", "data-text": beschriftung.kennung}, [beschriftung.wert]),
+      );
+      return;
+    }
+
     menue.push(
       rahmenEl("a", {href: hilfe.menueZiel(punkt), "data-text": beschriftung.kennung}, [beschriftung.wert]),
     );
@@ -146,11 +164,31 @@ function zeichneFusszeile(daten, hilfe) {
   const gestaltung = hilfe.text(daten.fussGestaltung, "fussGestaltung");
   const recht = hilfe.text(daten.fussRecht, "fussRecht");
 
+  // "Konzept und Design: …" wird zum Link, sobald im Studio eine
+  // Adresse dafür steht. Der ganze Satz ist der Link - ihn mitten im
+  // Text aufzuteilen wäre für diese eine Zeile zu umständlich. Er geht
+  // in einem neuen Fenster auf, damit die Website offen bleibt.
+  let gestaltungAbsatz = {"data-text": gestaltung.kennung};
+  let gestaltungInhalt = [gestaltung.wert];
+
+  if (daten.fussGestaltungZiel) {
+    gestaltungAbsatz = {};
+    gestaltungInhalt = [
+      rahmenEl("a", {
+        class: "textlink",
+        href: daten.fussGestaltungZiel,
+        target: "_blank",
+        rel: "noopener",
+        "data-text": gestaltung.kennung,
+      }, [gestaltung.wert]),
+    ];
+  }
+
   return rahmenEl("footer", {class: "band dunkel fusszeile"}, [
     rahmenEl("nav", {class: "fuss-menue"}, menue),
     rahmenEl("div", {class: "fuss-angaben"}, [
       rahmenEl("p", {"data-text": projekt.kennung}, RAHMEN_B.mitUmbruechen(projekt.wert)),
-      rahmenEl("p", {"data-text": gestaltung.kennung}, [gestaltung.wert]),
+      rahmenEl("p", gestaltungAbsatz, gestaltungInhalt),
       rahmenEl("p", {class: "fuss-recht", "data-text": recht.kennung}, [recht.wert]),
     ]),
   ]);

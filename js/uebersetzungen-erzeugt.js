@@ -334,6 +334,12 @@ const UEBERSETZUNGEN = {
     en: "Become a member"
   },
 
+  "presse.berichte.bericht0.alt": {
+    it: "L’articolo su kath.ch, sopra un giardino monastico con siepi di bosso potate",
+    fr: "L’article sur kath.ch, au-dessus un jardin monastique aux haies de buis taillées",
+    en: "The article on kath.ch, above it a monastery garden with clipped box hedges"
+  },
+
   "start.start-aufruf.knopf": {
     it: "Diventa socio",
     fr: "Devenir membre",

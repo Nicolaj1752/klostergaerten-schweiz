@@ -196,6 +196,9 @@ function erzeugerHilfe(seitenSchluessel, sammlung, seitenNachId) {
       return punkt.ziel || "#";
     },
 
+    // Die Startseite heisst immer index.html, siehe dateiname().
+    startseite: "index.html",
+
     bild: bildAdresse,
 
     // Ein Link zeigt entweder auf eine Seite dieser Website oder nach

@@ -68,6 +68,10 @@ function vorschauHilfe() {
     menueText: (punkt) => ({wert: punkt.beschriftung || '', kennung: null}),
     menueZiel: (punkt) => punkt.ziel || '#',
 
+    // In der Vorschau gibt es keine index.html. Der Vereinsname führt
+    // deshalb auf die Seitenliste - das ist hier das Zuhause.
+    startseite: '/vorschau/',
+
     bild(bild) {
       if (!bild || !bild.asset) return ''
       const teile = bild.asset._ref.split('-')

@@ -59,6 +59,16 @@ export const allgemein = defineType({
       fieldset: 'fuss',
     }),
 
+    // Ohne Adresse bleibt die Zeile gewoehnlicher Text. Steht eine da,
+    // wird der ganze Satz zum Link und geht in einem neuen Fenster auf.
+    defineField({
+      name: 'fussGestaltungZiel',
+      title: 'Adresse hinter "Konzept und Design"',
+      type: 'url',
+      fieldset: 'fuss',
+      description: 'Zum Beispiel https://nicolasbirrer.ch – leer lassen, wenn die Zeile kein Link sein soll.',
+    }),
+
     defineField({
       name: 'fussRecht',
       title: 'Copyright-Zeile zuunterst',
