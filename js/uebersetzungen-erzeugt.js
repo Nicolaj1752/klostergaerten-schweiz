@@ -335,6 +335,12 @@ const UEBERSETZUNGEN = {
   },
 
   "presse.berichte.bericht0.alt": {
+    it: "L’articolo sulla rivista GÄRTEN con il titolo «Verein will Schweizer Klostergärten erforschen»",
+    fr: "L’article dans le magazine GÄRTEN avec le titre « Verein will Schweizer Klostergärten erforschen »",
+    en: "The article in the magazine GÄRTEN headlined “Verein will Schweizer Klostergärten erforschen”"
+  },
+
+  "presse.berichte.bericht1.alt": {
     it: "L’articolo su kath.ch, sopra un giardino monastico con siepi di bosso potate",
     fr: "L’article sur kath.ch, au-dessus un jardin monastique aux haies de buis taillées",
     en: "The article on kath.ch, above it a monastery garden with clipped box hedges"
