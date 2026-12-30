@@ -1574,10 +1574,20 @@ html[lang="en"] {
 
      Das Polster links holt das Zeichen auf die Kante der Schrift: die
      Sprachknoepfe sind Kaestchen mit eigenem Polster, das Zeichen hat
-     keines. */
+     keines. 12 px, genau wie .sprache-knopf hier unten - nicht die 9 px
+     der breiten Ansicht. */
   .ig-knopf {
-    padding-left: 9px;
+    padding-left: 12px;
     padding-bottom: 18px;
+  }
+
+  /* Kleiner als in der breiten Ansicht. Dort steht das Zeichen neben den
+     Knoepfen und darf deren Hoehe haben; hier steht es allein auf einer
+     Zeile unter dem Text und misst sich direkt an dessen Groesse. Mit
+     22 px wirkte es dann wie ein Bild, nicht wie ein Menuepunkt. */
+  .ig-zeichen {
+    width: 18px;
+    height: 18px;
   }
 
   /* Oben und unten mehr Polster als in der breiten Ansicht: getroffen
