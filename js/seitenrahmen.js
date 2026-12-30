@@ -64,6 +64,49 @@ function zeichneSprachwahl(sprache) {
   return rahmenEl("div", {class: "sprachwahl", role: "group", "aria-label": "Sprache"}, knoepfe);
 }
 
+/* ===== Das Instagram-Zeichen ===== */
+
+// Wohin das Zeichen führt: auf den Abschnitt mit dem Instagram-Feed.
+// Der Baustein gibt seinem Abschnitt genau diese Kennung (id="instagram").
+//
+// Steht fest und nicht im Studio: das ist kein Inhalt, sondern die
+// Stelle, an der der Feed sitzt. Auf der Startseite wird daraus ein
+// Scrollen - scroll-behavior: smooth steht in css/style.css. Von einer
+// Unterseite aus führt es zuerst auf die Startseite.
+const RAHMEN_INSTAGRAM_KENNUNG = "instagram";
+
+// Das Instagram-Zeichen: ein gerundetes Viereck, ein Kreis darin, ein
+// Punkt oben rechts.
+//
+// Mit Linien gezeichnet und nicht als Fläche - so steht es neben den
+// Menüknöpfen wie das Keyvisual neben dem Titel. Die Farbe kommt über
+// currentColor von der Kopfzeile, damit es auch auf dunklem Grund
+// stimmt.
+function zeichneInstagramZeichen(art, hilfe) {
+  const ziel =
+    art === "start"
+      ? "#" + RAHMEN_INSTAGRAM_KENNUNG
+      : hilfe.startseite + "#" + RAHMEN_INSTAGRAM_KENNUNG;
+
+  return rahmenEl("a", {
+    class: "ig-knopf",
+    href: ziel,
+    "aria-label": "Zu den aktuellen Beiträgen",
+  }, [
+    rahmenEl("svg", {
+      class: "ig-zeichen",
+      viewBox: "0 0 24 24",
+      "aria-hidden": "true",
+      focusable: "false",
+    }, [
+      rahmenEl("rect", {x: "3", y: "3", width: "18", height: "18", rx: "5"}, []),
+      rahmenEl("circle", {cx: "12", cy: "12", r: "4.3"}, []),
+      rahmenEl("circle", {class: "ig-punkt", cx: "17.3", cy: "6.7", r: "1.3"}, []),
+    ]),
+  ]);
+}
+
+
 // Das Menü oben rechts.
 function zeichneKopfMenue(punkte, hilfe) {
   const eintraege = [];
@@ -121,6 +164,11 @@ function zeichneKopf(daten, hilfe, art, titel) {
     rahmenEl("nav", {id: "hauptmenue", class: "hauptmenue"}, [
       zeichneKopfMenue(daten.menue, hilfe),
       zeichneSprachwahl(hilfe.sprache || "de"),
+
+      // Ganz aussen rechts. Nach der Sprachwahl, weil die Sprachknöpfe
+      // dieselben Kästchen sind wie die Menüpunkte - ein Zeichen
+      // dazwischen risse die Reihe auseinander.
+      zeichneInstagramZeichen(art, hilfe),
     ]),
   ]);
 

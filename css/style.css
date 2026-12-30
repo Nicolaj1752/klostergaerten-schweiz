@@ -624,6 +624,53 @@ html[lang="en"] {
   background-color: color-mix(in srgb, var(--creme) 88%, var(--gruen));
 }
 
+/* ===== Das Instagram-Zeichen in der Kopfzeile =====
+
+   Fuehrt auf den Abschnitt mit dem Feed. Es ist kein Kaestchen wie die
+   Menuepunkte und die Sprachknoepfe: eine gefuellte Flaeche um ein
+   Zeichen herum wuerde schwerer wiegen als ein Menuepunkt, obwohl es
+   weniger sagt. */
+.ig-knopf {
+  display: flex;
+  align-items: center;
+
+  /* currentColor im SVG holt sich diese Farbe. */
+  color: var(--gruen);
+
+  transition: opacity 0.25s ease;
+}
+
+.ig-knopf:hover {
+  opacity: 0.7;
+}
+
+/* Linien statt Flaeche, in der Staerke der uebrigen Zeichnungen.
+   display: block nimmt die Grundlinien-Luecke weg, die ein SVG als
+   Inline-Element sonst unten mitbringt. */
+.ig-zeichen {
+  display: block;
+  width: 22px;
+  height: 22px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+}
+
+/* Der kleine Punkt oben rechts ist das einzige Volle am Zeichen. */
+.ig-punkt {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Dasselbe wie bei #newsletter: die Kopfzeile steht fest ueber der
+   Seite, ohne diesen Abstand landet die Ueberschrift "Aktuell" beim
+   Scrollen darunter und ist weg. */
+#instagram {
+  scroll-margin-top: 100px;
+}
+
+
 /* ===== Abschnitt "Was wir machen" ===== */
 
 /* Aussage links, Knopf rechts daneben.
@@ -1379,18 +1426,19 @@ html[lang="en"] {
 
 /* ===== Schmale Fenster: die Kopfzeile wird zum Burger-Menue =====
 
-   Frueher als der Rest der Seite. Grund: sechs Menuepunkte und die vier
-   Sprachknoepfe brauchen nebeneinander rund 1080 px. Darunter bricht
-   "Über uns" um und die letzten Sprachknoepfe fallen aus dem Fenster.
-   Gemessen am laengsten Stand, dem deutschen - die drei anderen Sprachen
-   schreiben die Punkte kuerzer.
+   Frueher als der Rest der Seite. Grund: sechs Menuepunkte, die vier
+   Sprachknoepfe und das Instagram-Zeichen brauchen nebeneinander rund
+   1120 px. Darunter bricht "Über uns" um und das Zeichen faellt aus dem
+   Fenster. Gemessen am laengsten Stand, dem deutschen - die drei anderen
+   Sprachen schreiben die Punkte kuerzer.
 
-   Kommt ein Menuepunkt dazu, gehoert diese Zahl nachgemessen.
+   Waren einmal 1080 px, ohne das Instagram-Zeichen. Kommt ein
+   Menuepunkt dazu, gehoert diese Zahl wieder nachgemessen.
 
    Alles Uebrige - Spalten, Titelgroessen, Seitenrand - bleibt beim
    Umbruch bei 700 px weiter unten. Hier geht es nur um den Kopf. */
 
-@media (max-width: 1080px) {
+@media (max-width: 1120px) {
   :root {
     /* Genau die Strichstaerke der Zeichnung, damit die Linie unter dem
        aufgeklappten Menue dieselbe Dicke hat wie Mauer und Kreis des
@@ -1517,6 +1565,18 @@ html[lang="en"] {
     justify-content: flex-start;
     gap: 4px;
 
+    padding-bottom: 14px;
+  }
+
+  /* Das Instagram-Zeichen zuunterst, auf derselben Kante wie alles
+     darueber. Es traegt jetzt den Abstand zur Unterkante, den vorher die
+     Sprachwahl hatte - sonst stuenden zwei Abstaende uebereinander.
+
+     Das Polster links holt das Zeichen auf die Kante der Schrift: die
+     Sprachknoepfe sind Kaestchen mit eigenem Polster, das Zeichen hat
+     keines. */
+  .ig-knopf {
+    padding-left: 9px;
     padding-bottom: 18px;
   }
 

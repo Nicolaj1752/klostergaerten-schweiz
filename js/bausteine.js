@@ -149,10 +149,21 @@ function zuHtml(knoten, tiefe) {
 
 /* ===== Ausgabe 2: echte Elemente (für die Vorschau im Browser) ===== */
 
-function zuDom(knoten) {
+// Eine Zeichnung lebt in einem eigenen Namensraum. Mit createElement
+// entstünde ein Element, das der Browser nicht als SVG erkennt - es
+// bliebe unsichtbar. Dieselbe Regel steht in js/keyvisual.js.
+const SVG_RAUM = "http://www.w3.org/2000/svg";
+
+// imSvg ist true, sobald wir innerhalb eines <svg> sind: alles darin
+// gehört in denselben Raum, nicht nur das <svg> selbst.
+function zuDom(knoten, imSvg) {
   if (typeof knoten === "string") return document.createTextNode(knoten);
 
-  const element = document.createElement(knoten.name);
+  const zeichnung = imSvg === true || knoten.name === "svg";
+
+  const element = zeichnung
+    ? document.createElementNS(SVG_RAUM, knoten.name)
+    : document.createElement(knoten.name);
 
   Object.keys(knoten.eigenschaften).forEach(function (name) {
     const wert = knoten.eigenschaften[name];
@@ -162,7 +173,7 @@ function zuDom(knoten) {
   });
 
   nurEchte(knoten.kinder).forEach(function (kind) {
-    element.appendChild(zuDom(kind));
+    element.appendChild(zuDom(kind, zeichnung));
   });
 
   return element;
@@ -776,7 +787,9 @@ function zeichneInstagram(a, h) {
   // Ohne Kennung gaebe es nur ein leeres div - dann lieber nichts.
   if (!kennung) return null;
 
-  return el("section", {class: abschnittKlasse("block", a.dunkel)}, [
+  // id="instagram": darauf zeigt das Instagram-Zeichen in der Kopfzeile.
+  // Die Kennung steht in js/seitenrahmen.js als RAHMEN_INSTAGRAM_ZIEL.
+  return el("section", {class: abschnittKlasse("block", a.dunkel), id: "instagram"}, [
     textFeld(h, a.marke, "marke", "p", "marke"),
     el("div", {
       class: "elfsight-app-" + kennung,
