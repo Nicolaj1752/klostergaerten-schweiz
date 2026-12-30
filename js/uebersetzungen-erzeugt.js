@@ -275,9 +275,9 @@ const UEBERSETZUNGEN = {
   },
 
   "mitgliedschaft.mitgliedschaft-vorteile.nebentext.davor": {
-    it: "La prima escursione è prevista per l’autunno 2027 e porterà alla scoperta di uno o più giardini monastici della Svizzera.",
-    fr: "La première excursion est prévue pour l’automne 2027 et permettra de découvrir un ou plusieurs jardins monastiques de Suisse.",
-    en: "The first excursion is provisionally planned for autumn 2027 and will visit one or more monastic gardens in Switzerland."
+    it: "La prima escursione si terrà il 12 giugno 2027 e porterà alla scoperta di uno o più giardini monastici della Svizzera.\n\n",
+    fr: "La première excursion aura lieu le 12 juin 2027 et permettra de découvrir un ou plusieurs jardins monastiques de Suisse.\n\n",
+    en: "The first excursion will take place on 12 June 2027 and will visit one or more monastic gardens in Switzerland.\n\n"
   },
 
   "mitgliedschaft.mitgliedschaft-vorteile.nebentext.link": {
@@ -470,6 +470,12 @@ const UEBERSETZUNGEN = {
     it: "Studioso di storia e teoria dell’arte, ha conseguito l’abilitazione con una ricerca sulla cultura monastica del XVIII secolo e svolge attività di insegnamento universitario. Le sue ricerche riguardano l’arte sacra, la teoria dell’immagine e l’estetica gastronomica. Nel suo lavoro collega la storia degli spazi sacri alle questioni dell’alimentazione e della cultura delle piante e dei materiali.",
     fr: "Chercheur en histoire et théorie de l’art, Nicolaj van der Meulen a obtenu son habilitation universitaire avec une étude consacrée à la culture monastique du XVIIIe siècle. Il enseigne également à l’université. Ses recherches portent sur l’art sacré, la théorie de l’image et l’esthétique gastronomique. Dans ses travaux, il établit des liens entre l’histoire des espaces sacrés et les questions liées à l’alimentation, aux plantes et à la culture matérielle.",
     en: "A scholar of art history and theory, Nicolaj van der Meulen completed his habilitation with a study of eighteenth-century monastic culture and teaches at university level. His research focuses on sacred art, image theory and gastronomic aesthetics. In his work, he connects the history of sacred spaces with questions of food, plants and material culture."
+  },
+
+  "ueber-uns.ueber-uns-team.marke": {
+    it: "Ideatrici e ideatori del progetto",
+    fr: "Initiatrices et initiateurs du projet",
+    en: "Project initiators"
   },
 
   "ueber-uns.ueber-uns-verein.aussage": {
