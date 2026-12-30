@@ -364,6 +364,12 @@ const UEBERSETZUNGEN = {
     en: "Impressions"
   },
 
+  "start.start-instagram.marke": {
+    it: "Attualità",
+    fr: "Actualités",
+    en: "Latest"
+  },
+
   "start.start-machen.aussage": {
     it: "Documentiamo, studiamo e valorizziamo i giardini monastici della Svizzera come luoghi vivi di conoscenza, cultura botanica e sociale, alimentazione e spiritualità.",
     fr: "Nous documentons, étudions et valorisons les jardins monastiques de Suisse en tant que lieux vivants de savoir, de culture botanique et sociale, d’alimentation et de spiritualité.",

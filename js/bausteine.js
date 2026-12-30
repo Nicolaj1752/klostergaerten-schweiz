@@ -744,6 +744,48 @@ function zeichneAbsatzMitLink(feld, h, teil, klasse) {
   }, kinder);
 }
 
+// Instagram-Feed - der Beitragsstrom von Elfsight.
+//
+// Elfsight liefert selbst kein HTML, sondern nur ein leeres <div> mit
+// einer Kennung im Klassennamen. Ihr Skript sucht dieses div im Browser
+// und fuellt es.
+//
+// Das Skript steht deshalb hier im Baustein und nicht in der Skriptliste
+// des Erzeugers: so laedt es nur auf Seiten, die den Feed wirklich
+// zeigen, und die Vorschau im Studio bekommt es auf demselben Weg. Ein
+// Feed pro Seite - zwei wuerden das Skript zweimal laden.
+//
+// Achtung: das ist die einzige Stelle der Website, die etwas aus einer
+// CDN nachlaedt. Ohne Netz bleibt der Abschnitt leer, die Seite steht
+// aber vollstaendig da.
+//
+// In der Vorschau im Studio wird die Seite bei jeder Aenderung neu
+// gezeichnet, dabei laedt auch dieses Skript neu. Auf der fertigen Seite
+// passiert das nur einmal.
+//
+// Auf der Seite:  .block mit .marke und dem leeren div von Elfsight
+function zeichneInstagram(a, h) {
+  // Der Kunde darf die ganze Klasse aus dem Einbettungscode einsetzen
+  // oder nur die Kennung daraus - beides fuehrt zum selben Ergebnis.
+  let kennung = String(a.kennung || "").trim().replace(/^elfsight-app-/, "");
+
+  // Der Wert landet in einem Klassennamen, deshalb bleiben nur Ziffern,
+  // Buchstaben und Striche stehen.
+  kennung = kennung.replace(/[^a-zA-Z0-9-]/g, "");
+
+  // Ohne Kennung gaebe es nur ein leeres div - dann lieber nichts.
+  if (!kennung) return null;
+
+  return el("section", {class: abschnittKlasse("block", a.dunkel)}, [
+    textFeld(h, a.marke, "marke", "p", "marke"),
+    el("div", {
+      class: "elfsight-app-" + kennung,
+      "data-elfsight-app-lazy": true,
+    }, []),
+    el("script", {src: "https://elfsightcdn.com/platform.js", async: true}, []),
+  ]);
+}
+
 
 /* ===== Der Verteiler ===== */
 
@@ -763,6 +805,7 @@ const ZEICHNER = {
   bausteinFormular: zeichneFormular,
   bausteinPresse: zeichnePresse,
   bausteinBildListe: zeichneBildListe,
+  bausteinInstagram: zeichneInstagram,
 };
 
 // Diese Bausteine sind dunkel, wenn der Kunde den Schalter gesetzt hat.

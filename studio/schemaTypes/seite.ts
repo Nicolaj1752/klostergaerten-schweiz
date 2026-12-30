@@ -171,6 +171,7 @@ export const seite = defineType({
         defineArrayMember({type: 'bausteinFormular'}),
         defineArrayMember({type: 'bausteinPresse'}),
         defineArrayMember({type: 'bausteinBildListe'}),
+        defineArrayMember({type: 'bausteinInstagram'}),
       ],
       validation: (Rule) => Rule.min(1).error('Eine Seite braucht mindestens einen Abschnitt.'),
     }),

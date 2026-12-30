@@ -50,6 +50,7 @@ import {bausteinAngaben} from './bausteinAngaben'
 import {bausteinFormular} from './bausteinFormular'
 import {bausteinPresse} from './bausteinPresse'
 import {bausteinBildListe} from './bausteinBildListe'
+import {bausteinInstagram} from './bausteinInstagram'
 
 export const schemaTypes = [
   // Die festen Seiten
@@ -98,4 +99,5 @@ export const schemaTypes = [
   bausteinFormular,
   bausteinPresse,
   bausteinBildListe,
+  bausteinInstagram,
 ]

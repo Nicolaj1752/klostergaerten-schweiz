@@ -27,7 +27,7 @@ in `erzeuger/vorlage.html`.
 ## Eine Seite besteht aus Bausteinen
 
 Im Studio unter **Seiten** legt der Kunde Seiten an und stellt sie aus
-Abschnitten zusammen. Dreizehn Bausteine stehen zur Wahl – alle benutzen
+Abschnitten zusammen. Fünfzehn Bausteine stehen zur Wahl – alle benutzen
 genau die CSS-Klassen, die es schon gibt:
 
 | Baustein | im CSS |
@@ -46,6 +46,7 @@ genau die CSS-Klassen, die es schon gibt:
 | Anmeldeformular | `.formular` |
 | Presseliste | `.zwei-spalten` `.presse-rahmen` |
 | Bild mit Liste daneben | `.zwei-spalten` `.bild-spalte` `.vorteile` |
+| Instagram-Feed | `.block` `.marke` (der Feed selbst kommt von Elfsight) |
 
 Ein Bericht in der **Presseliste** besteht aus Titel, Medium, Datum,
 Adresse und einem freiwilligen Vorschaubild. Titel und Bild führen
