@@ -163,12 +163,19 @@ function zeichneKopf(daten, hilfe, art, titel) {
 
     rahmenEl("nav", {id: "hauptmenue", class: "hauptmenue"}, [
       zeichneKopfMenue(daten.menue, hilfe),
-      zeichneSprachwahl(hilfe.sprache || "de"),
 
-      // Ganz aussen rechts. Nach der Sprachwahl, weil die Sprachknöpfe
-      // dieselben Kästchen sind wie die Menüpunkte - ein Zeichen
-      // dazwischen risse die Reihe auseinander.
-      zeichneInstagramZeichen(art, hilfe),
+      // Sprachwahl und Instagram-Zeichen stehen zusammen in einer Reihe.
+      // In der breiten Kopfzeile fällt das nicht auf - dort steht ohnehin
+      // alles nebeneinander. Auf dem Handy hält diese Reihe die beiden
+      // auf einer Zeile, die Sprachen links, das Zeichen rechts.
+      //
+      // Das Zeichen kommt nach der Sprachwahl: die Sprachknöpfe sind
+      // dieselben Kästchen wie die Menüpunkte, ein Zeichen dazwischen
+      // risse die Reihe auseinander.
+      rahmenEl("div", {class: "kopf-reihe"}, [
+        zeichneSprachwahl(hilfe.sprache || "de"),
+        zeichneInstagramZeichen(art, hilfe),
+      ]),
     ]),
   ]);
 

@@ -181,6 +181,18 @@ body {
   padding: var(--rand-oben) var(--seitenrand) 12px;
 
   transition: transform 0.3s ease;
+
+  /* Sagt dem Browser vorher Bescheid, dass sich hier transform bewegt.
+     Er legt die Kopfzeile dann von Anfang an auf eine eigene Ebene und
+     muss sie beim Einfahren nicht neu zeichnen. Ohne das legt er die
+     Ebene erst an, wenn die Bewegung beginnt, und raeumt sie danach
+     wieder weg - dieses Anlegen mitten in der Bewegung war das Ruckeln
+     auf dem Handy.
+
+     Sparsam einsetzen: fuer jedes Element mit will-change haelt der
+     Browser Speicher bereit. Hier lohnt es sich, weil die Kopfzeile auf
+     jeder Seite steht und sich staendig bewegt. */
+  will-change: transform;
 }
 
 /* Weggefahren. 130 % statt 100 %, damit auch ein aufgeklapptes Menue
@@ -630,6 +642,16 @@ html[lang="en"] {
    Menuepunkte und die Sprachknoepfe: eine gefuellte Flaeche um ein
    Zeichen herum wuerde schwerer wiegen als ein Menuepunkt, obwohl es
    weniger sagt. */
+/* Sprachwahl und Instagram-Zeichen stehen zusammen in einer Reihe.
+   Hier oben ist das nur eine Verschachtelung mehr - derselbe Abstand
+   wie zwischen den uebrigen Teilen der Kopfzeile. Auf dem Handy haelt
+   diese Reihe die beiden auf einer Zeile (siehe Handy-Ansicht unten). */
+.kopf-reihe {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
 .ig-knopf {
   display: flex;
   align-items: center;
@@ -1533,7 +1555,7 @@ html[lang="en"] {
     border-bottom: var(--strich-linie) solid var(--gruen);
   }
 
-  /* Im aufgeklappten Menue liegen Menuepunkte und Sprachwahl
+  /* Im aufgeklappten Menue liegen Menuepunkte und die untere Reihe
      untereinander, nicht nebeneinander wie in der breiten Ansicht.
      Den Abstand setzen die beiden Bloecke selbst ueber ihr Polster -
      deshalb hier kein gap. */
@@ -1544,8 +1566,8 @@ html[lang="en"] {
   }
 
   /* Die Knoepfe untereinander, jeder ueber die ganze Breite.
-     Unten weniger Abstand als oben: darunter kommt die Sprachwahl, die
-     ihren eigenen Abstand zur Unterkante mitbringt. */
+     Unten weniger Abstand als oben: darunter kommt die untere Reihe,
+     die ihren eigenen Abstand zur Unterkante mitbringt. */
   .kopf-menue {
     flex-direction: column;
     align-items: stretch;
@@ -1559,35 +1581,40 @@ html[lang="en"] {
     text-align: center;
   }
 
-  /* Die Sprachwahl steht links unter den Menuepunkten, auf derselben
-     Kante wie sie. */
+  /* Die untere Reihe liegt auf voller Breite: die Sprachen links, das
+     Instagram-Zeichen ganz rechts. Sie traegt den Abstand zur
+     Unterkante fuer beide - haetten sie je einen eigenen, stuenden zwei
+     uebereinander. */
+  .kopf-reihe {
+    justify-content: space-between;
+
+    padding-bottom: 18px;
+  }
+
+  /* Die Sprachwahl steht links, auf derselben Kante wie die
+     Menuepunkte darueber. */
   .sprachwahl {
     justify-content: flex-start;
     gap: 4px;
 
-    padding-bottom: 14px;
+    padding-bottom: 0;
   }
 
-  /* Das Instagram-Zeichen zuunterst, auf derselben Kante wie alles
-     darueber. Es traegt jetzt den Abstand zur Unterkante, den vorher die
-     Sprachwahl hatte - sonst stuenden zwei Abstaende uebereinander.
-
-     Das Polster links holt das Zeichen auf die Kante der Schrift: die
-     Sprachknoepfe sind Kaestchen mit eigenem Polster, das Zeichen hat
-     keines. 12 px, genau wie .sprache-knopf hier unten - nicht die 9 px
-     der breiten Ansicht. */
+  /* Das Zeichen schliesst rechts mit den Menuepunkten ab: deren
+     Kaestchen gehen ueber die ganze Breite, also bis genau hierher.
+     Kein Polster, sonst stuende es eingerueckt. */
   .ig-knopf {
-    padding-left: 12px;
-    padding-bottom: 18px;
+    padding-left: 0;
+    padding-bottom: 0;
   }
 
-  /* Kleiner als in der breiten Ansicht. Dort steht das Zeichen neben den
-     Knoepfen und darf deren Hoehe haben; hier steht es allein auf einer
-     Zeile unter dem Text und misst sich direkt an dessen Groesse. Mit
-     22 px wirkte es dann wie ein Bild, nicht wie ein Menuepunkt. */
+  /* Groesser als in der breiten Ansicht. Dort steht das Zeichen in einer
+     schmalen Leiste neben den Knoepfen; hier hat es eine ganze Zeile
+     fuer sich und wird ausserdem mit dem Finger getroffen, nicht mit der
+     Maus. */
   .ig-zeichen {
-    width: 18px;
-    height: 18px;
+    width: 26px;
+    height: 26px;
   }
 
   /* Oben und unten mehr Polster als in der breiten Ansicht: getroffen

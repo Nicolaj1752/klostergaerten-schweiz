@@ -80,32 +80,62 @@ if (burger) {
 
   let letzterStand = window.scrollY;
 
+  // Ob die Kopfzeile gerade weggefahren ist.
+  //
+  // Wir merken es uns hier, statt es am body nachzulesen. So wird die
+  // Klasse nur gesetzt, wenn sie sich wirklich aendert. Vorher schrieb
+  // das Skript sie bei jeder Scrollbewegung neu - jedes Mal rechnete der
+  // Browser das Aussehen der Seite nach, mitten in der Bewegung. Genau
+  // das war das Ruckeln auf dem Handy.
+  let weggefahren = false;
+
+  // Das Scrollen meldet sich viele Male pro Bild. Wir merken uns nur,
+  // dass etwas passiert ist, und schauen einmal pro Bild nach.
+  // requestAnimationFrame laeuft im Takt des Bildschirms - so faellt die
+  // Arbeit genau dann an, wenn der Browser ohnehin zeichnet.
+  let wartetAufBild = false;
+
+  function setzeKopf(weg) {
+    if (weg === weggefahren) return;
+
+    weggefahren = weg;
+    document.body.classList.toggle("kopf-weg", weg);
+
+    // Ein offenes Menue faehrt mit zu, sonst schwebte es ohne seine
+    // Kopfzeile weiter.
+    if (weg) schalte(false);
+  }
+
+  function pruefeStand() {
+    wartetAufBild = false;
+
+    const stand = window.scrollY;
+    const weg = stand - letzterStand;
+
+    // Ganz oben ist die Kopfzeile immer da
+    if (stand < FREI) {
+      letzterStand = stand;
+      setzeKopf(false);
+      return;
+    }
+
+    // Kleine Bewegungen und das Federn am Seitenende ueberspringen.
+    // letzterStand bleibt stehen: so summieren sich mehrere kleine
+    // Bewegungen in dieselbe Richtung, statt sich gegenseitig
+    // aufzuheben.
+    if (Math.abs(weg) < SCHWELLE) return;
+
+    letzterStand = stand;
+    setzeKopf(weg > 0);
+  }
+
   window.addEventListener(
     "scroll",
     function () {
-      const stand = window.scrollY;
-      const weg = stand - letzterStand;
+      if (wartetAufBild) return;
 
-      // Ganz oben ist die Kopfzeile immer da
-      if (stand < FREI) {
-        document.body.classList.remove("kopf-weg");
-        letzterStand = stand;
-        return;
-      }
-
-      // Kleine Bewegungen und das Federn am Seitenende ueberspringen
-      if (Math.abs(weg) < SCHWELLE) return;
-
-      if (weg > 0) {
-        // nach unten: wegfahren. Ein offenes Menue geht mit zu, sonst
-        // schwebte es ohne seine Kopfzeile weiter.
-        document.body.classList.add("kopf-weg");
-        schalte(false);
-      } else {
-        document.body.classList.remove("kopf-weg");
-      }
-
-      letzterStand = stand;
+      wartetAufBild = true;
+      window.requestAnimationFrame(pruefeStand);
     },
     { passive: true }, // sagt dem Browser: das Scrollen wird nicht blockiert
   );
