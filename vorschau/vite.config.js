@@ -22,11 +22,15 @@ const WURZEL = fileURLToPath(new URL('..', import.meta.url))
 // assets/js/gsap.min.js.
 const ZIEL = fileURLToPath(new URL('../vorschau-fertig', import.meta.url))
 
-export default defineConfig({
+export default defineConfig(({command}) => ({
   root: WURZEL,
 
   // Unter dieser Adresse liegt die gebaute Vorschau später.
-  base: '/vorschau-fertig/',
+  //
+  // Nur beim Bauen. Seit Vite 8 gilt base auch beim Arbeiten auf diesem
+  // Rechner - dann lägen /css/style.css und /js/bausteine.js plötzlich
+  // unter /vorschau-fertig/, und die Vorschau fände sie nicht mehr.
+  base: command === 'build' ? '/vorschau-fertig/' : '/',
 
   server: {
     port: 3334,
@@ -43,4 +47,4 @@ export default defineConfig({
       input: fileURLToPath(new URL('./index.html', import.meta.url)),
     },
   },
-})
+}))

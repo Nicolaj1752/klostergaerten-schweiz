@@ -44,6 +44,73 @@ const client = createClient({
 const {createFetcherStore, enableLiveMode} = createQueryStore({client})
 
 
+/* ===== Die Adressen innerhalb der Vorschau ===== */
+
+// Dateiname -> Kennung der Seite, zum Beispiel "wissen.html" -> "wissen".
+//
+// Gefüllt von ladeSeitenliste(), bevor zum ersten Mal gezeichnet wird.
+const dateiKarte = {}
+
+// Die Liste aller Seiten - nur für die Adressen im Menü.
+//
+// Mit Absicht über den einfachen Client und nicht über den Ladespeicher:
+// alles, was der Ladespeicher holt, zählt das Studio rechts unter
+// "Documents on this page" mit. Dort gehört die Seite hin, die man
+// gerade bearbeitet, nicht die ganze Liste.
+function ladeSeitenliste() {
+  return client
+    .fetch('*[_type == "seite"]{_id, art, "adresse": adresse.current}')
+    .then(function (seiten) {
+      seiten.forEach(function (seite) {
+        // Denselben Namen schreibt später der Erzeuger, siehe
+        // erzeuger/erzeuge-seiten.js -> dateiname().
+        const name =
+          seite.art === 'start'
+            ? 'index.html'
+            : seite.adresse
+              ? seite.adresse + '.html'
+              : null
+
+        if (name) dateiKarte[name] = seite._id
+      })
+    })
+    .catch(function () {
+      // Ohne Liste bleiben die Menüpunkte ohne Ziel - die Seite selbst
+      // steht trotzdem.
+    })
+}
+
+// Die Adresse einer Seite innerhalb der Vorschau.
+function vorschauAdresse(kennung) {
+  return '?id=' + encodeURIComponent(kennung) + '&sprache=' + SPRACHE
+}
+
+// Menüpunkte und der Vereinsname zeigen auf Dateinamen wie "wissen.html".
+// Die gibt es erst nach dem Erzeugen - in der Vorschau führten sie ins
+// Leere, GitHub Pages meldete dort einen 404. Deshalb wird der Dateiname
+// hier wieder zur Vorschau derselben Seite.
+function menueAdresse(ziel) {
+  if (!ziel) return '#'
+
+  const kennung = dateiKarte[ziel]
+  return kennung ? vorschauAdresse(kennung) : '#'
+}
+
+// Sagt dem Studio, welches Dokument diese Seite zeigt.
+//
+// Ohne diese Angabe erfährt das Studio es erst, wenn die Abfrage einmal
+// hin und zurück gelaufen ist - solange steht rechts "no matching
+// documents". Mit ihr steht die Seite sofort da, weil das Studio sie
+// direkt im HTML findet. Das Format stammt von Sanity selbst:
+// id, type und path sind Pflicht, base ist die Wurzel des Studios.
+function meldeDokument(kennung) {
+  behaelter.setAttribute(
+    'data-sanity',
+    'id=' + kennung + ';type=seite;path=abschnitte;base=' + encodeURIComponent('/'),
+  )
+}
+
+
 /* ===== Der Helfer für Bausteine und Rahmen ===== */
 
 // Anders als im Erzeuger gibt es hier keine Kennungen: die Vorschau setzt
@@ -66,11 +133,14 @@ function vorschauHilfe() {
     text,
 
     menueText: (punkt) => ({wert: punkt.beschriftung || '', kennung: null}),
-    menueZiel: (punkt) => punkt.ziel || '#',
+
+    // Nicht punkt.ziel selbst: das ist ein Dateiname, den es in der
+    // Vorschau nicht gibt. Siehe menueAdresse().
+    menueZiel: (punkt) => menueAdresse(punkt.ziel),
 
     // In der Vorschau gibt es keine index.html. Der Vereinsname führt
-    // deshalb auf die Seitenliste - das ist hier das Zuhause.
-    startseite: '/vorschau/',
+    // deshalb auf die Vorschau der Startseite.
+    startseite: menueAdresse('index.html'),
 
     bild(bild) {
       if (!bild || !bild.asset) return ''
@@ -91,7 +161,7 @@ function vorschauHilfe() {
       // anderen Seite, nicht auf die noch nicht erzeugte Datei.
       const verweis = ziel.seite && ziel.seite._ref
       if (!verweis) return '#'
-      return '/vorschau/?id=' + encodeURIComponent(verweis) + '&sprache=' + SPRACHE
+      return vorschauAdresse(verweis)
     },
   }
 }
@@ -258,7 +328,7 @@ function nacharbeiten() {
 
 // Zuerst das CSS und die Bausteine, dann erst zeichnen - ohne sie gäbe
 // es nichts, womit gezeichnet werden könnte.
-Promise.all([ladeStil(), ladeBausteine()])
+Promise.all([ladeStil(), ladeBausteine(), ladeSeitenliste()])
   .then(function () {
     // Beides zuerst und ohne Bedingung: das Studio wartet darauf, dass
     // sich die Vorschau meldet. Tut sie es nicht, meldet es "Unable to
@@ -272,6 +342,10 @@ Promise.all([ladeStil(), ladeBausteine()])
       zeigeListe()
       return
     }
+
+    // Vor dem Zeichnen: so findet das Studio das Dokument gleich beim
+    // ersten Durchsehen der Seite.
+    meldeDokument(SEITEN_ID)
 
     const laden = createFetcherStore(ABFRAGE, {id: SEITEN_ID})
     laden.subscribe(zeichne)
