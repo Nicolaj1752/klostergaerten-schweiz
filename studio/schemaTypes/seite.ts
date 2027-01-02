@@ -173,6 +173,24 @@ export const seite = defineType({
         defineArrayMember({type: 'bausteinBildListe'}),
         defineArrayMember({type: 'bausteinInstagram'}),
       ],
+      options: {
+        // Das Einfuege-Menue kann die Bausteine auch als Kacheln mit Bild
+        // zeigen. Das Bild zeigt den Baustein so, wie er auf der Website
+        // aussieht - so muss niemand den Namen deuten.
+        //
+        // Die Bilder liegen in studio/static/bausteine/ und heissen wie
+        // der Baustein. Sie sind Aufnahmen der echten Seiten; aendert
+        // sich das Aussehen, gehoeren sie neu gemacht.
+        insertMenu: {
+          views: [
+            {
+              name: 'grid',
+              previewImageUrl: (baustein) => '/static/bausteine/' + baustein + '.jpg',
+            },
+            {name: 'list'},
+          ],
+        },
+      },
       validation: (Rule) => Rule.min(1).error('Eine Seite braucht mindestens einen Abschnitt.'),
     }),
   ],
